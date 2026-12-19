@@ -1,0 +1,654 @@
+{
+  "date": "2026-12-18T23:56:08.201Z",
+  "appVersion": "1.2.0",
+  "browser": "143.0.7499.4",
+  "scope": "Bundled web app via local HTTP. Real clock for two-second outcomes and progress geometry; controlled browser clock for range/scoring/pause regression. No Android device/emulator test.",
+  "results": [
+    {
+      "name": "Correct and incorrect outcomes: real two-second advance and shrinking 4px bar",
+      "ok": true,
+      "ms": 5876
+    },
+    {
+      "name": "All 100 selected-table products preserve factors1..10 and scoring after mistakes",
+      "ok": true,
+      "ms": 77188
+    },
+    {
+      "name": "40 mixed questions: factors and distractors2..9, three unique choices",
+      "ok": true,
+      "ms": 31906
+    },
+    {
+      "name": "40 exact divisions: divisor, quotient and choices2..9",
+      "ok": true,
+      "ms": 29562
+    },
+    {
+      "name": "Learn retains ten table choices, ascending factors, tap and five-second reveal",
+      "ok": true,
+      "ms": 3653
+    },
+    {
+      "name": "Background and confirmation pause feedback; resume keeps remaining time",
+      "ok": true,
+      "ms": 2118
+    },
+    {
+      "name": "Navigation and repeated resume events never skip a fresh question",
+      "ok": true,
+      "ms": 3546
+    },
+    {
+      "name": "Earned stars, selected kitten and mute preference survive reload",
+      "ok": true,
+      "ms": 1356
+    },
+    {
+      "name": "Home fits without scroll, clipping or inaccessible controls on seven viewports",
+      "ok": true,
+      "ms": 1933
+    },
+    {
+      "name": "Home bottom actions remain clickable and do not leave stale home layout",
+      "ok": true,
+      "ms": 1957
+    },
+    {
+      "name": "No browser runtime errors or external requests",
+      "ok": true,
+      "ms": 2
+    }
+  ],
+  "sampledQuestions": {
+    "single": 100,
+    "mixed": 40,
+    "divide": 40
+  },
+  "totalSampledQuestions": 180,
+  "realTiming": [
+    {
+      "outcome": "correct",
+      "elapsedMs": 2026
+    },
+    {
+      "outcome": "incorrect",
+      "elapsedMs": 2015
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "docW": 320,
+      "docH": 568,
+      "bodyW": 320,
+      "bodyH": 568,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 202.734375,
+          "top": 12.359375,
+          "right": 252.734375,
+          "bottom": 54.359375,
+          "width": 50,
+          "height": 42,
+          "hit": true
+        },
+        {
+          "text": "Ajustes",
+          "left": 258.734375,
+          "top": 11.359375,
+          "right": 302.734375,
+          "bottom": 55.359375,
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 17.265625,
+          "top": 259.109375,
+          "right": 156,
+          "bottom": 358.78125,
+          "width": 138.734375,
+          "height": 99.671875,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 164,
+          "top": 259.109375,
+          "right": 302.734375,
+          "bottom": 358.78125,
+          "width": 138.734375,
+          "height": 99.671875,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 17.265625,
+          "top": 366.78125,
+          "right": 156,
+          "bottom": 466.453125,
+          "width": 138.734375,
+          "height": 99.671875,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 164,
+          "top": 366.78125,
+          "right": 302.734375,
+          "bottom": 466.453125,
+          "width": 138.734375,
+          "height": 99.671875,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/6\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 17.265625,
+          "top": 474.96875,
+          "right": 302.734375,
+          "bottom": 536.96875,
+          "width": 285.46875,
+          "height": 62,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "docW": 360,
+      "docH": 640,
+      "bodyW": 360,
+      "bodyH": 640,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 240.5625,
+          "top": 13.796875,
+          "right": 290.5625,
+          "bottom": 55.796875,
+          "width": 50,
+          "height": 42,
+          "hit": true
+        },
+        {
+          "text": "Ajustes",
+          "left": 296.5625,
+          "top": 12.796875,
+          "right": 340.5625,
+          "bottom": 56.796875,
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 19.4375,
+          "top": 289.671875,
+          "right": 175.515625,
+          "bottom": 407.96875,
+          "width": 156.078125,
+          "height": 118.296875,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 184.46875,
+          "top": 289.671875,
+          "right": 340.5625,
+          "bottom": 407.96875,
+          "width": 156.09375,
+          "height": 118.296875,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 19.4375,
+          "top": 416.921875,
+          "right": 175.515625,
+          "bottom": 535.21875,
+          "width": 156.078125,
+          "height": 118.296875,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 184.46875,
+          "top": 416.921875,
+          "right": 340.5625,
+          "bottom": 535.21875,
+          "width": 156.09375,
+          "height": 118.296875,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/6\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 19.4375,
+          "top": 544.8125,
+          "right": 340.5625,
+          "bottom": 606.8125,
+          "width": 321.125,
+          "height": 62,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "docW": 393,
+      "docH": 852,
+      "bodyW": 393,
+      "bodyH": 852,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 271.78125,
+          "top": 18.03125,
+          "right": 321.78125,
+          "bottom": 60.03125,
+          "width": 50,
+          "height": 42,
+          "hit": true
+        },
+        {
+          "text": "Ajustes",
+          "left": 327.78125,
+          "top": 17.03125,
+          "right": 371.78125,
+          "bottom": 61.03125,
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 21.21875,
+          "top": 380.84375,
+          "right": 190.53125,
+          "bottom": 553.3125,
+          "width": 169.3125,
+          "height": 172.46875,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 202.453125,
+          "top": 380.84375,
+          "right": 371.78125,
+          "bottom": 553.3125,
+          "width": 169.328125,
+          "height": 172.46875,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 21.21875,
+          "top": 565.234375,
+          "right": 190.53125,
+          "bottom": 737.703125,
+          "width": 169.3125,
+          "height": 172.46875,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 202.453125,
+          "top": 565.234375,
+          "right": 371.78125,
+          "bottom": 737.703125,
+          "width": 169.328125,
+          "height": 172.46875,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/6\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 21.21875,
+          "top": 750.46875,
+          "right": 371.78125,
+          "bottom": 812.46875,
+          "width": 350.5625,
+          "height": 62,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "docW": 412,
+      "docH": 915,
+      "bodyW": 412,
+      "bodyH": 915,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 289.765625,
+          "top": 19.296875,
+          "right": 339.765625,
+          "bottom": 61.296875,
+          "width": 50,
+          "height": 42,
+          "hit": true
+        },
+        {
+          "text": "Ajustes",
+          "left": 345.765625,
+          "top": 18.296875,
+          "right": 389.765625,
+          "bottom": 62.296875,
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 22.234375,
+          "top": 407.59375,
+          "right": 199.59375,
+          "bottom": 596.3125,
+          "width": 177.359375,
+          "height": 188.71875,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 212.390625,
+          "top": 407.59375,
+          "right": 389.765625,
+          "bottom": 596.3125,
+          "width": 177.375,
+          "height": 188.71875,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 22.234375,
+          "top": 609.109375,
+          "right": 199.59375,
+          "bottom": 797.84375,
+          "width": 177.359375,
+          "height": 188.734375,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 212.390625,
+          "top": 609.109375,
+          "right": 389.765625,
+          "bottom": 797.84375,
+          "width": 177.375,
+          "height": 188.734375,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/6\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 22.234375,
+          "top": 811.5625,
+          "right": 389.765625,
+          "bottom": 873.5625,
+          "width": 367.53125,
+          "height": 62,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 740,
+      "height": 360,
+      "docW": 740,
+      "docH": 360,
+      "bodyW": 740,
+      "bodyH": 360,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 622,
+          "top": 11,
+          "right": 672,
+          "bottom": 53,
+          "width": 50,
+          "height": 42,
+          "hit": true
+        },
+        {
+          "text": "Ajustes",
+          "left": 678,
+          "top": 10,
+          "right": 722,
+          "bottom": 54,
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 344.6875,
+          "top": 90,
+          "right": 529.34375,
+          "bottom": 182,
+          "width": 184.65625,
+          "height": 92,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 537.34375,
+          "top": 90,
+          "right": 722,
+          "bottom": 182,
+          "width": 184.65625,
+          "height": 92,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 344.6875,
+          "top": 190,
+          "right": 529.34375,
+          "bottom": 282,
+          "width": 184.65625,
+          "height": 92,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 537.34375,
+          "top": 190,
+          "right": 722,
+          "bottom": 282,
+          "width": 184.65625,
+          "height": 92,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/6\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 18,
+          "top": 292,
+          "right": 326.6875,
+          "bottom": 350,
+          "width": 308.6875,
+          "height": 58,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "docW": 768,
+      "docH": 1024,
+      "bodyW": 768,
+      "bodyH": 1024,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 629,
+          "top": 21.46875,
+          "right": 679,
+          "bottom": 63.46875,
+          "width": 50,
+          "height": 42,
+          "hit": true
+        },
+        {
+          "text": "Ajustes",
+          "left": 685,
+          "top": 20.46875,
+          "right": 729,
+          "bottom": 64.46875,
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 39,
+          "top": 467.71875,
+          "right": 377,
+          "bottom": 673.171875,
+          "width": 338,
+          "height": 205.453125,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 391,
+          "top": 467.71875,
+          "right": 729,
+          "bottom": 673.171875,
+          "width": 338,
+          "height": 205.453125,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 39,
+          "top": 687.171875,
+          "right": 377,
+          "bottom": 892.640625,
+          "width": 338,
+          "height": 205.46875,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 391,
+          "top": 687.171875,
+          "right": 729,
+          "bottom": 892.640625,
+          "width": 338,
+          "height": 205.46875,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/6\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 39,
+          "top": 906.640625,
+          "right": 729,
+          "bottom": 978.640625,
+          "width": 690,
+          "height": 72,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "docW": 1024,
+      "docH": 768,
+      "bodyW": 1024,
+      "bodyH": 768,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 757,
+          "top": 16.359375,
+          "right": 807,
+          "bottom": 58.359375,
+          "width": 50,
+          "height": 42,
+          "hit": true
+        },
+        {
+          "text": "Ajustes",
+          "left": 813,
+          "top": 15.359375,
+          "right": 857,
+          "bottom": 59.359375,
+          "width": 44,
+          "height": 44,
+          "hit": true
+        },
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 167,
+          "top": 354.296875,
+          "right": 506.625,
+          "bottom": 492.015625,
+          "width": 339.625,
+          "height": 137.71875,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 517.375,
+          "top": 354.296875,
+          "right": 857,
+          "bottom": 492.015625,
+          "width": 339.625,
+          "height": 137.71875,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 167,
+          "top": 502.765625,
+          "right": 506.625,
+          "bottom": 640.484375,
+          "width": 339.625,
+          "height": 137.71875,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 517.375,
+          "top": 502.765625,
+          "right": 857,
+          "bottom": 640.484375,
+          "width": 339.625,
+          "height": 137.71875,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/6\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 167,
+          "top": 654.484375,
+          "right": 857,
+          "bottom": 726.484375,
+          "width": 690,
+          "height": 72,
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-correct-feedback.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-incorrect-feedback.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-home-320x568.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-home-360x640.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-home-393x852.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-home-412x915.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-home-740x360.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-home-768x1024.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.2-home-1024x768.png"
+  ]
+}

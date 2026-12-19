@@ -1,0 +1,14 @@
+    topResumedActivity=ActivityRecord{95ebdbd u0 com.miaumaticas.app/.MainActivity t9}
+      app=ProcessRecord{69aecc5 2404:com.miaumaticas.app/u0a148}
+      mActivityComponent=com.miaumaticas.app/.MainActivity
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=false)
+        app=ProcessRecord{5f32066 1693:com.android.launcher3/u0a120}
+        mActivityComponent=com.android.launcher3/.uioverrides.QuickstepLauncher
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=false)
+
+--------- beginning of main
+12-13 10:06:10.241  2404  2435 I chromium: [1213/100610.208837:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-13 10:06:10.384  2404  2435 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-13 10:06:12.897  2404  2460 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-13 10:06:26.374  2404  2508 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-13 10:06:29.203   591   621 I ActivityTaskManager: Displayed com.miaumaticas.app/.MainActivity for user 0: +28s498ms

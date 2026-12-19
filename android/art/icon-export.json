@@ -1,0 +1,23 @@
+{
+  "master": "android/art/icon-calico-math.png",
+  "master_sha256": "26a8edf2fd6c8a8a20cc9464c0968852f0df92b11e6645539fdf13a4597935c9",
+  "master_size_px": [
+    1254,
+    1254
+  ],
+  "background": "#D9EDE5",
+  "adaptive_foreground_size_px": 432,
+  "artwork_size_px": 228,
+  "artwork_offset_px": 102,
+  "safe_circle_radius_px": 132,
+  "measured_visible_alpha_radius_px": 131.128,
+  "visible_alpha_threshold": 8,
+  "legacy_densities_px": {
+    "mdpi": 48,
+    "hdpi": 72,
+    "xhdpi": 96,
+    "xxhdpi": 144,
+    "xxxhdpi": 192
+  },
+  "transformation": "Unchanged master; resize, centered transparent padding, mint background, platform icon masks. No crop or redraw of face/equation."
+}

@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-13T09:59:02.995Z",
+  "browser": "Chrome for Testing 143.0.7499.4",
+  "scope": "Bundled web app via local HTTP; no Android device/emulator test",
+  "results": [
+    {
+      "name": "Four modes, strictly ten table choices, no horizontal overflow",
+      "ok": true,
+      "ms": 308
+    },
+    {
+      "name": "Learn: tap reveal, disabled next while hidden, real five-second timer",
+      "ok": true,
+      "ms": 6002
+    },
+    {
+      "name": "Learn: previous, ascending traversal 1..10, completion reward once",
+      "ok": true,
+      "ms": 1818
+    },
+    {
+      "name": "Learn: pause/resume freezes timer; exit cancels stale callback",
+      "ok": true,
+      "ms": 16059
+    },
+    {
+      "name": "All 100 products; three unique options; retry; score thresholds 1/2/3",
+      "ok": true,
+      "ms": 15395
+    },
+    {
+      "name": "Mixed tables: all ten tables per round and correct option arithmetic",
+      "ok": true,
+      "ms": 2751
+    },
+    {
+      "name": "Inverse division: integral quotient, factors/options strictly 1..10",
+      "ok": true,
+      "ms": 4080
+    },
+    {
+      "name": "Collection and preferences persist after reload",
+      "ok": true,
+      "ms": 732
+    },
+    {
+      "name": "Portrait 360x640, narrow 320x568 and landscape 740x360 layouts",
+      "ok": true,
+      "ms": 2361
+    },
+    {
+      "name": "Reset requires confirmation; cancel preserves progress",
+      "ok": true,
+      "ms": 306
+    },
+    {
+      "name": "No runtime errors or external requests",
+      "ok": true,
+      "ms": 0
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "screenshots": [
+    "answer-phone.png",
+    "art-collection-fixture-1.1.0.png",
+    "art-happy-1.1.0.png",
+    "art-home-1.1.0.png",
+    "art-think-1.1.0.png",
+    "divide-320x568.png",
+    "divide-360x640.png",
+    "divide-740x360.png",
+    "division100-320.png",
+    "home-phone.png",
+    "learn-320x568.png",
+    "learn-360x640.png",
+    "learn-740x360.png",
+    "learn-phone.png"
+  ],
+  "appVersion": "1.1.0"
+}

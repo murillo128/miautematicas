@@ -1,0 +1,147 @@
+
+/workspace/scratch/5c4e94adfdda/android-runtime/libwebviewchromium.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000001797070 <Java_J_N_MLJecZJ9@@Base+0xa55d0>:
+ 1797070:	55                   	push   %rbp
+ 1797071:	41 57                	push   %r15
+ 1797073:	41 56                	push   %r14
+ 1797075:	41 55                	push   %r13
+ 1797077:	41 54                	push   %r12
+ 1797079:	53                   	push   %rbx
+ 179707a:	48 83 ec 58          	sub    $0x58,%rsp
+ 179707e:	4c 8b b7 30 f3 00 00 	mov    0xf330(%rdi),%r14
+ 1797085:	4d 85 f6             	test   %r14,%r14
+ 1797088:	0f 84 27 01 00 00    	je     17971b5 <Java_J_N_MLJecZJ9@@Base+0xa5715>
+ 179708e:	41 83 7e 08 00       	cmpl   $0x0,0x8(%r14)
+ 1797093:	0f 84 1c 01 00 00    	je     17971b5 <Java_J_N_MLJecZJ9@@Base+0xa5715>
+ 1797099:	48 89 fb             	mov    %rdi,%rbx
+ 179709c:	4c 89 f7             	mov    %r14,%rdi
+ 179709f:	e8 0c 77 06 02       	call   37fe7b0 <Java_J_N_MO1WFqzu@@Base+0x268e5d>
+ 17970a4:	4c 89 f7             	mov    %r14,%rdi
+ 17970a7:	e8 24 02 00 00       	call   17972d0 <Java_J_N_MLJecZJ9@@Base+0xa5830>
+ 17970ac:	84 c0                	test   %al,%al
+ 17970ae:	74 10                	je     17970c0 <Java_J_N_MLJecZJ9@@Base+0xa5620>
+ 17970b0:	4c 89 f7             	mov    %r14,%rdi
+ 17970b3:	e8 98 02 00 00       	call   1797350 <Java_J_N_MLJecZJ9@@Base+0xa58b0>
+ 17970b8:	84 c0                	test   %al,%al
+ 17970ba:	0f 84 0b 01 00 00    	je     17971cb <Java_J_N_MLJecZJ9@@Base+0xa572b>
+
+
+/workspace/scratch/5c4e94adfdda/android-runtime/libwebviewchromium.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000017971c8 <Java_J_N_MLJecZJ9@@Base+0xa5728>:
+ 17971c8:	cc                   	int3
+ 17971c9:	0f 0b                	ud2
+ 17971cb:	cc                   	int3
+ 17971cc:	0f 0b                	ud2
+ 17971ce:	cc                   	int3
+
+
+/workspace/scratch/5c4e94adfdda/android-runtime/libwebviewchromium.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000001797350 <Java_J_N_MLJecZJ9@@Base+0xa58b0>:
+ 1797350:	55                   	push   %rbp
+ 1797351:	41 57                	push   %r15
+ 1797353:	41 56                	push   %r14
+ 1797355:	41 54                	push   %r12
+ 1797357:	53                   	push   %rbx
+ 1797358:	48 83 ec 10          	sub    $0x10,%rsp
+ 179735c:	49 89 fe             	mov    %rdi,%r14
+ 179735f:	4c 8d 25 9a cc b1 04 	lea    0x4b1cc9a(%rip),%r12        # 62b4000 <memcpy@plt+0x454660>
+ 1797366:	41 80 bc 24 6e 05 00 	cmpb   $0x0,0x56e(%r12)
+ 179736d:	00 00 
+ 179736f:	74 62                	je     17973d3 <Java_J_N_MLJecZJ9@@Base+0xa5933>
+ 1797371:	e8 9a f0 05 00       	call   17f6410 <Java_J_N_MZJ2lrZY@@Base+0x2d20>
+ 1797376:	48 89 c3             	mov    %rax,%rbx
+ 1797379:	49 8b 3e             	mov    (%r14),%rdi
+ 179737c:	44 8b 7f 08          	mov    0x8(%rdi),%r15d
+ 1797380:	48 83 c7 0c          	add    $0xc,%rdi
+ 1797384:	41 8b 76 08          	mov    0x8(%r14),%esi
+ 1797388:	83 c6 f4             	add    $0xfffffff4,%esi
+ 179738b:	e8 50 00 00 00       	call   17973e0 <Java_J_N_MLJecZJ9@@Base+0xa5940>
+ 1797390:	89 c5                	mov    %eax,%ebp
+ 1797392:	41 80 bc 24 6e 05 00 	cmpb   $0x0,0x56e(%r12)
+ 1797399:	00 00 
+ 179739b:	74 23                	je     17973c0 <Java_J_N_MLJecZJ9@@Base+0xa5920>
+ 179739d:	e8 6e f0 05 00       	call   17f6410 <Java_J_N_MZJ2lrZY@@Base+0x2d20>
+ 17973a2:	48 29 d8             	sub    %rbx,%rax
+ 17973a5:	48 8d 7c 24 08       	lea    0x8(%rsp),%rdi
+ 17973aa:	48 89 07             	mov    %rax,(%rdi)
+ 17973ad:	e8 ae a5 0c 00       	call   1861960 <Java_J_N_MmyrhqXB@@Base+0x45c40>
+ 17973b2:	48 8d 3d 32 43 55 ff 	lea    -0xaabcce(%rip),%rdi        # ceb6eb <Java_J_N_MHELqQxx@@Base-0x525ef5>
+ 17973b9:	b0 01                	mov    $0x1,%al
+ 17973bb:	e8 c0 85 07 02       	call   380f980 <Java_J_N_MO1WFqzu@@Base+0x27a02d>
+ 17973c0:	44 39 fd             	cmp    %r15d,%ebp
+ 17973c3:	0f 94 c0             	sete   %al
+ 17973c6:	48 83 c4 10          	add    $0x10,%rsp
+ 17973ca:	5b                   	pop    %rbx
+ 17973cb:	41 5c                	pop    %r12
+ 17973cd:	41 5e                	pop    %r14
+ 17973cf:	41 5f                	pop    %r15
+ 17973d1:	5d                   	pop    %rbp
+ 17973d2:	c3                   	ret
+ 17973d3:	31 db                	xor    %ebx,%ebx
+ 17973d5:	eb a2                	jmp    1797379 <Java_J_N_MLJecZJ9@@Base+0xa58d9>
+ 17973d7:	cc                   	int3
+ 17973d8:	cc                   	int3
+ 17973d9:	cc                   	int3
+ 17973da:	cc                   	int3
+ 17973db:	cc                   	int3
+ 17973dc:	cc                   	int3
+ 17973dd:	cc                   	int3
+ 17973de:	cc                   	int3
+ 17973df:	cc                   	int3
+ 17973e0:	41 56                	push   %r14
+ 17973e2:	53                   	push   %rbx
+ 17973e3:	50                   	push   %rax
+ 17973e4:	48 89 f3             	mov    %rsi,%rbx
+ 17973e7:	49 89 fe             	mov    %rdi,%r14
+ 17973ea:	31 ff                	xor    %edi,%edi
+ 17973ec:	31 f6                	xor    %esi,%esi
+ 17973ee:	31 d2                	xor    %edx,%edx
+ 17973f0:	e8 6b 7e 7f 02       	call   3f8f260 <Java_J_N_MsUcOjxl@@Base+0xd8c30>
+ 17973f5:	31 ff                	xor    %edi,%edi
+ 17973f7:	4c 89 f6             	mov    %r14,%rsi
+ 17973fa:	89 da                	mov    %ebx,%edx
+ 17973fc:	48 83 c4 08          	add    $0x8,%rsp
+ 1797400:	5b                   	pop    %rbx
+ 1797401:	41 5e                	pop    %r14
+ 1797403:	e9 58 7e 7f 02       	jmp    3f8f260 <Java_J_N_MsUcOjxl@@Base+0xd8c30>
+ 1797408:	50                   	push   %rax
+ 1797409:	48                   	rex.W
+ 179740a:	8d                   	.byte 0x8d
+ 179740b:	3d                   	.byte 0x3d
+ 179740c:	68                   	.byte 0x68
+ 179740d:	0e                   	(bad)
+
+
+/workspace/scratch/5c4e94adfdda/android-runtime/libwebviewchromium.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000001797430 <Java_J_N_MLJecZJ9@@Base+0xa5990>:
+ 1797430:	53                   	push   %rbx
+ 1797431:	48 89 d1             	mov    %rdx,%rcx
+ 1797434:	48 85 f6             	test   %rsi,%rsi
+ 1797437:	74 21                	je     179745a <Java_J_N_MLJecZJ9@@Base+0xa59ba>
+ 1797439:	48 83 f9 40          	cmp    $0x40,%rcx
+ 179743d:	72 1b                	jb     179745a <Java_J_N_MLJecZJ9@@Base+0xa59ba>
+ 179743f:	48 8d 05 76 36 bd 04 	lea    0x4bd3676(%rip),%rax        # 636aabc <memcpy@plt+0x50b11c>
+ 1797446:	83 38 00             	cmpl   $0x0,(%rax)
+ 1797449:	74 0f                	je     179745a <Java_J_N_MLJecZJ9@@Base+0xa59ba>
+ 179744b:	48 89 ca             	mov    %rcx,%rdx
+ 179744e:	e8 3d 03 00 00       	call   1797790 <Java_J_N_MLJecZJ9@@Base+0xa5cf0>
+ 1797453:	89 c3                	mov    %eax,%ebx
+ 1797455:	48 89 d8             	mov    %rbx,%rax
+ 1797458:	5b                   	pop    %rbx
+ 1797459:	c3                   	ret

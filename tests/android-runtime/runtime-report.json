@@ -1,0 +1,55 @@
+{
+  "environment": {
+    "android": "15",
+    "api": 35,
+    "abi": "x86_64",
+    "emulator": "37.3.10",
+    "acceleration": "TCG software CPU, SwiftShader",
+    "webview": "124.0.6367.219",
+    "physical_device": false
+  },
+  "original_crash": {
+    "reproduced": true,
+    "apk_sha256": "32788b799b155b0dbf216024a01061703747ff401213f745bcba36624305adba",
+    "exception": "NullPointerException in PhoneWindow.getInsetsController(4092), called by MainActivity.onCreate(44)",
+    "evidence": "original-crash-logcat.txt"
+  },
+  "startup_fix_observation": {
+    "apk_sha256": "9269ddfefc2fb756262ffc0193dad4b681d9a2588a9872bddcb58716ee73ab62",
+    "installed_device_sha256_matches": true,
+    "insets_exception_recurred": false,
+    "activity_resumed": true,
+    "android_displayed_activity_events": true,
+    "complete_game_ui_rendered": false,
+    "learn_back_pause_resume_tested": false
+  },
+  "later_renderer_failure": {
+    "observed": true,
+    "signal": "SIGTRAP",
+    "thread": "CrRendererMain",
+    "library": "libwebviewchromium.so",
+    "pc": "0x17971cc",
+    "build_id": "68dabd72c6088238cbfc9a5fbfe211f916771df5",
+    "code_location": "V8 Snapshot::Initialize checksum verification, before game JavaScript",
+    "host_snapshot_checksums_valid": true,
+    "exact_internal_runtime_cause_proven": false,
+    "audit": "../native-renderer-audit.md"
+  },
+  "independent_minimal_probe": {
+    "contains_game_assets_or_routing": false,
+    "html": "Inline heading and a trivial JS text assignment",
+    "outcome": "Input-dispatch focus-event ANR; Android killed the probe. No successful render or matching renderer crash was obtained.",
+    "same_renderer_failure_reproduced": false
+  },
+  "delivered_build": {
+    "sha256": "c62641916342fbc73db4fc31c6d7dd5faaa418756a67d6a1a9e25fe076de7cdd",
+    "version": "1.1.0",
+    "signing_certificate_preserved": true,
+    "startup_order_fixed": true,
+    "renderer_loss_handled_on_api_26_plus": true,
+    "recovery_policy": "Detach and destroy failed WebView, return true, show native kitten screen and deliberate retry button; no automatic retry loop.",
+    "recovery_runtime_validation": false,
+    "recovery_compile_and_static_review": true
+  },
+  "overall_scope": "Original startup defect reproduced and fixed ordering observed in Android. Browser functionality tested separately. Complete Android UI flows, audio and final native recovery screen were not verified in this unstable emulator."
+}

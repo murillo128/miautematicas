@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "results": [
+    "Plush kitten pose moves in real Chromium.",
+    "Real eyelid blink and occasional paw greeting select their correct artwork frames.",
+    "First UI gesture starts one real AudioContext and oscillators.",
+    "Motion preference freezes and restores kitten animation.",
+    "Muting stops ongoing meow immediately; reveal stays silent.",
+    "Unmute gesture starts audible oscillator graph again.",
+    "Android pause/resume events stop audio and animation, then restore both."
+  ],
+  "waveforms": [
+    {
+      "name": "tap",
+      "peak": 0.021738145500421524,
+      "rms": 0.0009126454977373162,
+      "seconds": 0.08104308390022676
+    },
+    {
+      "name": "meow",
+      "peak": 0.03976912423968315,
+      "rms": 0.0037734748164221853,
+      "seconds": 0.3989342403628118
+    },
+    {
+      "name": "correct",
+      "peak": 0.10967328399419785,
+      "rms": 0.009816771922731353,
+      "seconds": 0.6873696145124717
+    },
+    {
+      "name": "tryAgain",
+      "peak": 0.06518770009279251,
+      "rms": 0.0037158064870483672,
+      "seconds": 0.3053514739229025
+    },
+    {
+      "name": "finish",
+      "peak": 0.09115759283304214,
+      "rms": 0.013812269673333774,
+      "seconds": 1.4258956916099774
+    },
+    {
+      "name": "reveal",
+      "peak": 0.08691755682229996,
+      "rms": 0.004975840630055989,
+      "seconds": 0.2838095238095238
+    },
+    {
+      "name": "unlock",
+      "peak": 0.09699250757694244,
+      "rms": 0.011048007974449537,
+      "seconds": 1.087482993197279
+    }
+  ],
+  "errors": []
+}

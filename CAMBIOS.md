@@ -1,0 +1,31 @@
+# Cambios de Miautemáticas
+
+## 1.3.0
+
+El icono utiliza una gatita tricolor con el estilo de peluche de la referencia aportada por el usuario y un cartel amarillo con «2 × 3». La ilustración se exporta como icono adaptativo y en las cinco densidades clásicas, con el contenido dentro de la zona segura para conservar orejas y multiplicación bajo las máscaras habituales de Android.
+
+La galería mantiene fijas la cabecera y la información de recompensas del pie. Solo se desplaza la cuadrícula de gatos, también en horizontal. Seleccionar un compañero conserva la posición de desplazamiento y el foco.
+
+Se añaden Luna (32 estrellas), Copito (40), Canela (49) y Pipa (60), con ilustraciones propias y expresiones de parpadeo y celebración. La pandilla pasa de seis a diez gatos. Los identificadores y umbrales de los personajes originales, el compañero elegido y el progreso anterior se conservan. Los contadores se calculan a partir de la colección completa.
+
+## 1.2.0
+
+Todas revueltas y Dividir utilizan únicamente multiplicaciones con ambos factores entre 2 y 9. Se excluyen ×1 y ×10 en cualquiera de los lados; en las divisiones, tanto el divisor como el cociente y las opciones están entre 2 y 9. Se mantienen diez preguntas por ronda con variedad entre las ocho tablas disponibles. Aprender y Una tabla conservan todas las tablas del 1 al 10.
+
+En los tres modos con opciones, acertar o fallar revela la solución y bloquea la elección. Una barra de cuatro píxeles se vacía de derecha a izquierda durante dos segundos y después avanza automáticamente a la siguiente pregunta o a los resultados. El temporizador se pausa al pasar al fondo o abrir el diálogo para salir, y se cancela al abandonar la ronda. El resultado cuenta los aciertos de las diez elecciones, sin reintentos en una misma pregunta.
+
+La pantalla principal se ajusta al alto disponible sin scroll y reorganiza sus elementos en horizontal. Conserva los cuatro modos, el gato y los accesos a la colección y a los ajustes. El APK mantiene la firma y el almacenamiento de las versiones anteriores para actualizar conservando el progreso.
+
+## 1.1.0
+
+Se corrige el cierre al iniciar en Android 11 y posteriores. La actividad pedía el controlador de las barras del sistema antes de crear la vista de la ventana; ahora configura esas barras después de instalar el contenido. Se conserva el identificador de paquete y la clave de firma de la versión 1.0.0 para permitir actualizar sin borrar el progreso.
+
+En Android 8 y posteriores se gestiona además la pérdida del proceso de WebView. La aplicación retira y destruye esa vista y muestra una pantalla nativa con un gatito y un botón para volver a abrir, sin reintentos automáticos continuos ni borrado del progreso.
+
+Los seis gatitos se han rediseñado con ilustraciones de aspecto de peluche, ojos grandes, textura suave y tres expresiones. El parpadeo cambia únicamente los ojos; el inicio alterna un saludo con la patita y los aciertos muestran una expresión alegre con pequeños saltos. El fondo decorativo y el bocadillo acompañan al gato también en pantallas altas. El icono de Android utiliza el nuevo Miso.
+
+Los cuatro modos de juego y el rango de tablas se mantienen: del 1 al 10, hasta ×10. La versión incluye pruebas del contenido web, carga del arte, animación y sonido; las comprobaciones del APK y la ejecución Android se documentan en `tests/` y `dist/build-info.json`.
+
+## 1.0.0
+
+Primera versión con aprendizaje secuencial, práctica de una tabla, preguntas de todas las tablas y divisiones inversas; cuenta atrás de cinco segundos, respuesta al tocar el gato, tres opciones por pregunta, pistas, estrellas, colección de gatos y progreso local.

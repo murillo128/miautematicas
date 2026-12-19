@@ -1,0 +1,1229 @@
+Processing '/workspace/scratch/5c4e94adfdda/miaumaticas/dist/Miautematicas-1.0.0.apk'...
+Opened '/workspace/scratch/5c4e94adfdda/miaumaticas/dist/Miautematicas-1.0.0.apk', DEX version '037'
+Class #0            -
+  Class descriptor  : 'Lcom/miaumaticas/app/MainActivity$1;'
+  Access flags      : 0x0000 ()
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Landroid/view/View$OnApplyWindowInsetsListener;'
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$1;)
+      name          : 'this$0'
+      type          : 'Lcom/miaumaticas/app/MainActivity;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$1;)
+      name          : '<init>'
+      type          : '(Lcom/miaumaticas/app/MainActivity;)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 6 16-bit code units
+000d6c:                                        |[000d6c] com.miaumaticas.app.MainActivity$1.<init>:(Lcom/miaumaticas/app/MainActivity;)V
+000d7c: 5b01 0500                              |0000: iput-object v1, v0, Lcom/miaumaticas/app/MainActivity$1;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0005
+000d80: 7010 6e00 0000                         |0002: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@006e
+000d86: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=61
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lcom/miaumaticas/app/MainActivity$1;
+        0x0000 - 0x0006 reg=1 (null) Lcom/miaumaticas/app/MainActivity;
+
+  Virtual methods   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$1;)
+      name          : 'onApplyWindowInsets'
+      type          : '(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 7
+      ins           : 3
+      outs          : 5
+      insns size    : 51 16-bit code units
+000cf4:                                        |[000cf4] com.miaumaticas.app.MainActivity$1.onApplyWindowInsets:(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+000d04: 6000 0400                              |0000: sget v0, Landroid/os/Build$VERSION;.SDK_INT:I // field@0004
+000d08: 1301 1e00                              |0002: const/16 v1, #int 30 // #1e
+000d0c: 3410 1b00                              |0004: if-lt v0, v1, 001f // +001b
+000d10: 7100 1600 0000                         |0006: invoke-static {}, Landroid/view/WindowInsets$Type;.systemBars:()I // method@0016
+000d16: 0a00                                   |0009: move-result v0
+000d18: 7100 1500 0000                         |000a: invoke-static {}, Landroid/view/WindowInsets$Type;.displayCutout:()I // method@0015
+000d1e: 0a01                                   |000d: move-result v1
+000d20: b610                                   |000e: or-int/2addr v0, v1
+000d22: 6e20 1700 0600                         |000f: invoke-virtual {v6, v0}, Landroid/view/WindowInsets;.getInsets:(I)Landroid/graphics/Insets; // method@0017
+000d28: 0c00                                   |0012: move-result-object v0
+000d2a: 5201 0100                              |0013: iget v1, v0, Landroid/graphics/Insets;.left:I // field@0001
+000d2e: 5202 0300                              |0015: iget v2, v0, Landroid/graphics/Insets;.top:I // field@0003
+000d32: 5203 0200                              |0017: iget v3, v0, Landroid/graphics/Insets;.right:I // field@0002
+000d36: 5200 0000                              |0019: iget v0, v0, Landroid/graphics/Insets;.bottom:I // field@0000
+000d3a: 6e50 0c00 1532                         |001b: invoke-virtual {v5, v1, v2, v3, v0}, Landroid/view/View;.setPadding:(IIII)V // method@000c
+000d40: 2814                                   |001e: goto 0032 // +0014
+000d42: 6e10 1900 0600                         |001f: invoke-virtual {v6}, Landroid/view/WindowInsets;.getSystemWindowInsetLeft:()I // method@0019
+000d48: 0a00                                   |0022: move-result v0
+000d4a: 6e10 1b00 0600                         |0023: invoke-virtual {v6}, Landroid/view/WindowInsets;.getSystemWindowInsetTop:()I // method@001b
+000d50: 0a01                                   |0026: move-result v1
+000d52: 6e10 1a00 0600                         |0027: invoke-virtual {v6}, Landroid/view/WindowInsets;.getSystemWindowInsetRight:()I // method@001a
+000d58: 0a02                                   |002a: move-result v2
+000d5a: 6e10 1800 0600                         |002b: invoke-virtual {v6}, Landroid/view/WindowInsets;.getSystemWindowInsetBottom:()I // method@0018
+000d60: 0a03                                   |002e: move-result v3
+000d62: 6e53 0c00 0521                         |002f: invoke-virtual {v5, v0, v1, v2, v3}, Landroid/view/View;.setPadding:(IIII)V // method@000c
+000d68: 1106                                   |0032: return-object v6
+      catches       : (none)
+      positions     :
+        0x0000 line=63
+        0x0006 line=64
+        0x0013 line=65
+        0x001e line=66
+        0x001f line=67
+        0x0027 line=68
+        0x002f line=67
+        0x0032 line=70
+      locals        :
+        0x0000 - 0x0033 reg=4 this Lcom/miaumaticas/app/MainActivity$1;
+        0x0000 - 0x0033 reg=5 (null) Landroid/view/View;
+        0x0000 - 0x0033 reg=6 (null) Landroid/view/WindowInsets;
+
+  source_file_idx   : 82 (MainActivity.java)
+
+Class #1            -
+  Class descriptor  : 'Lcom/miaumaticas/app/MainActivity$2;'
+  Access flags      : 0x0000 ()
+  Superclass        : 'Landroid/webkit/WebChromeClient;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$2;)
+      name          : 'this$0'
+      type          : 'Lcom/miaumaticas/app/MainActivity;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$2;)
+      name          : '<init>'
+      type          : '(Lcom/miaumaticas/app/MainActivity;)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 6 16-bit code units
+000d88:                                        |[000d88] com.miaumaticas.app.MainActivity$2.<init>:(Lcom/miaumaticas/app/MainActivity;)V
+000d98: 5b01 0600                              |0000: iput-object v1, v0, Lcom/miaumaticas/app/MainActivity$2;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0006
+000d9c: 7010 1e00 0000                         |0002: invoke-direct {v0}, Landroid/webkit/WebChromeClient;.<init>:()V // method@001e
+000da2: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=95
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lcom/miaumaticas/app/MainActivity$2;
+        0x0000 - 0x0006 reg=1 (null) Lcom/miaumaticas/app/MainActivity;
+
+  Virtual methods   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$2;)
+      name          : 'onPermissionRequest'
+      type          : '(Landroid/webkit/PermissionRequest;)V'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 4 16-bit code units
+000da4:                                        |[000da4] com.miaumaticas.app.MainActivity$2.onPermissionRequest:(Landroid/webkit/PermissionRequest;)V
+000db4: 6e10 1d00 0100                         |0000: invoke-virtual {v1}, Landroid/webkit/PermissionRequest;.deny:()V // method@001d
+000dba: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=96
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/miaumaticas/app/MainActivity$2;
+        0x0000 - 0x0004 reg=1 (null) Landroid/webkit/PermissionRequest;
+
+  source_file_idx   : 82 (MainActivity.java)
+
+Class #2            -
+  Class descriptor  : 'Lcom/miaumaticas/app/MainActivity$3;'
+  Access flags      : 0x0000 ()
+  Superclass        : 'Landroid/webkit/WebViewClient;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$3;)
+      name          : 'this$0'
+      type          : 'Lcom/miaumaticas/app/MainActivity;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$3;)
+      name          : '<init>'
+      type          : '(Lcom/miaumaticas/app/MainActivity;)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 6 16-bit code units
+000e64:                                        |[000e64] com.miaumaticas.app.MainActivity$3.<init>:(Lcom/miaumaticas/app/MainActivity;)V
+000e74: 5b01 0700                              |0000: iput-object v1, v0, Lcom/miaumaticas/app/MainActivity$3;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0007
+000e78: 7010 4400 0000                         |0002: invoke-direct {v0}, Landroid/webkit/WebViewClient;.<init>:()V // method@0044
+000e7e: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=98
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lcom/miaumaticas/app/MainActivity$3;
+        0x0000 - 0x0006 reg=1 (null) Lcom/miaumaticas/app/MainActivity;
+
+  Virtual methods   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$3;)
+      name          : 'shouldInterceptRequest'
+      type          : '(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 2
+      insns size    : 11 16-bit code units
+000dbc:                                        |[000dbc] com.miaumaticas.app.MainActivity$3.shouldInterceptRequest:(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
+000dcc: 5401 0700                              |0000: iget-object v1, v0, Lcom/miaumaticas/app/MainActivity$3;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0007
+000dd0: 7210 1f00 0200                         |0002: invoke-interface {v2}, Landroid/webkit/WebResourceRequest;.getUrl:()Landroid/net/Uri; // method@001f
+000dd6: 0c02                                   |0005: move-result-object v2
+000dd8: 7120 5a00 2100                         |0006: invoke-static {v1, v2}, Lcom/miaumaticas/app/MainActivity;.access$100:(Lcom/miaumaticas/app/MainActivity;Landroid/net/Uri;)Landroid/webkit/WebResourceResponse; // method@005a
+000dde: 0c01                                   |0009: move-result-object v1
+000de0: 1101                                   |000a: return-object v1
+      catches       : (none)
+      positions     :
+        0x0000 line=106
+      locals        :
+        0x0000 - 0x000b reg=0 this Lcom/miaumaticas/app/MainActivity$3;
+        0x0000 - 0x000b reg=1 (null) Landroid/webkit/WebView;
+        0x0000 - 0x000b reg=2 (null) Landroid/webkit/WebResourceRequest;
+
+    #1              : (in Lcom/miaumaticas/app/MainActivity$3;)
+      name          : 'shouldInterceptRequest'
+      type          : '(Landroid/webkit/WebView;Ljava/lang/String;)Landroid/webkit/WebResourceResponse;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 2
+      insns size    : 11 16-bit code units
+000de4:                                        |[000de4] com.miaumaticas.app.MainActivity$3.shouldInterceptRequest:(Landroid/webkit/WebView;Ljava/lang/String;)Landroid/webkit/WebResourceResponse;
+000df4: 5401 0700                              |0000: iget-object v1, v0, Lcom/miaumaticas/app/MainActivity$3;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0007
+000df8: 7110 0b00 0200                         |0002: invoke-static {v2}, Landroid/net/Uri;.parse:(Ljava/lang/String;)Landroid/net/Uri; // method@000b
+000dfe: 0c02                                   |0005: move-result-object v2
+000e00: 7120 5a00 2100                         |0006: invoke-static {v1, v2}, Lcom/miaumaticas/app/MainActivity;.access$100:(Lcom/miaumaticas/app/MainActivity;Landroid/net/Uri;)Landroid/webkit/WebResourceResponse; // method@005a
+000e06: 0c01                                   |0009: move-result-object v1
+000e08: 1101                                   |000a: return-object v1
+      catches       : (none)
+      positions     :
+        0x0000 line=109
+      locals        :
+        0x0000 - 0x000b reg=0 this Lcom/miaumaticas/app/MainActivity$3;
+        0x0000 - 0x000b reg=1 (null) Landroid/webkit/WebView;
+        0x0000 - 0x000b reg=2 (null) Ljava/lang/String;
+
+    #2              : (in Lcom/miaumaticas/app/MainActivity$3;)
+      name          : 'shouldOverrideUrlLoading'
+      type          : '(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 2
+      insns size    : 13 16-bit code units
+000e0c:                                        |[000e0c] com.miaumaticas.app.MainActivity$3.shouldOverrideUrlLoading:(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Z
+000e1c: 5401 0700                              |0000: iget-object v1, v0, Lcom/miaumaticas/app/MainActivity$3;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0007
+000e20: 7210 1f00 0200                         |0002: invoke-interface {v2}, Landroid/webkit/WebResourceRequest;.getUrl:()Landroid/net/Uri; // method@001f
+000e26: 0c02                                   |0005: move-result-object v2
+000e28: 7120 5900 2100                         |0006: invoke-static {v1, v2}, Lcom/miaumaticas/app/MainActivity;.access$000:(Lcom/miaumaticas/app/MainActivity;Landroid/net/Uri;)Z // method@0059
+000e2e: 0a01                                   |0009: move-result v1
+000e30: df01 0101                              |000a: xor-int/lit8 v1, v1, #int 1 // #01
+000e34: 0f01                                   |000c: return v1
+      catches       : (none)
+      positions     :
+        0x0000 line=100
+      locals        :
+        0x0000 - 0x000d reg=0 this Lcom/miaumaticas/app/MainActivity$3;
+        0x0000 - 0x000d reg=1 (null) Landroid/webkit/WebView;
+        0x0000 - 0x000d reg=2 (null) Landroid/webkit/WebResourceRequest;
+
+    #3              : (in Lcom/miaumaticas/app/MainActivity$3;)
+      name          : 'shouldOverrideUrlLoading'
+      type          : '(Landroid/webkit/WebView;Ljava/lang/String;)Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 2
+      insns size    : 13 16-bit code units
+000e38:                                        |[000e38] com.miaumaticas.app.MainActivity$3.shouldOverrideUrlLoading:(Landroid/webkit/WebView;Ljava/lang/String;)Z
+000e48: 5401 0700                              |0000: iget-object v1, v0, Lcom/miaumaticas/app/MainActivity$3;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0007
+000e4c: 7110 0b00 0200                         |0002: invoke-static {v2}, Landroid/net/Uri;.parse:(Ljava/lang/String;)Landroid/net/Uri; // method@000b
+000e52: 0c02                                   |0005: move-result-object v2
+000e54: 7120 5900 2100                         |0006: invoke-static {v1, v2}, Lcom/miaumaticas/app/MainActivity;.access$000:(Lcom/miaumaticas/app/MainActivity;Landroid/net/Uri;)Z // method@0059
+000e5a: 0a01                                   |0009: move-result v1
+000e5c: df01 0101                              |000a: xor-int/lit8 v1, v1, #int 1 // #01
+000e60: 0f01                                   |000c: return v1
+      catches       : (none)
+      positions     :
+        0x0000 line=103
+      locals        :
+        0x0000 - 0x000d reg=0 this Lcom/miaumaticas/app/MainActivity$3;
+        0x0000 - 0x000d reg=1 (null) Landroid/webkit/WebView;
+        0x0000 - 0x000d reg=2 (null) Ljava/lang/String;
+
+  source_file_idx   : 82 (MainActivity.java)
+
+Class #3            -
+  Class descriptor  : 'Lcom/miaumaticas/app/MainActivity$4;'
+  Access flags      : 0x0000 ()
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Landroid/webkit/ValueCallback;'
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$4;)
+      name          : 'this$0'
+      type          : 'Lcom/miaumaticas/app/MainActivity;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$4;)
+      name          : '<init>'
+      type          : '(Lcom/miaumaticas/app/MainActivity;)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 6 16-bit code units
+000e80:                                        |[000e80] com.miaumaticas.app.MainActivity$4.<init>:(Lcom/miaumaticas/app/MainActivity;)V
+000e90: 5b01 0800                              |0000: iput-object v1, v0, Lcom/miaumaticas/app/MainActivity$4;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0008
+000e94: 7010 6e00 0000                         |0002: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@006e
+000e9a: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=162
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lcom/miaumaticas/app/MainActivity$4;
+        0x0000 - 0x0006 reg=1 (null) Lcom/miaumaticas/app/MainActivity;
+
+  Virtual methods   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity$4;)
+      name          : 'onReceiveValue'
+      type          : '(Ljava/lang/Object;)V'
+      access        : 0x1041 (PUBLIC BRIDGE SYNTHETIC)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 2
+      insns size    : 6 16-bit code units
+000e9c:                                        |[000e9c] com.miaumaticas.app.MainActivity$4.onReceiveValue:(Ljava/lang/Object;)V
+000eac: 1f01 2f00                              |0000: check-cast v1, Ljava/lang/String; // type@002f
+000eb0: 6e20 5600 1000                         |0002: invoke-virtual {v0, v1}, Lcom/miaumaticas/app/MainActivity$4;.onReceiveValue:(Ljava/lang/String;)V // method@0056
+000eb6: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=162
+      locals        :
+        0x0000 - 0x0006 reg=0 this Lcom/miaumaticas/app/MainActivity$4;
+        0x0000 - 0x0006 reg=1 (null) Ljava/lang/Object;
+
+    #1              : (in Lcom/miaumaticas/app/MainActivity$4;)
+      name          : 'onReceiveValue'
+      type          : '(Ljava/lang/String;)V'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 2
+      insns size    : 14 16-bit code units
+000eb8:                                        |[000eb8] com.miaumaticas.app.MainActivity$4.onReceiveValue:(Ljava/lang/String;)V
+000ec8: 1a00 e800                              |0000: const-string v0, "true" // string@00e8
+000ecc: 6e20 7100 2000                         |0002: invoke-virtual {v0, v2}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@0071
+000ed2: 0a02                                   |0005: move-result v2
+000ed4: 3902 0700                              |0006: if-nez v2, 000d // +0007
+000ed8: 5412 0800                              |0008: iget-object v2, v1, Lcom/miaumaticas/app/MainActivity$4;.this$0:Lcom/miaumaticas/app/MainActivity; // field@0008
+000edc: 6e10 5c00 0200                         |000a: invoke-virtual {v2}, Lcom/miaumaticas/app/MainActivity;.finish:()V // method@005c
+000ee2: 0e00                                   |000d: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=164
+        0x000d line=165
+      locals        :
+        0x0000 - 0x000e reg=1 this Lcom/miaumaticas/app/MainActivity$4;
+        0x0000 - 0x000e reg=2 (null) Ljava/lang/String;
+
+  source_file_idx   : 82 (MainActivity.java)
+
+Class #4            -
+  Class descriptor  : 'Lcom/miaumaticas/app/MainActivity;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Landroid/app/Activity;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'ORIGIN'
+      type          : 'Ljava/lang/String;'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : "https://appassets.androidplatform.net"
+    #1              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'PAPER'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 0
+    #2              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'START'
+      type          : 'Ljava/lang/String;'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : "https://appassets.androidplatform.net/assets/index.html"
+  Instance fields   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'web'
+      type          : 'Landroid/webkit/WebView;'
+      access        : 0x0002 (PRIVATE)
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : '<clinit>'
+      type          : '()V'
+      access        : 0x10008 (STATIC CONSTRUCTOR)
+      code          -
+      registers     : 3
+      ins           : 0
+      outs          : 3
+      insns size    : 13 16-bit code units
+001240:                                        |[001240] com.miaumaticas.app.MainActivity.<clinit>:()V
+001250: 1300 f900                              |0000: const/16 v0, #int 249 // #f9
+001254: 1301 ef00                              |0002: const/16 v1, #int 239 // #ef
+001258: 1302 ff00                              |0004: const/16 v2, #int 255 // #ff
+00125c: 7130 0600 0201                         |0006: invoke-static {v2, v0, v1}, Landroid/graphics/Color;.rgb:(III)I // method@0006
+001262: 0a00                                   |0009: move-result v0
+001264: 6700 0a00                              |000a: sput v0, Lcom/miaumaticas/app/MainActivity;.PAPER:I // field@000a
+001268: 0e00                                   |000c: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=30
+      locals        :
+
+    #1              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+00126c:                                        |[00126c] com.miaumaticas.app.MainActivity.<init>:()V
+00127c: 7010 0000 0000                         |0000: invoke-direct {v0}, Landroid/app/Activity;.<init>:()V // method@0000
+001282: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=27
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/miaumaticas/app/MainActivity;
+
+    #2              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'access$000'
+      type          : '(Lcom/miaumaticas/app/MainActivity;Landroid/net/Uri;)Z'
+      access        : 0x1008 (STATIC SYNTHETIC)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 2
+      insns size    : 5 16-bit code units
+001028:                                        |[001028] com.miaumaticas.app.MainActivity.access$000:(Lcom/miaumaticas/app/MainActivity;Landroid/net/Uri;)Z
+001038: 7020 5f00 1000                         |0000: invoke-direct {v0, v1}, Lcom/miaumaticas/app/MainActivity;.isLocal:(Landroid/net/Uri;)Z // method@005f
+00103e: 0a00                                   |0003: move-result v0
+001040: 0f00                                   |0004: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=27
+      locals        :
+        0x0000 - 0x0005 reg=0 (null) Lcom/miaumaticas/app/MainActivity;
+        0x0000 - 0x0005 reg=1 (null) Landroid/net/Uri;
+
+    #3              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'access$100'
+      type          : '(Lcom/miaumaticas/app/MainActivity;Landroid/net/Uri;)Landroid/webkit/WebResourceResponse;'
+      access        : 0x1008 (STATIC SYNTHETIC)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 2
+      insns size    : 5 16-bit code units
+000ee4:                                        |[000ee4] com.miaumaticas.app.MainActivity.access$100:(Lcom/miaumaticas/app/MainActivity;Landroid/net/Uri;)Landroid/webkit/WebResourceResponse;
+000ef4: 7020 5b00 1000                         |0000: invoke-direct {v0, v1}, Lcom/miaumaticas/app/MainActivity;.asset:(Landroid/net/Uri;)Landroid/webkit/WebResourceResponse; // method@005b
+000efa: 0c00                                   |0003: move-result-object v0
+000efc: 1100                                   |0004: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=27
+      locals        :
+        0x0000 - 0x0005 reg=0 (null) Lcom/miaumaticas/app/MainActivity;
+        0x0000 - 0x0005 reg=1 (null) Landroid/net/Uri;
+
+    #4              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'asset'
+      type          : '(Landroid/net/Uri;)Landroid/webkit/WebResourceResponse;'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 4
+      insns size    : 98 16-bit code units
+000f00:                                        |[000f00] com.miaumaticas.app.MainActivity.asset:(Landroid/net/Uri;)Landroid/webkit/WebResourceResponse;
+000f10: 7020 5f00 4300                         |0000: invoke-direct {v3, v4}, Lcom/miaumaticas/app/MainActivity;.isLocal:(Landroid/net/Uri;)Z // method@005f
+000f16: 0a00                                   |0003: move-result v0
+000f18: 3900 0700                              |0004: if-nez v0, 000b // +0007
+000f1c: 7010 6100 0300                         |0006: invoke-direct {v3}, Lcom/miaumaticas/app/MainActivity;.missing:()Landroid/webkit/WebResourceResponse; // method@0061
+000f22: 0c04                                   |0009: move-result-object v4
+000f24: 1104                                   |000a: return-object v4
+000f26: 6e10 0800 0400                         |000b: invoke-virtual {v4}, Landroid/net/Uri;.getPath:()Ljava/lang/String; // method@0008
+000f2c: 0c04                                   |000e: move-result-object v4
+000f2e: 1a00 1300                              |000f: const-string v0, "/assets/" // string@0013
+000f32: 6e10 7200 0000                         |0011: invoke-virtual {v0}, Ljava/lang/String;.length:()I // method@0072
+000f38: 0a00                                   |0014: move-result v0
+000f3a: 6e20 7400 0400                         |0015: invoke-virtual {v4, v0}, Ljava/lang/String;.substring:(I)Ljava/lang/String; // method@0074
+000f40: 0c04                                   |0018: move-result-object v4
+000f42: 6e10 7200 0400                         |0019: invoke-virtual {v4}, Ljava/lang/String;.length:()I // method@0072
+000f48: 0a00                                   |001c: move-result v0
+000f4a: 3800 4000                              |001d: if-eqz v0, 005d // +0040
+000f4e: 1a00 0100                              |001f: const-string v0, ".." // string@0001
+000f52: 6e20 6f00 0400                         |0021: invoke-virtual {v4, v0}, Ljava/lang/String;.contains:(Ljava/lang/CharSequence;)Z // method@006f
+000f58: 0a00                                   |0024: move-result v0
+000f5a: 3900 3800                              |0025: if-nez v0, 005d // +0038
+000f5e: 1a00 6800                              |0027: const-string v0, "\\" // string@0068
+000f62: 6e20 6f00 0400                         |0029: invoke-virtual {v4, v0}, Ljava/lang/String;.contains:(Ljava/lang/CharSequence;)Z // method@006f
+000f68: 0a00                                   |002c: move-result v0
+000f6a: 3900 3000                              |002d: if-nez v0, 005d // +0030
+000f6e: 1a00 1200                              |002f: const-string v0, "/" // string@0012
+000f72: 6e20 7300 0400                         |0031: invoke-virtual {v4, v0}, Ljava/lang/String;.startsWith:(Ljava/lang/String;)Z // method@0073
+000f78: 0a00                                   |0034: move-result v0
+000f7a: 3800 0300                              |0035: if-eqz v0, 0038 // +0003
+000f7e: 2826                                   |0037: goto 005d // +0026
+000f80: 6e10 5d00 0300                         |0038: invoke-virtual {v3}, Lcom/miaumaticas/app/MainActivity;.getAssets:()Landroid/content/res/AssetManager; // method@005d
+000f86: 0c00                                   |003b: move-result-object v0
+000f88: 6e20 0500 4000                         |003c: invoke-virtual {v0, v4}, Landroid/content/res/AssetManager;.open:(Ljava/lang/String;)Ljava/io/InputStream; // method@0005
+000f8e: 0c00                                   |003f: move-result-object v0
+000f90: 2201 1400                              |0040: new-instance v1, Landroid/webkit/WebResourceResponse; // type@0014
+000f94: 7020 6000 4300                         |0042: invoke-direct {v3, v4}, Lcom/miaumaticas/app/MainActivity;.mime:(Ljava/lang/String;)Ljava/lang/String; // method@0060
+000f9a: 0c04                                   |0045: move-result-object v4
+000f9c: 1a02 5a00                              |0046: const-string v2, "UTF-8" // string@005a
+000fa0: 7040 2100 4102                         |0048: invoke-direct {v1, v4, v2, v0}, Landroid/webkit/WebResourceResponse;.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/io/InputStream;)V // method@0021
+000fa6: 1a04 1800                              |004b: const-string v4, "Cache-Control" // string@0018
+000faa: 1a00 a800                              |004d: const-string v0, "no-cache" // string@00a8
+000fae: 7120 7700 0400                         |004f: invoke-static {v4, v0}, Ljava/util/Collections;.singletonMap:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map; // method@0077
+000fb4: 0c04                                   |0052: move-result-object v4
+000fb6: 6e20 2200 4100                         |0053: invoke-virtual {v1, v4}, Landroid/webkit/WebResourceResponse;.setResponseHeaders:(Ljava/util/Map;)V // method@0022
+000fbc: 1101                                   |0056: return-object v1
+000fbe: 0d04                                   |0057: move-exception v4
+000fc0: 7010 6100 0300                         |0058: invoke-direct {v3}, Lcom/miaumaticas/app/MainActivity;.missing:()Landroid/webkit/WebResourceResponse; // method@0061
+000fc6: 0c04                                   |005b: move-result-object v4
+000fc8: 1104                                   |005c: return-object v4
+000fca: 7010 6100 0300                         |005d: invoke-direct {v3}, Lcom/miaumaticas/app/MainActivity;.missing:()Landroid/webkit/WebResourceResponse; // method@0061
+000fd0: 0c04                                   |0060: move-result-object v4
+000fd2: 1104                                   |0061: return-object v4
+      catches       : 1
+        0x0038 - 0x0056
+          Ljava/lang/Exception; -> 0x0057
+      positions     :
+        0x0000 line=124
+        0x000b line=125
+        0x0019 line=126
+        0x0038 line=128
+        0x0040 line=129
+        0x004b line=130
+        0x0056 line=131
+        0x0057 line=132
+        0x005d line=126
+      locals        :
+        0x0000 - 0x0062 reg=3 this Lcom/miaumaticas/app/MainActivity;
+        0x0000 - 0x0062 reg=4 (null) Landroid/net/Uri;
+
+    #5              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'isLocal'
+      type          : '(Landroid/net/Uri;)Z'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 4
+      ins           : 2
+      outs          : 2
+      insns size    : 53 16-bit code units
+001044:                                        |[001044] com.miaumaticas.app.MainActivity.isLocal:(Landroid/net/Uri;)Z
+001054: 1a00 9500                              |0000: const-string v0, "https" // string@0095
+001058: 6e10 0a00 0300                         |0002: invoke-virtual {v3}, Landroid/net/Uri;.getScheme:()Ljava/lang/String; // method@000a
+00105e: 0c01                                   |0005: move-result-object v1
+001060: 6e20 7100 1000                         |0006: invoke-virtual {v0, v1}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@0071
+001066: 0a00                                   |0009: move-result v0
+001068: 3800 2900                              |000a: if-eqz v0, 0033 // +0029
+00106c: 1a00 6e00                              |000c: const-string v0, "appassets.androidplatform.net" // string@006e
+001070: 6e10 0700 0300                         |000e: invoke-virtual {v3}, Landroid/net/Uri;.getHost:()Ljava/lang/String; // method@0007
+001076: 0c01                                   |0011: move-result-object v1
+001078: 6e20 7100 1000                         |0012: invoke-virtual {v0, v1}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@0071
+00107e: 0a00                                   |0015: move-result v0
+001080: 3800 1d00                              |0016: if-eqz v0, 0033 // +001d
+001084: 6e10 0900 0300                         |0018: invoke-virtual {v3}, Landroid/net/Uri;.getPort:()I // method@0009
+00108a: 0a00                                   |001b: move-result v0
+00108c: 12f1                                   |001c: const/4 v1, #int -1 // #ff
+00108e: 3310 1600                              |001d: if-ne v0, v1, 0033 // +0016
+001092: 6e10 0800 0300                         |001f: invoke-virtual {v3}, Landroid/net/Uri;.getPath:()Ljava/lang/String; // method@0008
+001098: 0c00                                   |0022: move-result-object v0
+00109a: 3800 1000                              |0023: if-eqz v0, 0033 // +0010
+00109e: 6e10 0800 0300                         |0025: invoke-virtual {v3}, Landroid/net/Uri;.getPath:()Ljava/lang/String; // method@0008
+0010a4: 0c03                                   |0028: move-result-object v3
+0010a6: 1a00 1300                              |0029: const-string v0, "/assets/" // string@0013
+0010aa: 6e20 7300 0300                         |002b: invoke-virtual {v3, v0}, Ljava/lang/String;.startsWith:(Ljava/lang/String;)Z // method@0073
+0010b0: 0a03                                   |002e: move-result v3
+0010b2: 3803 0400                              |002f: if-eqz v3, 0033 // +0004
+0010b6: 1213                                   |0031: const/4 v3, #int 1 // #1
+0010b8: 2802                                   |0032: goto 0034 // +0002
+0010ba: 1203                                   |0033: const/4 v3, #int 0 // #0
+0010bc: 0f03                                   |0034: return v3
+      catches       : (none)
+      positions     :
+        0x0000 line=119
+        0x0018 line=120
+        0x0034 line=119
+      locals        :
+        0x0000 - 0x0035 reg=2 this Lcom/miaumaticas/app/MainActivity;
+        0x0000 - 0x0035 reg=3 (null) Landroid/net/Uri;
+
+    #6              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'mime'
+      type          : '(Ljava/lang/String;)Ljava/lang/String;'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 2
+      insns size    : 183 16-bit code units
+0010c0:                                        |[0010c0] com.miaumaticas.app.MainActivity.mime:(Ljava/lang/String;)Ljava/lang/String;
+0010d0: 6200 1100                              |0000: sget-object v0, Ljava/util/Locale;.ROOT:Ljava/util/Locale; // field@0011
+0010d4: 6e20 7500 0200                         |0002: invoke-virtual {v2, v0}, Ljava/lang/String;.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String; // method@0075
+0010da: 0c02                                   |0005: move-result-object v2
+0010dc: 1a00 0300                              |0006: const-string v0, ".html" // string@0003
+0010e0: 6e20 7000 0200                         |0008: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+0010e6: 0a00                                   |000b: move-result v0
+0010e8: 3800 0500                              |000c: if-eqz v0, 0011 // +0005
+0010ec: 1a02 e300                              |000e: const-string v2, "text/html" // string@00e3
+0010f0: 1102                                   |0010: return-object v2
+0010f2: 1a00 0600                              |0011: const-string v0, ".js" // string@0006
+0010f6: 6e20 7000 0200                         |0013: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+0010fc: 0a00                                   |0016: move-result v0
+0010fe: 3800 0500                              |0017: if-eqz v0, 001c // +0005
+001102: 1a02 6f00                              |0019: const-string v2, "application/javascript" // string@006f
+001106: 1102                                   |001b: return-object v2
+001108: 1a00 0200                              |001c: const-string v0, ".css" // string@0002
+00110c: 6e20 7000 0200                         |001e: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+001112: 0a00                                   |0021: move-result v0
+001114: 3800 0500                              |0022: if-eqz v0, 0027 // +0005
+001118: 1a02 e200                              |0024: const-string v2, "text/css" // string@00e2
+00111c: 1102                                   |0026: return-object v2
+00111e: 1a00 0c00                              |0027: const-string v0, ".svg" // string@000c
+001122: 6e20 7000 0200                         |0029: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+001128: 0a00                                   |002c: move-result v0
+00112a: 3800 0500                              |002d: if-eqz v0, 0032 // +0005
+00112e: 1a02 9d00                              |002f: const-string v2, "image/svg+xml" // string@009d
+001132: 1102                                   |0031: return-object v2
+001134: 1a00 0b00                              |0032: const-string v0, ".png" // string@000b
+001138: 6e20 7000 0200                         |0034: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+00113e: 0a00                                   |0037: move-result v0
+001140: 3800 0500                              |0038: if-eqz v0, 003d // +0005
+001144: 1a02 9c00                              |003a: const-string v2, "image/png" // string@009c
+001148: 1102                                   |003c: return-object v2
+00114a: 1a00 0f00                              |003d: const-string v0, ".webp" // string@000f
+00114e: 6e20 7000 0200                         |003f: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+001154: 0a00                                   |0042: move-result v0
+001156: 3800 0500                              |0043: if-eqz v0, 0048 // +0005
+00115a: 1a02 9e00                              |0045: const-string v2, "image/webp" // string@009e
+00115e: 1102                                   |0047: return-object v2
+001160: 1a00 0500                              |0048: const-string v0, ".jpg" // string@0005
+001164: 6e20 7000 0200                         |004a: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+00116a: 0a00                                   |004d: move-result v0
+00116c: 3900 6600                              |004e: if-nez v0, 00b4 // +0066
+001170: 1a00 0400                              |0050: const-string v0, ".jpeg" // string@0004
+001174: 6e20 7000 0200                         |0052: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+00117a: 0a00                                   |0055: move-result v0
+00117c: 3800 0300                              |0056: if-eqz v0, 0059 // +0003
+001180: 285c                                   |0058: goto 00b4 // +005c
+001182: 1a00 0e00                              |0059: const-string v0, ".wav" // string@000e
+001186: 6e20 7000 0200                         |005b: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+00118c: 0a00                                   |005e: move-result v0
+00118e: 3800 0500                              |005f: if-eqz v0, 0064 // +0005
+001192: 1a02 7500                              |0061: const-string v2, "audio/wav" // string@0075
+001196: 1102                                   |0063: return-object v2
+001198: 1a00 0800                              |0064: const-string v0, ".mp3" // string@0008
+00119c: 6e20 7000 0200                         |0066: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+0011a2: 0a00                                   |0069: move-result v0
+0011a4: 3800 0500                              |006a: if-eqz v0, 006f // +0005
+0011a8: 1a02 7300                              |006c: const-string v2, "audio/mpeg" // string@0073
+0011ac: 1102                                   |006e: return-object v2
+0011ae: 1a00 0900                              |006f: const-string v0, ".ogg" // string@0009
+0011b2: 6e20 7000 0200                         |0071: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+0011b8: 0a00                                   |0074: move-result v0
+0011ba: 3800 0500                              |0075: if-eqz v0, 007a // +0005
+0011be: 1a02 7400                              |0077: const-string v2, "audio/ogg" // string@0074
+0011c2: 1102                                   |0079: return-object v2
+0011c4: 1a00 1100                              |007a: const-string v0, ".woff2" // string@0011
+0011c8: 6e20 7000 0200                         |007c: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+0011ce: 0a00                                   |007f: move-result v0
+0011d0: 3800 0500                              |0080: if-eqz v0, 0085 // +0005
+0011d4: 1a02 8500                              |0082: const-string v2, "font/woff2" // string@0085
+0011d8: 1102                                   |0084: return-object v2
+0011da: 1a00 1000                              |0085: const-string v0, ".woff" // string@0010
+0011de: 6e20 7000 0200                         |0087: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+0011e4: 0a00                                   |008a: move-result v0
+0011e6: 3800 0500                              |008b: if-eqz v0, 0090 // +0005
+0011ea: 1a02 8400                              |008d: const-string v2, "font/woff" // string@0084
+0011ee: 1102                                   |008f: return-object v2
+0011f0: 1a00 0d00                              |0090: const-string v0, ".ttf" // string@000d
+0011f4: 6e20 7000 0200                         |0092: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+0011fa: 0a00                                   |0095: move-result v0
+0011fc: 3800 0500                              |0096: if-eqz v0, 009b // +0005
+001200: 1a02 8300                              |0098: const-string v2, "font/ttf" // string@0083
+001204: 1102                                   |009a: return-object v2
+001206: 1a00 0a00                              |009b: const-string v0, ".otf" // string@000a
+00120a: 6e20 7000 0200                         |009d: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+001210: 0a00                                   |00a0: move-result v0
+001212: 3800 0500                              |00a1: if-eqz v0, 00a6 // +0005
+001216: 1a02 8200                              |00a3: const-string v2, "font/otf" // string@0082
+00121a: 1102                                   |00a5: return-object v2
+00121c: 1a00 0700                              |00a6: const-string v0, ".json" // string@0007
+001220: 6e20 7000 0200                         |00a8: invoke-virtual {v2, v0}, Ljava/lang/String;.endsWith:(Ljava/lang/String;)Z // method@0070
+001226: 0a02                                   |00ab: move-result v2
+001228: 3802 0500                              |00ac: if-eqz v2, 00b1 // +0005
+00122c: 1a02 7000                              |00ae: const-string v2, "application/json" // string@0070
+001230: 1102                                   |00b0: return-object v2
+001232: 1a02 7100                              |00b1: const-string v2, "application/octet-stream" // string@0071
+001236: 1102                                   |00b3: return-object v2
+001238: 1a02 9b00                              |00b4: const-string v2, "image/jpeg" // string@009b
+00123c: 1102                                   |00b6: return-object v2
+      catches       : (none)
+      positions     :
+        0x0000 line=141
+        0x0006 line=142
+        0x0011 line=143
+        0x001c line=144
+        0x0027 line=145
+        0x0032 line=146
+        0x003d line=147
+        0x0048 line=148
+        0x0059 line=149
+        0x0064 line=150
+        0x006f line=151
+        0x007a line=152
+        0x0085 line=153
+        0x0090 line=154
+        0x009b line=155
+        0x00a6 line=156
+        0x00b1 line=157
+        0x00b4 line=148
+      locals        :
+        0x0000 - 0x00b7 reg=1 this Lcom/miaumaticas/app/MainActivity;
+        0x0000 - 0x00b7 reg=2 (null) Ljava/lang/String;
+
+    #7              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'missing'
+      type          : '()Landroid/webkit/WebResourceResponse;'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 9
+      ins           : 1
+      outs          : 7
+      insns size    : 27 16-bit code units
+000fe0:                                        |[000fe0] com.miaumaticas.app.MainActivity.missing:()Landroid/webkit/WebResourceResponse;
+000ff0: 2207 1400                              |0000: new-instance v7, Landroid/webkit/WebResourceResponse; // type@0014
+000ff4: 7100 7600 0000                         |0002: invoke-static {}, Ljava/util/Collections;.emptyMap:()Ljava/util/Map; // method@0076
+000ffa: 0c05                                   |0005: move-result-object v5
+000ffc: 2206 2a00                              |0006: new-instance v6, Ljava/io/ByteArrayInputStream; // type@002a
+001000: 1200                                   |0008: const/4 v0, #int 0 // #0
+001002: 2300 3500                              |0009: new-array v0, v0, [B // type@0035
+001006: 7020 6d00 0600                         |000b: invoke-direct {v6, v0}, Ljava/io/ByteArrayInputStream;.<init>:([B)V // method@006d
+00100c: 1a01 e400                              |000e: const-string v1, "text/plain" // string@00e4
+001010: 1a02 5a00                              |0010: const-string v2, "UTF-8" // string@005a
+001014: 1303 9401                              |0012: const/16 v3, #int 404 // #194
+001018: 1a04 5300                              |0014: const-string v4, "Not found" // string@0053
+00101c: 0770                                   |0016: move-object v0, v7
+00101e: 7607 2000 0000                         |0017: invoke-direct/range {v0, v1, v2, v3, v4, v5, v6}, Landroid/webkit/WebResourceResponse;.<init>:(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/io/InputStream;)V // method@0020
+001024: 1107                                   |001a: return-object v7
+      catches       : (none)
+      positions     :
+        0x0000 line=136
+      locals        :
+        0x0000 - 0x001b reg=8 this Lcom/miaumaticas/app/MainActivity;
+
+  Virtual methods   -
+    #0              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'onBackPressed'
+      type          : '()V'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 3
+      insns size    : 21 16-bit code units
+001284:                                        |[001284] com.miaumaticas.app.MainActivity.onBackPressed:()V
+001294: 5430 0c00                              |0000: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001298: 3900 0600                              |0002: if-nez v0, 0008 // +0006
+00129c: 6e10 5c00 0300                         |0004: invoke-virtual {v3}, Lcom/miaumaticas/app/MainActivity;.finish:()V // method@005c
+0012a2: 0e00                                   |0007: return-void
+0012a4: 5430 0c00                              |0008: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0012a8: 2201 1d00                              |000a: new-instance v1, Lcom/miaumaticas/app/MainActivity$4; // type@001d
+0012ac: 7020 5400 3100                         |000c: invoke-direct {v1, v3}, Lcom/miaumaticas/app/MainActivity$4;.<init>:(Lcom/miaumaticas/app/MainActivity;)V // method@0054
+0012b2: 1a02 0000                              |000f: const-string v2, "(function(){try{return !!(window.MiauApp && window.MiauApp.handleBack && window.MiauApp.handleBack());}catch(e){return false;}})()" // string@0000
+0012b6: 6e30 3600 2001                         |0011: invoke-virtual {v0, v2, v1}, Landroid/webkit/WebView;.evaluateJavascript:(Ljava/lang/String;Landroid/webkit/ValueCallback;)V // method@0036
+0012bc: 0e00                                   |0014: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=161
+        0x0008 line=162
+        0x0014 line=167
+      locals        :
+        0x0000 - 0x0015 reg=3 this Lcom/miaumaticas/app/MainActivity;
+
+    #1              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'onCreate'
+      type          : '(Landroid/os/Bundle;)V'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 6
+      ins           : 2
+      outs          : 3
+      insns size    : 259 16-bit code units
+0012c0:                                        |[0012c0] com.miaumaticas.app.MainActivity.onCreate:(Landroid/os/Bundle;)V
+0012d0: 6f20 0100 5400                         |0000: invoke-super {v4, v5}, Landroid/app/Activity;.onCreate:(Landroid/os/Bundle;)V // method@0001
+0012d6: 6e10 5e00 0400                         |0003: invoke-virtual {v4}, Lcom/miaumaticas/app/MainActivity;.getWindow:()Landroid/view/Window; // method@005e
+0012dc: 0c05                                   |0006: move-result-object v5
+0012de: 6000 0a00                              |0007: sget v0, Lcom/miaumaticas/app/MainActivity;.PAPER:I // field@000a
+0012e2: 6e20 1300 0500                         |0009: invoke-virtual {v5, v0}, Landroid/view/Window;.setStatusBarColor:(I)V // method@0013
+0012e8: 6e10 5e00 0400                         |000c: invoke-virtual {v4}, Lcom/miaumaticas/app/MainActivity;.getWindow:()Landroid/view/Window; // method@005e
+0012ee: 0c05                                   |000f: move-result-object v5
+0012f0: 6000 0400                              |0010: sget v0, Landroid/os/Build$VERSION;.SDK_INT:I // field@0004
+0012f4: 1301 1a00                              |0012: const/16 v1, #int 26 // #1a
+0012f8: 3410 0500                              |0014: if-lt v0, v1, 0019 // +0005
+0012fc: 6000 0a00                              |0016: sget v0, Lcom/miaumaticas/app/MainActivity;.PAPER:I // field@000a
+001300: 280b                                   |0018: goto 0023 // +000b
+001302: 1300 3400                              |0019: const/16 v0, #int 52 // #34
+001306: 1302 3b00                              |001b: const/16 v2, #int 59 // #3b
+00130a: 1303 2800                              |001d: const/16 v3, #int 40 // #28
+00130e: 7130 0600 0302                         |001f: invoke-static {v3, v0, v2}, Landroid/graphics/Color;.rgb:(III)I // method@0006
+001314: 0a00                                   |0022: move-result v0
+001316: 6e20 1100 0500                         |0023: invoke-virtual {v5, v0}, Landroid/view/Window;.setNavigationBarColor:(I)V // method@0011
+00131c: 6005 0400                              |0026: sget v5, Landroid/os/Build$VERSION;.SDK_INT:I // field@0004
+001320: 1300 1d00                              |0028: const/16 v0, #int 29 // #1d
+001324: 1202                                   |002a: const/4 v2, #int 0 // #0
+001326: 3405 1000                              |002b: if-lt v5, v0, 003b // +0010
+00132a: 6e10 5e00 0400                         |002d: invoke-virtual {v4}, Lcom/miaumaticas/app/MainActivity;.getWindow:()Landroid/view/Window; // method@005e
+001330: 0c05                                   |0030: move-result-object v5
+001332: 6e20 1400 2500                         |0031: invoke-virtual {v5, v2}, Landroid/view/Window;.setStatusBarContrastEnforced:(Z)V // method@0014
+001338: 6e10 5e00 0400                         |0034: invoke-virtual {v4}, Lcom/miaumaticas/app/MainActivity;.getWindow:()Landroid/view/Window; // method@005e
+00133e: 0c05                                   |0037: move-result-object v5
+001340: 6e20 1200 2500                         |0038: invoke-virtual {v5, v2}, Landroid/view/Window;.setNavigationBarContrastEnforced:(Z)V // method@0012
+001346: 6005 0400                              |003b: sget v5, Landroid/os/Build$VERSION;.SDK_INT:I // field@0004
+00134a: 1300 1e00                              |003d: const/16 v0, #int 30 // #1e
+00134e: 3405 1900                              |003f: if-lt v5, v0, 0058 // +0019
+001352: 6e10 5e00 0400                         |0041: invoke-virtual {v4}, Lcom/miaumaticas/app/MainActivity;.getWindow:()Landroid/view/Window; // method@005e
+001358: 0c05                                   |0044: move-result-object v5
+00135a: 6e20 1000 2500                         |0045: invoke-virtual {v5, v2}, Landroid/view/Window;.setDecorFitsSystemWindows:(Z)V // method@0010
+001360: 6e10 5e00 0400                         |0048: invoke-virtual {v4}, Lcom/miaumaticas/app/MainActivity;.getWindow:()Landroid/view/Window; // method@005e
+001366: 0c05                                   |004b: move-result-object v5
+001368: 6e10 0f00 0500                         |004c: invoke-virtual {v5}, Landroid/view/Window;.getInsetsController:()Landroid/view/WindowInsetsController; // method@000f
+00136e: 0c05                                   |004f: move-result-object v5
+001370: 3805 0700                              |0050: if-eqz v5, 0057 // +0007
+001374: 1300 1800                              |0052: const/16 v0, #int 24 // #18
+001378: 7230 1c00 0500                         |0054: invoke-interface {v5, v0, v0}, Landroid/view/WindowInsetsController;.setSystemBarsAppearance:(II)V // method@001c
+00137e: 2816                                   |0057: goto 006d // +0016
+001380: 0000                                   |0058: nop // spacer
+001382: 6005 0400                              |0059: sget v5, Landroid/os/Build$VERSION;.SDK_INT:I // field@0004
+001386: 3415 0500                              |005b: if-lt v5, v1, 0060 // +0005
+00138a: 1305 1027                              |005d: const/16 v5, #int 10000 // #2710
+00138e: 2803                                   |005f: goto 0062 // +0003
+001390: 1305 0027                              |0060: const/16 v5, #int 9984 // #2700
+001394: 6e10 5e00 0400                         |0062: invoke-virtual {v4}, Lcom/miaumaticas/app/MainActivity;.getWindow:()Landroid/view/Window; // method@005e
+00139a: 0c00                                   |0065: move-result-object v0
+00139c: 6e10 0e00 0000                         |0066: invoke-virtual {v0}, Landroid/view/Window;.getDecorView:()Landroid/view/View; // method@000e
+0013a2: 0c00                                   |0069: move-result-object v0
+0013a4: 6e20 0d00 5000                         |006a: invoke-virtual {v0, v5}, Landroid/view/View;.setSystemUiVisibility:(I)V // method@000d
+0013aa: 2205 1900                              |006d: new-instance v5, Landroid/widget/FrameLayout; // type@0019
+0013ae: 7020 4600 4500                         |006f: invoke-direct {v5, v4}, Landroid/widget/FrameLayout;.<init>:(Landroid/content/Context;)V // method@0046
+0013b4: 6000 0a00                              |0072: sget v0, Lcom/miaumaticas/app/MainActivity;.PAPER:I // field@000a
+0013b8: 6e20 4900 0500                         |0074: invoke-virtual {v5, v0}, Landroid/widget/FrameLayout;.setBackgroundColor:(I)V // method@0049
+0013be: 2200 1a00                              |0077: new-instance v0, Lcom/miaumaticas/app/MainActivity$1; // type@001a
+0013c2: 7020 4b00 4000                         |0079: invoke-direct {v0, v4}, Lcom/miaumaticas/app/MainActivity$1;.<init>:(Lcom/miaumaticas/app/MainActivity;)V // method@004b
+0013c8: 6e20 4a00 0500                         |007c: invoke-virtual {v5, v0}, Landroid/widget/FrameLayout;.setOnApplyWindowInsetsListener:(Landroid/view/View$OnApplyWindowInsetsListener;)V // method@004a
+0013ce: 2200 1600                              |007f: new-instance v0, Landroid/webkit/WebView; // type@0016
+0013d2: 7020 3400 4000                         |0081: invoke-direct {v0, v4}, Landroid/webkit/WebView;.<init>:(Landroid/content/Context;)V // method@0034
+0013d8: 5b40 0c00                              |0084: iput-object v0, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0013dc: 5440 0c00                              |0086: iget-object v0, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0013e0: 6001 0a00                              |0088: sget v1, Lcom/miaumaticas/app/MainActivity;.PAPER:I // field@000a
+0013e4: 6e20 3e00 1000                         |008a: invoke-virtual {v0, v1}, Landroid/webkit/WebView;.setBackgroundColor:(I)V // method@003e
+0013ea: 5440 0c00                              |008d: iget-object v0, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0013ee: 1221                                   |008f: const/4 v1, #int 2 // #2
+0013f0: 6e20 4000 1000                         |0090: invoke-virtual {v0, v1}, Landroid/webkit/WebView;.setOverScrollMode:(I)V // method@0040
+0013f6: 5440 0c00                              |0093: iget-object v0, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0013fa: 6e20 3f00 2000                         |0095: invoke-virtual {v0, v2}, Landroid/webkit/WebView;.setHapticFeedbackEnabled:(Z)V // method@003f
+001400: 5440 0c00                              |0098: iget-object v0, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001404: 6e10 3700 0000                         |009a: invoke-virtual {v0}, Landroid/webkit/WebView;.getSettings:()Landroid/webkit/WebSettings; // method@0037
+00140a: 0c00                                   |009d: move-result-object v0
+00140c: 1211                                   |009e: const/4 v1, #int 1 // #1
+00140e: 6e20 2e00 1000                         |009f: invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;.setJavaScriptEnabled:(Z)V // method@002e
+001414: 6e20 2c00 1000                         |00a2: invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;.setDomStorageEnabled:(Z)V // method@002c
+00141a: 6e20 2900 2000                         |00a5: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setDatabaseEnabled:(Z)V // method@0029
+001420: 6e20 2400 2000                         |00a8: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setAllowFileAccess:(Z)V // method@0024
+001426: 6e20 2300 2000                         |00ab: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setAllowContentAccess:(Z)V // method@0023
+00142c: 6e20 2500 2000                         |00ae: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setAllowFileAccessFromFileURLs:(Z)V // method@0025
+001432: 6e20 2600 2000                         |00b1: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setAllowUniversalAccessFromFileURLs:(Z)V // method@0026
+001438: 6e20 2700 1000                         |00b4: invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;.setBlockNetworkLoads:(Z)V // method@0027
+00143e: 6e20 3000 1000                         |00b7: invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;.setMixedContentMode:(I)V // method@0030
+001444: 6e20 2d00 2000                         |00ba: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setJavaScriptCanOpenWindowsAutomatically:(Z)V // method@002d
+00144a: 6e20 3100 2000                         |00bd: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setSupportMultipleWindows:(Z)V // method@0031
+001450: 6e20 2f00 1000                         |00c0: invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;.setMediaPlaybackRequiresUserGesture:(Z)V // method@002f
+001456: 6e20 3200 2000                         |00c3: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setSupportZoom:(Z)V // method@0032
+00145c: 6e20 2800 2000                         |00c6: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setBuiltInZoomControls:(Z)V // method@0028
+001462: 6e20 2b00 2000                         |00c9: invoke-virtual {v0, v2}, Landroid/webkit/WebSettings;.setDisplayZoomControls:(Z)V // method@002b
+001468: 1301 6400                              |00cc: const/16 v1, #int 100 // #64
+00146c: 6e20 3300 1000                         |00ce: invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;.setTextZoom:(I)V // method@0033
+001472: 1a01 5a00                              |00d1: const-string v1, "UTF-8" // string@005a
+001476: 6e20 2a00 1000                         |00d3: invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;.setDefaultTextEncodingName:(Ljava/lang/String;)V // method@002a
+00147c: 5440 0c00                              |00d6: iget-object v0, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001480: 2201 1b00                              |00d8: new-instance v1, Lcom/miaumaticas/app/MainActivity$2; // type@001b
+001484: 7020 4d00 4100                         |00da: invoke-direct {v1, v4}, Lcom/miaumaticas/app/MainActivity$2;.<init>:(Lcom/miaumaticas/app/MainActivity;)V // method@004d
+00148a: 6e20 4100 1000                         |00dd: invoke-virtual {v0, v1}, Landroid/webkit/WebView;.setWebChromeClient:(Landroid/webkit/WebChromeClient;)V // method@0041
+001490: 5440 0c00                              |00e0: iget-object v0, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001494: 2201 1c00                              |00e2: new-instance v1, Lcom/miaumaticas/app/MainActivity$3; // type@001c
+001498: 7020 4f00 4100                         |00e4: invoke-direct {v1, v4}, Lcom/miaumaticas/app/MainActivity$3;.<init>:(Lcom/miaumaticas/app/MainActivity;)V // method@004f
+00149e: 6e20 4200 1000                         |00e7: invoke-virtual {v0, v1}, Landroid/webkit/WebView;.setWebViewClient:(Landroid/webkit/WebViewClient;)V // method@0042
+0014a4: 5440 0c00                              |00ea: iget-object v0, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0014a8: 2201 1800                              |00ec: new-instance v1, Landroid/widget/FrameLayout$LayoutParams; // type@0018
+0014ac: 12f2                                   |00ee: const/4 v2, #int -1 // #ff
+0014ae: 7030 4500 2102                         |00ef: invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;.<init>:(II)V // method@0045
+0014b4: 6e30 4700 0501                         |00f2: invoke-virtual {v5, v0, v1}, Landroid/widget/FrameLayout;.addView:(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V // method@0047
+0014ba: 6e20 6700 5400                         |00f5: invoke-virtual {v4, v5}, Lcom/miaumaticas/app/MainActivity;.setContentView:(Landroid/view/View;)V // method@0067
+0014c0: 6e10 4800 0500                         |00f8: invoke-virtual {v5}, Landroid/widget/FrameLayout;.requestApplyInsets:()V // method@0048
+0014c6: 5445 0c00                              |00fb: iget-object v5, v4, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0014ca: 1a00 9700                              |00fd: const-string v0, "https://appassets.androidplatform.net/assets/index.html" // string@0097
+0014ce: 6e20 3800 0500                         |00ff: invoke-virtual {v5, v0}, Landroid/webkit/WebView;.loadUrl:(Ljava/lang/String;)V // method@0038
+0014d4: 0e00                                   |0102: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=34
+        0x0003 line=35
+        0x000c line=37
+        0x0026 line=38
+        0x002d line=39
+        0x0034 line=40
+        0x003b line=42
+        0x0041 line=43
+        0x0048 line=44
+        0x0050 line=45
+        0x0057 line=50
+        0x0058 line=51
+        0x0059 line=55
+        0x0062 line=56
+        0x006d line=59
+        0x0072 line=60
+        0x0077 line=61
+        0x007f line=73
+        0x0086 line=74
+        0x008d line=75
+        0x0093 line=76
+        0x0098 line=77
+        0x009e line=78
+        0x00a2 line=79
+        0x00a5 line=80
+        0x00a8 line=81
+        0x00ab line=82
+        0x00ae line=83
+        0x00b1 line=84
+        0x00b4 line=85
+        0x00b7 line=86
+        0x00ba line=87
+        0x00bd line=88
+        0x00c0 line=89
+        0x00c3 line=90
+        0x00c6 line=91
+        0x00c9 line=92
+        0x00cc line=93
+        0x00d1 line=94
+        0x00d6 line=95
+        0x00e0 line=98
+        0x00ea line=112
+        0x00f5 line=113
+        0x00f8 line=114
+        0x00fb line=115
+        0x0102 line=116
+      locals        :
+        0x0000 - 0x0103 reg=4 this Lcom/miaumaticas/app/MainActivity;
+        0x0000 - 0x0103 reg=5 (null) Landroid/os/Bundle;
+
+    #2              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'onDestroy'
+      type          : '()V'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 33 16-bit code units
+0014d8:                                        |[0014d8] com.miaumaticas.app.MainActivity.onDestroy:()V
+0014e8: 5420 0c00                              |0000: iget-object v0, v2, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0014ec: 3800 1b00                              |0002: if-eqz v0, 001d // +001b
+0014f0: 5420 0c00                              |0004: iget-object v0, v2, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0014f4: 6e10 4300 0000                         |0006: invoke-virtual {v0}, Landroid/webkit/WebView;.stopLoading:()V // method@0043
+0014fa: 5420 0c00                              |0009: iget-object v0, v2, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0014fe: 1a01 6900                              |000b: const-string v1, "about:blank" // string@0069
+001502: 6e20 3800 1000                         |000d: invoke-virtual {v0, v1}, Landroid/webkit/WebView;.loadUrl:(Ljava/lang/String;)V // method@0038
+001508: 5420 0c00                              |0010: iget-object v0, v2, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+00150c: 6e10 3c00 0000                         |0012: invoke-virtual {v0}, Landroid/webkit/WebView;.removeAllViews:()V // method@003c
+001512: 5420 0c00                              |0015: iget-object v0, v2, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001516: 6e10 3500 0000                         |0017: invoke-virtual {v0}, Landroid/webkit/WebView;.destroy:()V // method@0035
+00151c: 1200                                   |001a: const/4 v0, #int 0 // #0
+00151e: 5b20 0c00                              |001b: iput-object v0, v2, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001522: 6f10 0200 0200                         |001d: invoke-super {v2}, Landroid/app/Activity;.onDestroy:()V // method@0002
+001528: 0e00                                   |0020: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=188
+        0x0004 line=189
+        0x0009 line=190
+        0x0010 line=191
+        0x0015 line=192
+        0x001a line=193
+        0x001d line=195
+        0x0020 line=196
+      locals        :
+        0x0000 - 0x0021 reg=2 this Lcom/miaumaticas/app/MainActivity;
+
+    #3              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'onPause'
+      type          : '()V'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 3
+      insns size    : 26 16-bit code units
+00152c:                                        |[00152c] com.miaumaticas.app.MainActivity.onPause:()V
+00153c: 5430 0c00                              |0000: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001540: 3800 1400                              |0002: if-eqz v0, 0016 // +0014
+001544: 5430 0c00                              |0004: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001548: 1a01 eb00                              |0006: const-string v1, "window.dispatchEvent(new Event('app-paused'));" // string@00eb
+00154c: 1202                                   |0008: const/4 v2, #int 0 // #0
+00154e: 6e30 3600 1002                         |0009: invoke-virtual {v0, v1, v2}, Landroid/webkit/WebView;.evaluateJavascript:(Ljava/lang/String;Landroid/webkit/ValueCallback;)V // method@0036
+001554: 5430 0c00                              |000c: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001558: 6e10 3900 0000                         |000e: invoke-virtual {v0}, Landroid/webkit/WebView;.onPause:()V // method@0039
+00155e: 5430 0c00                              |0011: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001562: 6e10 3b00 0000                         |0013: invoke-virtual {v0}, Landroid/webkit/WebView;.pauseTimers:()V // method@003b
+001568: 6f10 0300 0300                         |0016: invoke-super {v3}, Landroid/app/Activity;.onPause:()V // method@0003
+00156e: 0e00                                   |0019: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=170
+        0x0004 line=171
+        0x000c line=172
+        0x0011 line=173
+        0x0016 line=175
+        0x0019 line=176
+      locals        :
+        0x0000 - 0x001a reg=3 this Lcom/miaumaticas/app/MainActivity;
+
+    #4              : (in Lcom/miaumaticas/app/MainActivity;)
+      name          : 'onResume'
+      type          : '()V'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 3
+      insns size    : 26 16-bit code units
+001570:                                        |[001570] com.miaumaticas.app.MainActivity.onResume:()V
+001580: 6f10 0400 0300                         |0000: invoke-super {v3}, Landroid/app/Activity;.onResume:()V // method@0004
+001586: 5430 0c00                              |0003: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+00158a: 3800 1400                              |0005: if-eqz v0, 0019 // +0014
+00158e: 5430 0c00                              |0007: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+001592: 6e10 3d00 0000                         |0009: invoke-virtual {v0}, Landroid/webkit/WebView;.resumeTimers:()V // method@003d
+001598: 5430 0c00                              |000c: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+00159c: 6e10 3a00 0000                         |000e: invoke-virtual {v0}, Landroid/webkit/WebView;.onResume:()V // method@003a
+0015a2: 5430 0c00                              |0011: iget-object v0, v3, Lcom/miaumaticas/app/MainActivity;.web:Landroid/webkit/WebView; // field@000c
+0015a6: 1a01 ec00                              |0013: const-string v1, "window.dispatchEvent(new Event('app-resumed'));" // string@00ec
+0015aa: 1202                                   |0015: const/4 v2, #int 0 // #0
+0015ac: 6e30 3600 1002                         |0016: invoke-virtual {v0, v1, v2}, Landroid/webkit/WebView;.evaluateJavascript:(Ljava/lang/String;Landroid/webkit/ValueCallback;)V // method@0036
+0015b2: 0e00                                   |0019: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=179
+        0x0003 line=180
+        0x0007 line=181
+        0x000c line=182
+        0x0011 line=183
+        0x0019 line=185
+      locals        :
+        0x0000 - 0x001a reg=3 this Lcom/miaumaticas/app/MainActivity;
+
+  source_file_idx   : 82 (MainActivity.java)
+
+Class #5            -
+  Class descriptor  : 'Lcom/miaumaticas/app/R$color;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lcom/miaumaticas/app/R$color;)
+      name          : 'icon_background'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 2130771968
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/R$color;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0015b4:                                        |[0015b4] com.miaumaticas.app.R$color.<init>:()V
+0015c4: 7010 6e00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@006e
+0015ca: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=11
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/miaumaticas/app/R$color;
+
+  Virtual methods   -
+  source_file_idx   : 86 (R.java)
+
+Class #6            -
+  Class descriptor  : 'Lcom/miaumaticas/app/R$drawable;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lcom/miaumaticas/app/R$drawable;)
+      name          : 'ic_launcher_foreground'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 2130837504
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/R$drawable;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0015cc:                                        |[0015cc] com.miaumaticas.app.R$drawable.<init>:()V
+0015dc: 7010 6e00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@006e
+0015e2: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=14
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/miaumaticas/app/R$drawable;
+
+  Virtual methods   -
+  source_file_idx   : 86 (R.java)
+
+Class #7            -
+  Class descriptor  : 'Lcom/miaumaticas/app/R$mipmap;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lcom/miaumaticas/app/R$mipmap;)
+      name          : 'ic_launcher'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 2130903040
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/R$mipmap;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0015e4:                                        |[0015e4] com.miaumaticas.app.R$mipmap.<init>:()V
+0015f4: 7010 6e00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@006e
+0015fa: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=17
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/miaumaticas/app/R$mipmap;
+
+  Virtual methods   -
+  source_file_idx   : 86 (R.java)
+
+Class #8            -
+  Class descriptor  : 'Lcom/miaumaticas/app/R$style;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lcom/miaumaticas/app/R$style;)
+      name          : 'AppTheme'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 2130968576
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/R$style;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0015fc:                                        |[0015fc] com.miaumaticas.app.R$style.<init>:()V
+00160c: 7010 6e00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@006e
+001612: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=20
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/miaumaticas/app/R$style;
+
+  Virtual methods   -
+  source_file_idx   : 86 (R.java)
+
+Class #9            -
+  Class descriptor  : 'Lcom/miaumaticas/app/R;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lcom/miaumaticas/app/R;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+001614:                                        |[001614] com.miaumaticas.app.R.<init>:()V
+001624: 7010 6e00 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@006e
+00162a: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=10
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/miaumaticas/app/R;
+
+  Virtual methods   -
+  source_file_idx   : 86 (R.java)
+

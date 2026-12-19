@@ -1,0 +1,26 @@
+{
+  "system_webview_version": "124.0.6367.219",
+  "libwebviewchromium_build_id": "68dabd72c6088238cbfc9a5fbfe211f916771df5",
+  "webview_apk_sha256": "fcbfe9634f8c60dc28ad13eb905a6aa5659d9a35e5893681d6230c6701ff5ec7",
+  "libwebviewchromium_sha256": "e154b524119b6670b824d3e11a1794bf32e4a497aef18ed5d76fbe6e01d4eded",
+  "snapshot_checks": [
+    {
+      "asset": "assets/snapshot_blob_32.bin",
+      "bytes": 77380,
+      "sha256": "076261004cdda7c75f65a560ca6d5e387b0c1ec1ea94a75f384aab03fc0338e1",
+      "expected_adler32": "0x51dbfb01",
+      "host_adler32": "0x51dbfb01",
+      "pass": true
+    },
+    {
+      "asset": "assets/snapshot_blob_64.bin",
+      "bytes": 74109,
+      "sha256": "f10aada9cfd5446cb0036ecb879f7262189e0ddeadaaeef33e1b236d49da6d48",
+      "expected_adler32": "0x882b7eae",
+      "host_adler32": "0x882b7eae",
+      "pass": true
+    }
+  ],
+  "scope": "Host verification; no identical ELF checksum test was executed on Android.",
+  "exact_webview_simd_host_check": "snapshot expected: 882b7eae\nscalar actual:    882b7eae\nWebView SIMD:     882b7eae\n"
+}
