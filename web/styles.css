@@ -265,7 +265,7 @@ body.reduce-motion .game-screen .answer.revealed,body.reduce-motion .quiz-screen
 
 /* In the collection only the cats scroll; navigation and rewards stay visible. */
 body.on-cats{height:100vh;height:100dvh;overflow:hidden}
-.cats-screen{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:14px 20px calc(10px + var(--safe-bottom));overflow:hidden;animation:none}
+.cats-screen{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px 20px calc(6px + var(--safe-bottom));overflow:hidden;animation:none}
 .cats-header{min-width:0}
 .cats-header .topbar{margin:0 0 14px}
 .gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -278,11 +278,11 @@ body.on-cats{height:100vh;height:100dvh;overflow:hidden}
 .cats-scroll::-webkit-scrollbar-thumb{background:#b4cbb8;border-radius:5px}
 .cats-scroll::-webkit-scrollbar-track{background:transparent}
 .cats-screen .cat-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.cats-screen .cat-card{padding:7px 8px 12px;border-radius:22px;min-width:0}
+.cats-screen .cat-card{padding:7px 8px 12px;border-width:2px;border-radius:22px;min-width:0}
 .cats-screen .cat-card .cat-art{width:min(100%,170px);height:auto;aspect-ratio:1;margin:0 auto 2px}
 .cats-screen .cat-card strong{font-size:17px;line-height:1.2;margin-bottom:3px}
-.cats-screen .cat-card>span:not(.selected-check){font-size:11px;line-height:1.3}
-.cats-footer{min-width:0;border-top:1px solid var(--line);padding-top:10px;background:var(--cream)}
+.cats-screen .cat-card>span:not(.selected-check){display:flex;align-items:center;justify-content:center;min-height:2.6em;margin-top:4px;font-size:11px;line-height:1.3}
+.cats-footer{min-width:0;align-self:end;border-top:1px solid var(--line);padding-top:6px;background:var(--cream)}
 .gallery-reward{display:flex;align-items:center;justify-content:center;gap:11px;max-width:480px;margin:auto}
 .gallery-reward>.icon{width:27px;height:27px;fill:var(--butter);stroke:#b58d37;flex:none}
 .gallery-reward p{color:var(--muted);font-size:11px;line-height:1.4}
@@ -290,7 +290,7 @@ body.on-cats{height:100vh;height:100dvh;overflow:hidden}
 .gallery-reward p>span{display:block}
 body.on-cats .toast{bottom:calc(88px + var(--safe-bottom));font-size:12px;padding:8px 14px}
 @media(min-width:620px){
-  .cats-screen{padding:20px 30px calc(15px + var(--safe-bottom));gap:14px}
+  .cats-screen{padding:20px 30px calc(8px + var(--safe-bottom));gap:12px}
   .cats-screen .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
   .cats-header .page-intro{font-size:14px}
   .cats-header .topbar{margin-bottom:18px}
@@ -298,7 +298,7 @@ body.on-cats .toast{bottom:calc(88px + var(--safe-bottom));font-size:12px;paddin
   .gallery-reward strong{font-size:13px}
 }
 @media(orientation:landscape) and (max-height:600px){
-  .cats-screen{max-width:960px;padding:9px 18px calc(7px + var(--safe-bottom));gap:7px}
+  .cats-screen{max-width:960px;padding:9px 18px calc(6px + var(--safe-bottom));gap:7px}
   .cats-header{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:40px auto;gap:7px 16px;align-items:center}
   .cats-header .topbar{grid-column:1/-1;grid-row:1;margin:0;height:40px}
   .cats-header .topbar .round-btn{width:40px;height:40px}

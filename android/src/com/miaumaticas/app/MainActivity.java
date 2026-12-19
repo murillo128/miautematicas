@@ -66,13 +66,22 @@ public final class MainActivity extends Activity {
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
                 if (Build.VERSION.SDK_INT >= 30) {
-                    Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                    int safeTypes = WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout();
+                    Insets bars = insets.getInsets(safeTypes);
                     view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                } else {
-                    view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                        insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                    // The native container already reserves these edges. Send explicit
+                    // zeroes so WebView clears its CSS safe areas, also after rotation.
+                    // Preserve other inset types, including the keyboard.
+                    return new WindowInsets.Builder(insets)
+                        .setInsets(safeTypes, Insets.NONE)
+                        .setInsetsIgnoringVisibility(safeTypes, Insets.NONE)
+                        .setDisplayCutout(null)
+                        .build();
                 }
-                return insets;
+                view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                WindowInsets remaining = insets.replaceSystemWindowInsets(0, 0, 0, 0).consumeStableInsets();
+                return Build.VERSION.SDK_INT >= 28 ? remaining.consumeDisplayCutout() : remaining;
             }
         });
         web = new WebView(this);

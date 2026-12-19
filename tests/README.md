@@ -36,6 +36,18 @@ Esta comprobación dirigida cubre el último cambio de Aprender sin repetir las 
 
 También comprueba que 10 × 10 = 100 quepa en una pantalla de 320 píxeles de ancho y que revelar la respuesta no desplace la cabecera, la operación ni los controles inferiores. `report-learn-1.3.1.json` registra los resultados y los hashes del código y del CSS examinados. La sección Aprender de `e2e.cjs` queda adaptada para futuras ejecuciones; su informe amplio anterior no se presenta como una repetición posterior a este último cambio.
 
+## Pie de galería y saludo al elegir en 1.3.2
+
+```sh
+node tests/gallery-footer-1.3.2.cjs
+```
+
+Esta prueba dirigida comprueba que el pie ocupe solo la altura de su contenido y quede junto al borde inferior, con un margen de 6 píxeles en móvil y 8 en tableta. Recorre 320 × 568, 360 × 780, 390 × 844, 393 × 852, 568 × 320, 740 × 360, 768 × 1024 y 1024 × 768: solo se desplazan los gatos, la cabecera y el pie permanecen fijos, Pipa resulta accesible y seleccionarla conserva los demás campos del progreso. Al regresar a Inicio, sus controles siguen visibles sin scroll. Una reserva web simulada de 48 píxeles comprueba que un área segura real siga respetándose.
+
+La selección de Pixel a 320 píxeles de ancho conserva la altura de todas las filas gracias al espacio reservado para dos líneas de subtítulo. El saludo de 900 milisegundos se activa inmediatamente, puede repetirse sobre el mismo gato y vuelve después a la animación habitual. Se comprueban su pausa y reanudación, los gatos bloqueados, ambas preferencias de movimiento reducido y la geometría fija de tarjeta, SVG exterior, cabecera, pie y cuadrícula durante la animación. El scroll se compara al entrar en el evento `click` y después de actualizar la tarjeta, para distinguir la restauración de la app del ajuste previo que puede efectuar el navegador al enfocar un botón.
+
+`report-gallery-footer-1.3.2.json` guarda el resultado y los hashes del código y de ambos archivos CSS examinados. La variable opcional `QA_BASELINE_CSS` permite proporcionar el CSS de 1.3.1 para comparar sus reglas, con un inset simulado de 48 píxeles, frente al diseño actual sin esa reserva duplicada. Esta comparación y el resto de la prueba se ejecutan en Chromium; no acreditan una ejecución nativa de la entrega de insets de Android. No se repite la suite aritmética de 180 preguntas para estos cambios de galería.
+
 ## Galería e informes anteriores
 
 `gallery-1.3.cjs` y `report-web-1.3.0.json` conservan la comprobación de la versión 1.3.0: diez tarjetas, desbloqueos de Luna a las 32 estrellas, Copito a las 40, Canela a las 49 y Pipa a las 60; conservación del progreso y selección; y desplazamiento exclusivo de la cuadrícula con cabecera y pie fijos. Los estados de estrellas utilizados para examinar los umbrales son datos de prueba explícitos.

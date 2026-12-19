@@ -1,5 +1,13 @@
 # Cambios de Miautemáticas
 
+## 1.3.2
+
+El pie de la galería se ajusta a su texto, queda alineado abajo y utiliza márgenes más pequeños. La zona de gatos aprovecha el espacio restante; la cabecera y el pie permanecen fijos. El contenedor Android deja de reenviar al WebView los márgenes de las barras del sistema que ya ha aplicado como padding, evitando una segunda reserva de espacio y el hueco inferior en WebView recientes. Los cambios de orientación reciben los valores actualizados; en Android 11 o posterior se conservan los demás tipos de margen, incluido el teclado.
+
+Al seleccionar un gato desbloqueado, el tick aparece junto a una celebración inmediata de 900 milisegundos: una expresión alegre y dos pequeños saltitos. La tarjeta conserva su tamaño y su posición, la galería mantiene el desplazamiento y el gato vuelve después a su saludo habitual. Volver a tocarlo repite la celebración. Se respetan la pausa y las preferencias de movimiento reducido; los gatos bloqueados siguen indicando las estrellas necesarias.
+
+Se mantienen el paquete, la firma original, los diez compañeros, las reglas de juego y el progreso de las versiones anteriores. Las pruebas web de la galería y la revisión del cambio nativo se documentan por separado; no se atribuye a esta versión una ejecución en un dispositivo Android.
+
 ## 1.3.1
 
 En Aprender, tocar al michi muestra la respuesta; volver a tocarlo pasa a la siguiente operación. Si la respuesta ya apareció al cumplirse los cinco segundos, el toque avanza directamente. El botón Siguiente y la vuelta a la operación anterior siguen disponibles. El último toque completa la tabla.

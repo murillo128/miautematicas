@@ -1,7 +1,7 @@
-/* Miautemáticas 1.3.1 — entirely local, with no external requests. */
+/* Miautemáticas 1.3.2 — entirely local, with no external requests. */
 (() => {
   'use strict';
-  const VERSION = '1.3.1';
+  const VERSION = '1.3.2';
   const STORAGE_KEY = 'miautematicas.progress.v1';
   const TABLES = Object.freeze(Array.from({ length: 10 }, (_, i) => i + 1));
   const QUIZ_FACTORS = Object.freeze(TABLES.slice(1, -1));
@@ -317,6 +317,19 @@
       }).join('')}</div></section>
       <footer class="cats-footer"><div class="gallery-reward">${icon('star')}<p><strong>¡Siempre ganas al terminar!</strong><span>Aprender: 1 estrella. Una ronda: 1, 2 o 3.<br>Con 5 aciertos ganas 2; con 8, ganas 3.</span></p></div></footer></main>`;
   }
+  function greetSelectedCat(button) {
+    const artwork = button?.querySelector('.cat-art');
+    if (!artwork || state.paused || data.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const finish = event => {
+      if (event.animationName !== 'plush-picked') return;
+      artwork.classList.remove('cat-picked');
+      artwork.removeEventListener('animationend', finish);
+      artwork.removeEventListener('animationcancel', finish);
+    };
+    artwork.addEventListener('animationend', finish);
+    artwork.addEventListener('animationcancel', finish);
+    artwork.classList.add('cat-picked');
+  }
   function celebrate(count) {
     if (data.reduceMotion || state.paused) return;
     document.querySelectorAll('.confetti').forEach(node => node.remove());
@@ -420,7 +433,9 @@
           render();
           const scroller = app.querySelector('.cats-scroll');
           if (scroller) scroller.scrollTop = scrollTop;
-          if (hadFocus) app.querySelector(`[data-cat="${item.id}"]`)?.focus({ preventScroll: true });
+          const selectedButton = app.querySelector(`[data-cat="${item.id}"]`);
+          if (hadFocus) selectedButton?.focus({ preventScroll: true });
+          greetSelectedCat(selectedButton);
           toast(`¡${item.name} juega contigo!`);
         }
         break;

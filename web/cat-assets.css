@@ -37,5 +37,11 @@
 @keyframes plush-happy-sway{0%,100%{transform:rotate(-1deg);}50%{transform:rotate(1deg);}}
 @keyframes plush-thought{0%,100%{transform:translateY(0);opacity:.65;}50%{transform:translateY(-4px);opacity:1;}}
 @keyframes plush-snooze{0%{transform:translate(0,4px);opacity:0;}25%,65%{opacity:.9;}100%{transform:translate(3px,-10px);opacity:0;}}
+/* A tap starts one immediate greeting inside the unchanged gallery card. */
+.cat-art.cat-picked .cat-whole{animation:plush-picked .9s ease-in-out both;}
+.cat-art.cat-picked .cat-pose{animation:none;transform:rotate(0);}
+.cat-art.cat-picked .cat-neutral{animation:none;opacity:0;}
+.cat-art.cat-picked .cat-greeting{animation:none;opacity:1;}
+@keyframes plush-picked{0%,100%{transform:translateY(0) rotate(0);}28%{transform:translateY(-9px) rotate(-2deg);}55%{transform:translateY(0) rotate(1deg);}76%{transform:translateY(-4px) rotate(1.5deg);}}
 body.miau-paused .cat-art *, .miau-motion-off .cat-art *{animation-play-state:paused!important;}
 @media(prefers-reduced-motion:reduce){.cat-art *{animation:none!important;}.cat-art .cat-eyelids{opacity:0;}.cat-art .cat-eyelids--asleep{opacity:1;}.cat-art .cat-neutral{opacity:1;}.cat-art .cat-greeting{opacity:0;}}
