@@ -169,7 +169,7 @@ def find_asset(client, release):
     raise RuntimeError('Asset lookup exceeded its bounded page count')
 
 
-def verify_asset(client, asset):
+def verify_asset(client, asset, *, published=False):
     require(asset.get('name') == FILENAME and asset.get('state') == 'uploaded',
             'Existing asset is incomplete or unexpected; nothing will be deleted or overwritten')
     require(asset.get('size') == EXPECTED_SIZE, 'Existing release asset has a different size')
@@ -180,7 +180,20 @@ def verify_asset(client, asset):
         data = client.asset_bytes(asset['id'])
         require(len(data) == EXPECTED_SIZE and sha256(data) == EXPECTED_SHA256,
                 'Existing release asset has a different SHA-256')
-    require(asset.get('browser_download_url') == DOWNLOAD_URL, 'Unexpected public download URL')
+    # GitHub assigns draft assets an untagged-* URL until the release is public.
+    # Validate that temporary URL's repository and filename, then require the
+    # exact permanent URL after publishing and fetching the asset again.
+    download = urlsplit(asset.get('browser_download_url', ''))
+    prefix = '/' + REPOSITORY + '/releases/download/'
+    require(download.scheme == 'https' and download.netloc == 'github.com'
+            and not download.query and not download.fragment
+            and download.path.startswith(prefix), 'Unexpected GitHub asset URL')
+    tail = download.path[len(prefix):].split('/')
+    require(len(tail) == 2 and tail[1] == FILENAME
+            and (tail[0] == TAG or re.fullmatch(r'untagged-[0-9a-f]+', tail[0]) is not None),
+            'Unexpected asset tag or filename')
+    if published:
+        require(asset.get('browser_download_url') == DOWNLOAD_URL, 'Unexpected public download URL')
 
 
 def publish(client, manifest, commit):
@@ -228,6 +241,9 @@ def publish(client, manifest, commit):
         release = client.json('PATCH', API_ROOT + '/releases/' + str(release['id']),
                               {'draft': False, 'make_latest': 'true'})
     require(not release.get('draft') and not release.get('prerelease'), 'Release is not publicly published')
+    asset = find_asset(client, release)
+    require(asset is not None, 'Published release is missing the APK asset')
+    verify_asset(client, asset, published=True)
     return DOWNLOAD_URL
 
 
