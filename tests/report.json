@@ -1,727 +1,785 @@
 {
-  "date": "2026-12-19T00:04:54.226Z",
-  "stage": "final targeted regression",
-  "appVersion": "1.3.0",
+  "date": "2026-12-19T00:41:38.386Z",
+  "appVersion": "1.3.1",
   "browser": "143.0.7499.4",
-  "scope": "Targeted web QA for 1.3: ten-cat catalogue, old progress fixture, four unlock thresholds, one natural Learn reward, decoded new artwork, isolated gallery scrolling, six quiz responses. Chromium/local HTTP only; no native Android execution or full 180-question repeat.",
-  "fixtures": "Saved-progress fixtures use the existing version1 storage key and explicit stars25,31/32,39/40,48/49,59/60. These are test states, not earned user progress.",
+  "scope": "Bundled web app via local HTTP. Real clock verifies the two-second correct-answer advance, persistent incorrect-answer feedback and button-border geometry. Controlled browser clock covers all 180 sampled questions, manual/early navigation, scoring and pauses. No Android device/emulator test.",
   "results": [
     {
-      "name": "Old progress remains intact; ten catalogue cards preserve the original six IDs",
+      "name": "Correct answer: two-second advance with the shrinking 4px border inside Siguiente",
       "ok": true,
-      "ms": 984
+      "ms": 3499
     },
     {
-      "name": "Each new threshold locks one star below, unlocks exactly and persists selection",
+      "name": "Incorrect answer stays visible in red with the green solution until Siguiente",
       "ok": true,
-      "ms": 2848
+      "ms": 4725
     },
     {
-      "name": "Completing Learn naturally unlocks Luna at 32 stars without resetting old progress",
+      "name": "All 100 selected-table products preserve factors1..10 and scoring after mistakes",
       "ok": true,
-      "ms": 1838
+      "ms": 53631
     },
     {
-      "name": "All ten cards render their own artwork and the three extra atlases decode",
+      "name": "40 mixed questions: factors and distractors2..9, three unique choices",
       "ok": true,
-      "ms": 604
+      "ms": 22764
     },
     {
-      "name": "Only the gallery grid scrolls; header/footer stay fixed and the last cat remains selectable",
+      "name": "40 exact divisions: divisor, quotient and choices2..9",
       "ok": true,
-      "ms": 3756
+      "ms": 22318
     },
     {
-      "name": "Home remains entirely visible and gallery scrolling never leaks into the page",
+      "name": "Learn retains ten table choices, ascending factors, tap and five-second reveal",
       "ok": true,
-      "ms": 1850
+      "ms": 3544
     },
     {
-      "name": "Six quiz answers preserve ranges, outcomes and automatic advance; leaving cancels pending next",
+      "name": "Background and confirmation pause the success countdown; failures remain manual",
       "ok": true,
-      "ms": 14001
+      "ms": 1966
     },
     {
-      "name": "No missing resources, browser runtime errors or external requests",
+      "name": "Early and repeated Siguiente clicks cancel the timer without skipping the next question",
       "ok": true,
-      "ms": 1
+      "ms": 592
+    },
+    {
+      "name": "Navigation and repeated resume events never skip a fresh question",
+      "ok": true,
+      "ms": 3307
+    },
+    {
+      "name": "Earned stars, selected kitten and mute preference survive reload",
+      "ok": true,
+      "ms": 949
+    },
+    {
+      "name": "Feedback and next button stay readable and reachable on small phones and landscape",
+      "ok": true,
+      "ms": 4243
+    },
+    {
+      "name": "Home fits without scroll, clipping or inaccessible controls on seven viewports",
+      "ok": true,
+      "ms": 1500
+    },
+    {
+      "name": "Home bottom actions remain clickable and do not leave stale home layout",
+      "ok": true,
+      "ms": 1468
+    },
+    {
+      "name": "No browser runtime errors or external requests",
+      "ok": true,
+      "ms": 0
     }
   ],
-  "quizAnswers": 6,
+  "sampledQuestions": {
+    "single": 100,
+    "mixed": 40,
+    "divide": 40
+  },
+  "totalSampledQuestions": 180,
   "realTiming": [
     {
-      "mode": "single",
-      "correct": true,
-      "elapsedMs": 2021
+      "outcome": "correct",
+      "advance": "automatic",
+      "elapsedMs": 2016
     },
     {
-      "mode": "single",
-      "correct": false,
-      "elapsedMs": 2031
-    },
-    {
-      "mode": "mixed",
-      "correct": true,
-      "elapsedMs": 2021
-    },
-    {
-      "mode": "mixed",
-      "correct": false,
-      "elapsedMs": 2021
-    },
-    {
-      "mode": "divide",
-      "correct": true,
-      "elapsedMs": 2021
-    }
-  ],
-  "atlases": [
-    {
-      "frame": "idle",
-      "width": 1254,
-      "height": 1254,
-      "cells": [
-        {
-          "visible": 0.6044869974441154,
-          "lowAlpha": 0.37892003732402935,
-          "meanLight": 49.61503355704711,
-          "hash": 107665900
-        },
-        {
-          "visible": 0.6035538967098056,
-          "lowAlpha": 0.3828552882469877,
-          "meanLight": 207.18726893862944,
-          "hash": 1184381276
-        },
-        {
-          "visible": 0.6018499736297619,
-          "lowAlpha": 0.383139275426995,
-          "meanLight": 130.80921244804006,
-          "hash": 3682446015
-        },
-        {
-          "visible": 0.6067183252870298,
-          "lowAlpha": 0.3781492149782953,
-          "meanLight": 136.6417251755261,
-          "hash": 3995866503
-        }
-      ]
-    },
-    {
-      "frame": "blink",
-      "width": 1254,
-      "height": 1254,
-      "cells": [
-        {
-          "visible": 0.6189703436244878,
-          "lowAlpha": 0.3712118138666883,
-          "meanLight": 57.05494745581301,
-          "hash": 3084978280
-        },
-        {
-          "visible": 0.6162116110187026,
-          "lowAlpha": 0.37539048237251005,
-          "meanLight": 214.70937301117095,
-          "hash": 3085240938
-        },
-        {
-          "visible": 0.6174286989330195,
-          "lowAlpha": 0.37368655929246625,
-          "meanLight": 138.6551897846989,
-          "hash": 176046594
-        },
-        {
-          "visible": 0.6210799626759707,
-          "lowAlpha": 0.36861535964947867,
-          "meanLight": 149.50619461319056,
-          "hash": 3990437664
-        }
-      ]
-    },
-    {
-      "frame": "happy",
-      "width": 1254,
-      "height": 1254,
-      "cells": [
-        {
-          "visible": 0.6212016714674023,
-          "lowAlpha": 0.36662744938942754,
-          "meanLight": 58.36947056774631,
-          "hash": 742889530
-        },
-        {
-          "visible": 0.6255426183617997,
-          "lowAlpha": 0.3647206783236642,
-          "meanLight": 208.27554748470564,
-          "hash": 1678292742
-        },
-        {
-          "visible": 0.6243661000446266,
-          "lowAlpha": 0.3642744127550813,
-          "meanLight": 133.39705436430603,
-          "hash": 3028756347
-        },
-        {
-          "visible": 0.6386871678364234,
-          "lowAlpha": 0.3494259402004138,
-          "meanLight": 150.19729403544414,
-          "hash": 2529146878
-        }
-      ]
+      "outcome": "incorrect",
+      "advance": "manual",
+      "observedStableMs": 3064
     }
   ],
   "layouts": [
     {
       "width": 320,
       "height": 568,
-      "top": {
-        "header": {
-          "left": 20,
-          "top": 14,
-          "right": 300,
-          "bottom": 122.984375,
-          "width": 280,
-          "height": 108.984375
+      "docW": 320,
+      "docH": 568,
+      "bodyW": 320,
+      "bodyH": 568,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 202.734375,
+          "top": 12.359375,
+          "right": 252.734375,
+          "bottom": 54.359375,
+          "width": 50,
+          "height": 42,
+          "hit": true
         },
-        "footer": {
-          "left": 20,
-          "top": 497.421875,
-          "right": 300,
-          "bottom": 558,
-          "width": 280,
-          "height": 60.578125
+        {
+          "text": "Ajustes",
+          "left": 258.734375,
+          "top": 11.359375,
+          "right": 302.734375,
+          "bottom": 55.359375,
+          "width": 44,
+          "height": 44,
+          "hit": true
         },
-        "scroll": {
-          "left": 20,
-          "top": 134.984375,
-          "right": 300,
-          "bottom": 485.421875,
-          "width": 280,
-          "height": 350.4375
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 17.265625,
+          "top": 259.109375,
+          "right": 156,
+          "bottom": 358.78125,
+          "width": 138.734375,
+          "height": 99.671875,
+          "hit": true
         },
-        "grid": {
-          "left": 26,
-          "top": 139.984375,
-          "right": 294,
-          "bottom": 1135.25,
-          "width": 268,
-          "height": 995.265625
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 164,
+          "top": 259.109375,
+          "right": 302.734375,
+          "bottom": 358.78125,
+          "width": 138.734375,
+          "height": 99.671875,
+          "hit": true
         },
-        "scrollTop": 0,
-        "clientHeight": 350,
-        "scrollHeight": 1010,
-        "docHeight": 568,
-        "docWidth": 320,
-        "windowY": 0,
-        "width": 320,
-        "height": 568
-      },
-      "bottom": {
-        "header": {
-          "left": 20,
-          "top": 14,
-          "right": 300,
-          "bottom": 122.984375,
-          "width": 280,
-          "height": 108.984375
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 17.265625,
+          "top": 366.78125,
+          "right": 156,
+          "bottom": 466.453125,
+          "width": 138.734375,
+          "height": 99.671875,
+          "hit": true
         },
-        "footer": {
-          "left": 20,
-          "top": 497.421875,
-          "right": 300,
-          "bottom": 558,
-          "width": 280,
-          "height": 60.578125
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 164,
+          "top": 366.78125,
+          "right": 302.734375,
+          "bottom": 466.453125,
+          "width": 138.734375,
+          "height": 99.671875,
+          "hit": true
         },
-        "scroll": {
-          "left": 20,
-          "top": 134.984375,
-          "right": 300,
-          "bottom": 485.421875,
-          "width": 280,
-          "height": 350.4375
+        {
+          "text": "Tu pandilla de gatitos 1/10\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 17.265625,
+          "top": 474.96875,
+          "right": 302.734375,
+          "bottom": 536.96875,
+          "width": 285.46875,
+          "height": 62,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "docW": 360,
+      "docH": 640,
+      "bodyW": 360,
+      "bodyH": 640,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 240.5625,
+          "top": 13.796875,
+          "right": 290.5625,
+          "bottom": 55.796875,
+          "width": 50,
+          "height": 42,
+          "hit": true
         },
-        "grid": {
-          "left": 26,
-          "top": -520.015625,
-          "right": 294,
-          "bottom": 475.25,
-          "width": 268,
-          "height": 995.265625
+        {
+          "text": "Ajustes",
+          "left": 296.5625,
+          "top": 12.796875,
+          "right": 340.5625,
+          "bottom": 56.796875,
+          "width": 44,
+          "height": 44,
+          "hit": true
         },
-        "scrollTop": 660,
-        "clientHeight": 350,
-        "scrollHeight": 1010,
-        "docHeight": 568,
-        "docWidth": 320,
-        "windowY": 0,
-        "width": 320,
-        "height": 568
-      },
-      "selectedScrollTop": 660
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 19.4375,
+          "top": 289.671875,
+          "right": 175.515625,
+          "bottom": 407.96875,
+          "width": 156.078125,
+          "height": 118.296875,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 184.46875,
+          "top": 289.671875,
+          "right": 340.5625,
+          "bottom": 407.96875,
+          "width": 156.09375,
+          "height": 118.296875,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 19.4375,
+          "top": 416.921875,
+          "right": 175.515625,
+          "bottom": 535.21875,
+          "width": 156.078125,
+          "height": 118.296875,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 184.46875,
+          "top": 416.921875,
+          "right": 340.5625,
+          "bottom": 535.21875,
+          "width": 156.09375,
+          "height": 118.296875,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/10\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 19.4375,
+          "top": 544.8125,
+          "right": 340.5625,
+          "bottom": 606.8125,
+          "width": 321.125,
+          "height": 62,
+          "hit": true
+        }
+      ]
     },
     {
       "width": 393,
       "height": 852,
-      "top": {
-        "header": {
-          "left": 20,
-          "top": 14,
-          "right": 373,
-          "bottom": 122.984375,
-          "width": 353,
-          "height": 108.984375
+      "docW": 393,
+      "docH": 852,
+      "bodyW": 393,
+      "bodyH": 852,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 271.78125,
+          "top": 18.03125,
+          "right": 321.78125,
+          "bottom": 60.03125,
+          "width": 50,
+          "height": 42,
+          "hit": true
         },
-        "footer": {
-          "left": 20,
-          "top": 781.421875,
-          "right": 373,
-          "bottom": 842,
-          "width": 353,
-          "height": 60.578125
+        {
+          "text": "Ajustes",
+          "left": 327.78125,
+          "top": 17.03125,
+          "right": 371.78125,
+          "bottom": 61.03125,
+          "width": 44,
+          "height": 44,
+          "hit": true
         },
-        "scroll": {
-          "left": 20,
-          "top": 134.984375,
-          "right": 373,
-          "bottom": 769.421875,
-          "width": 353,
-          "height": 634.4375
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 21.21875,
+          "top": 380.84375,
+          "right": 190.53125,
+          "bottom": 553.3125,
+          "width": 169.3125,
+          "height": 172.46875,
+          "hit": true
         },
-        "grid": {
-          "left": 26,
-          "top": 139.984375,
-          "right": 367,
-          "bottom": 1271.375,
-          "width": 341,
-          "height": 1131.390625
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 202.453125,
+          "top": 380.84375,
+          "right": 371.78125,
+          "bottom": 553.3125,
+          "width": 169.328125,
+          "height": 172.46875,
+          "hit": true
         },
-        "scrollTop": 0,
-        "clientHeight": 634,
-        "scrollHeight": 1146,
-        "docHeight": 852,
-        "docWidth": 393,
-        "windowY": 0,
-        "width": 393,
-        "height": 852
-      },
-      "bottom": {
-        "header": {
-          "left": 20,
-          "top": 14,
-          "right": 373,
-          "bottom": 122.984375,
-          "width": 353,
-          "height": 108.984375
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 21.21875,
+          "top": 565.234375,
+          "right": 190.53125,
+          "bottom": 737.703125,
+          "width": 169.3125,
+          "height": 172.46875,
+          "hit": true
         },
-        "footer": {
-          "left": 20,
-          "top": 781.421875,
-          "right": 373,
-          "bottom": 842,
-          "width": 353,
-          "height": 60.578125
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 202.453125,
+          "top": 565.234375,
+          "right": 371.78125,
+          "bottom": 737.703125,
+          "width": 169.328125,
+          "height": 172.46875,
+          "hit": true
         },
-        "scroll": {
-          "left": 20,
-          "top": 134.984375,
-          "right": 373,
-          "bottom": 769.421875,
-          "width": 353,
-          "height": 634.4375
+        {
+          "text": "Tu pandilla de gatitos 1/10\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 21.21875,
+          "top": 750.46875,
+          "right": 371.78125,
+          "bottom": 812.46875,
+          "width": 350.5625,
+          "height": 62,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "docW": 412,
+      "docH": 915,
+      "bodyW": 412,
+      "bodyH": 915,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 289.765625,
+          "top": 19.296875,
+          "right": 339.765625,
+          "bottom": 61.296875,
+          "width": 50,
+          "height": 42,
+          "hit": true
         },
-        "grid": {
-          "left": 26,
-          "top": -372.015625,
-          "right": 367,
-          "bottom": 759.375,
-          "width": 341,
-          "height": 1131.390625
+        {
+          "text": "Ajustes",
+          "left": 345.765625,
+          "top": 18.296875,
+          "right": 389.765625,
+          "bottom": 62.296875,
+          "width": 44,
+          "height": 44,
+          "hit": true
         },
-        "scrollTop": 512,
-        "clientHeight": 634,
-        "scrollHeight": 1146,
-        "docHeight": 852,
-        "docWidth": 393,
-        "windowY": 0,
-        "width": 393,
-        "height": 852
-      },
-      "selectedScrollTop": 512
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 22.234375,
+          "top": 407.59375,
+          "right": 199.59375,
+          "bottom": 596.3125,
+          "width": 177.359375,
+          "height": 188.71875,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 212.390625,
+          "top": 407.59375,
+          "right": 389.765625,
+          "bottom": 596.3125,
+          "width": 177.375,
+          "height": 188.71875,
+          "hit": true
+        },
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 22.234375,
+          "top": 609.109375,
+          "right": 199.59375,
+          "bottom": 797.84375,
+          "width": 177.359375,
+          "height": 188.734375,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 212.390625,
+          "top": 609.109375,
+          "right": 389.765625,
+          "bottom": 797.84375,
+          "width": 177.375,
+          "height": 188.734375,
+          "hit": true
+        },
+        {
+          "text": "Tu pandilla de gatitos 1/10\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 22.234375,
+          "top": 811.5625,
+          "right": 389.765625,
+          "bottom": 873.5625,
+          "width": 367.53125,
+          "height": 62,
+          "hit": true
+        }
+      ]
     },
     {
       "width": 740,
       "height": 360,
-      "top": {
-        "header": {
-          "left": 18,
-          "top": 9,
+      "docW": 740,
+      "docH": 360,
+      "bodyW": 740,
+      "bodyH": 360,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 622,
+          "top": 11,
+          "right": 672,
+          "bottom": 53,
+          "width": 50,
+          "height": 42,
+          "hit": true
+        },
+        {
+          "text": "Ajustes",
+          "left": 678,
+          "top": 10,
           "right": 722,
-          "bottom": 77.84375,
-          "width": 704,
-          "height": 68.84375
+          "bottom": 54,
+          "width": 44,
+          "height": 44,
+          "hit": true
         },
-        "footer": {
-          "left": 18,
-          "top": 323,
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 344.6875,
+          "top": 90,
+          "right": 529.34375,
+          "bottom": 182,
+          "width": 184.65625,
+          "height": 92,
+          "hit": true
+        },
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 537.34375,
+          "top": 90,
           "right": 722,
-          "bottom": 353,
-          "width": 704,
-          "height": 30
+          "bottom": 182,
+          "width": 184.65625,
+          "height": 92,
+          "hit": true
         },
-        "scroll": {
-          "left": 18,
-          "top": 84.84375,
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 344.6875,
+          "top": 190,
+          "right": 529.34375,
+          "bottom": 282,
+          "width": 184.65625,
+          "height": 92,
+          "hit": true
+        },
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 537.34375,
+          "top": 190,
           "right": 722,
-          "bottom": 316,
-          "width": 704,
-          "height": 231.15625
+          "bottom": 282,
+          "width": 184.65625,
+          "height": 92,
+          "hit": true
         },
-        "grid": {
-          "left": 24,
-          "top": 89.84375,
-          "right": 716,
-          "bottom": 809.59375,
-          "width": 692,
-          "height": 719.75
-        },
-        "scrollTop": 0,
-        "clientHeight": 231,
-        "scrollHeight": 735,
-        "docHeight": 360,
-        "docWidth": 740,
-        "windowY": 0,
-        "width": 740,
-        "height": 360
-      },
-      "bottom": {
-        "header": {
+        {
+          "text": "Tu pandilla de gatitos 1/10\n\nA 3 estrellas de conocer a Pixel.",
           "left": 18,
-          "top": 9,
-          "right": 722,
-          "bottom": 77.84375,
-          "width": 704,
-          "height": 68.84375
-        },
-        "footer": {
-          "left": 18,
-          "top": 323,
-          "right": 722,
-          "bottom": 353,
-          "width": 704,
-          "height": 30
-        },
-        "scroll": {
-          "left": 18,
-          "top": 84.84375,
-          "right": 722,
-          "bottom": 316,
-          "width": 704,
-          "height": 231.15625
-        },
-        "grid": {
-          "left": 24,
-          "top": -414.15625,
-          "right": 716,
-          "bottom": 305.59375,
-          "width": 692,
-          "height": 719.75
-        },
-        "scrollTop": 504,
-        "clientHeight": 231,
-        "scrollHeight": 735,
-        "docHeight": 360,
-        "docWidth": 740,
-        "windowY": 0,
-        "width": 740,
-        "height": 360
-      },
-      "selectedScrollTop": 504
-    },
-    {
-      "width": 568,
-      "height": 320,
-      "top": {
-        "header": {
-          "left": 18,
-          "top": 9,
-          "right": 550,
-          "bottom": 77.84375,
-          "width": 532,
-          "height": 68.84375
-        },
-        "footer": {
-          "left": 18,
-          "top": 278.703125,
-          "right": 550,
-          "bottom": 313,
-          "width": 532,
-          "height": 34.296875
-        },
-        "scroll": {
-          "left": 18,
-          "top": 84.84375,
-          "right": 550,
-          "bottom": 271.703125,
-          "width": 532,
-          "height": 186.859375
-        },
-        "grid": {
-          "left": 24,
-          "top": 89.84375,
-          "right": 544,
-          "bottom": 809.59375,
-          "width": 520,
-          "height": 719.75
-        },
-        "scrollTop": 0,
-        "clientHeight": 187,
-        "scrollHeight": 735,
-        "docHeight": 320,
-        "docWidth": 568,
-        "windowY": 0,
-        "width": 568,
-        "height": 320
-      },
-      "bottom": {
-        "header": {
-          "left": 18,
-          "top": 9,
-          "right": 550,
-          "bottom": 77.84375,
-          "width": 532,
-          "height": 68.84375
-        },
-        "footer": {
-          "left": 18,
-          "top": 278.703125,
-          "right": 550,
-          "bottom": 313,
-          "width": 532,
-          "height": 34.296875
-        },
-        "scroll": {
-          "left": 18,
-          "top": 84.84375,
-          "right": 550,
-          "bottom": 271.703125,
-          "width": 532,
-          "height": 186.859375
-        },
-        "grid": {
-          "left": 24,
-          "top": -458.15625,
-          "right": 544,
-          "bottom": 261.59375,
-          "width": 520,
-          "height": 719.75
-        },
-        "scrollTop": 548,
-        "clientHeight": 187,
-        "scrollHeight": 735,
-        "docHeight": 320,
-        "docWidth": 568,
-        "windowY": 0,
-        "width": 568,
-        "height": 320
-      },
-      "selectedScrollTop": 548
+          "top": 292,
+          "right": 326.6875,
+          "bottom": 350,
+          "width": 308.6875,
+          "height": 58,
+          "hit": true
+        }
+      ]
     },
     {
       "width": 768,
       "height": 1024,
-      "top": {
-        "header": {
-          "left": 34,
-          "top": 20,
-          "right": 734,
-          "bottom": 137.484375,
-          "width": 700,
-          "height": 117.484375
+      "docW": 768,
+      "docH": 1024,
+      "bodyW": 768,
+      "bodyH": 1024,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 629,
+          "top": 21.46875,
+          "right": 679,
+          "bottom": 63.46875,
+          "width": 50,
+          "height": 42,
+          "hit": true
         },
-        "footer": {
-          "left": 34,
-          "top": 944.21875,
-          "right": 734,
-          "bottom": 1009,
-          "width": 700,
-          "height": 64.78125
+        {
+          "text": "Ajustes",
+          "left": 685,
+          "top": 20.46875,
+          "right": 729,
+          "bottom": 64.46875,
+          "width": 44,
+          "height": 44,
+          "hit": true
         },
-        "scroll": {
-          "left": 34,
-          "top": 151.484375,
-          "right": 734,
-          "bottom": 930.21875,
-          "width": 700,
-          "height": 778.734375
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 39,
+          "top": 467.71875,
+          "right": 377,
+          "bottom": 673.171875,
+          "width": 338,
+          "height": 205.453125,
+          "hit": true
         },
-        "grid": {
-          "left": 40,
-          "top": 156.484375,
-          "right": 728,
-          "bottom": 1167.796875,
-          "width": 688,
-          "height": 1011.3125
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 391,
+          "top": 467.71875,
+          "right": 729,
+          "bottom": 673.171875,
+          "width": 338,
+          "height": 205.453125,
+          "hit": true
         },
-        "scrollTop": 0,
-        "clientHeight": 779,
-        "scrollHeight": 1026,
-        "docHeight": 1024,
-        "docWidth": 768,
-        "windowY": 0,
-        "width": 768,
-        "height": 1024
-      },
-      "bottom": {
-        "header": {
-          "left": 34,
-          "top": 20,
-          "right": 734,
-          "bottom": 137.484375,
-          "width": 700,
-          "height": 117.484375
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 39,
+          "top": 687.171875,
+          "right": 377,
+          "bottom": 892.640625,
+          "width": 338,
+          "height": 205.46875,
+          "hit": true
         },
-        "footer": {
-          "left": 34,
-          "top": 944.21875,
-          "right": 734,
-          "bottom": 1009,
-          "width": 700,
-          "height": 64.78125
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 391,
+          "top": 687.171875,
+          "right": 729,
+          "bottom": 892.640625,
+          "width": 338,
+          "height": 205.46875,
+          "hit": true
         },
-        "scroll": {
-          "left": 34,
-          "top": 151.484375,
-          "right": 734,
-          "bottom": 930.21875,
-          "width": 700,
-          "height": 778.734375
-        },
-        "grid": {
-          "left": 40,
-          "top": -90.515625,
-          "right": 728,
-          "bottom": 920.796875,
-          "width": 688,
-          "height": 1011.3125
-        },
-        "scrollTop": 247,
-        "clientHeight": 779,
-        "scrollHeight": 1026,
-        "docHeight": 1024,
-        "docWidth": 768,
-        "windowY": 0,
-        "width": 768,
-        "height": 1024
-      },
-      "selectedScrollTop": 247
+        {
+          "text": "Tu pandilla de gatitos 1/10\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 39,
+          "top": 906.640625,
+          "right": 729,
+          "bottom": 978.640625,
+          "width": 690,
+          "height": 72,
+          "hit": true
+        }
+      ]
     },
     {
       "width": 1024,
       "height": 768,
-      "top": {
-        "header": {
-          "left": 162,
-          "top": 20,
-          "right": 862,
-          "bottom": 137.484375,
-          "width": 700,
-          "height": 117.484375
+      "docW": 1024,
+      "docH": 768,
+      "bodyW": 1024,
+      "bodyH": 768,
+      "controls": [
+        {
+          "text": "Mis gatitos, 0 estrellas",
+          "left": 757,
+          "top": 16.359375,
+          "right": 807,
+          "bottom": 58.359375,
+          "width": 50,
+          "height": 42,
+          "hit": true
         },
-        "footer": {
-          "left": 162,
-          "top": 688.21875,
-          "right": 862,
-          "bottom": 753,
-          "width": 700,
-          "height": 64.78125
+        {
+          "text": "Ajustes",
+          "left": 813,
+          "top": 15.359375,
+          "right": 857,
+          "bottom": 59.359375,
+          "width": 44,
+          "height": 44,
+          "hit": true
         },
-        "scroll": {
-          "left": 162,
-          "top": 151.484375,
-          "right": 862,
-          "bottom": 674.21875,
-          "width": 700,
-          "height": 522.734375
+        {
+          "text": "Aprender\n\nUna tabla, paso a paso.\n¡Toca al gatito!",
+          "left": 167,
+          "top": 354.296875,
+          "right": 506.625,
+          "bottom": 492.015625,
+          "width": 339.625,
+          "height": 137.71875,
+          "hit": true
         },
-        "grid": {
-          "left": 168,
-          "top": 156.484375,
-          "right": 856,
-          "bottom": 1167.796875,
-          "width": 688,
-          "height": 1011.3125
+        {
+          "text": "Una tabla\n\nTres respuestas.\n¿Cuál será la buena?",
+          "left": 517.375,
+          "top": 354.296875,
+          "right": 857,
+          "bottom": 492.015625,
+          "width": 339.625,
+          "height": 137.71875,
+          "hit": true
         },
-        "scrollTop": 0,
-        "clientHeight": 523,
-        "scrollHeight": 1026,
-        "docHeight": 768,
-        "docWidth": 1024,
-        "windowY": 0,
-        "width": 1024,
-        "height": 768
-      },
-      "bottom": {
-        "header": {
-          "left": 162,
-          "top": 20,
-          "right": 862,
-          "bottom": 137.484375,
-          "width": 700,
-          "height": 117.484375
+        {
+          "text": "Todas revueltas\n\nTablas del 2 al 9.\n¡Mézclalas y juega!",
+          "left": 167,
+          "top": 502.765625,
+          "right": 506.625,
+          "bottom": 640.484375,
+          "width": 339.625,
+          "height": 137.71875,
+          "hit": true
         },
-        "footer": {
-          "left": 162,
-          "top": 688.21875,
-          "right": 862,
-          "bottom": 753,
-          "width": 700,
-          "height": 64.78125
+        {
+          "text": "Dividir\n\nDivide y descubre.\nDel 2 al 9.",
+          "left": 517.375,
+          "top": 502.765625,
+          "right": 857,
+          "bottom": 640.484375,
+          "width": 339.625,
+          "height": 137.71875,
+          "hit": true
         },
-        "scroll": {
-          "left": 162,
-          "top": 151.484375,
-          "right": 862,
-          "bottom": 674.21875,
-          "width": 700,
-          "height": 522.734375
-        },
-        "grid": {
-          "left": 168,
-          "top": -346.515625,
-          "right": 856,
-          "bottom": 664.796875,
-          "width": 688,
-          "height": 1011.3125
-        },
-        "scrollTop": 503,
-        "clientHeight": 523,
-        "scrollHeight": 1026,
-        "docHeight": 768,
-        "docWidth": 1024,
-        "windowY": 0,
-        "width": 1024,
-        "height": 768
-      },
-      "selectedScrollTop": 503
+        {
+          "text": "Tu pandilla de gatitos 1/10\n\nA 3 estrellas de conocer a Pixel.",
+          "left": 167,
+          "top": 654.484375,
+          "right": 857,
+          "bottom": 726.484375,
+          "width": 690,
+          "height": 72,
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "answerLayouts": [
+    {
+      "width": 360,
+      "height": 780,
+      "docW": 360,
+      "docH": 780,
+      "left": 18,
+      "top": 705,
+      "right": 342,
+      "bottom": 759,
+      "buttonHeight": 54,
+      "hit": true,
+      "outcome": "correct"
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "docW": 360,
+      "docH": 780,
+      "left": 18,
+      "top": 705,
+      "right": 342,
+      "bottom": 759,
+      "buttonHeight": 54,
+      "hit": true,
+      "outcome": "incorrect"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "docW": 390,
+      "docH": 844,
+      "left": 24,
+      "top": 769,
+      "right": 366,
+      "bottom": 823,
+      "buttonHeight": 54,
+      "hit": true,
+      "outcome": "correct"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "docW": 390,
+      "docH": 844,
+      "left": 24,
+      "top": 769,
+      "right": 366,
+      "bottom": 823,
+      "buttonHeight": 54,
+      "hit": true,
+      "outcome": "incorrect"
+    },
+    {
+      "width": 740,
+      "height": 360,
+      "docW": 740,
+      "docH": 360,
+      "left": 24,
+      "top": 299.890625,
+      "right": 356,
+      "bottom": 344.890625,
+      "buttonHeight": 45,
+      "hit": true,
+      "outcome": "correct"
+    },
+    {
+      "width": 740,
+      "height": 360,
+      "docW": 740,
+      "docH": 360,
+      "left": 24,
+      "top": 299.890625,
+      "right": 356,
+      "bottom": 344.890625,
+      "buttonHeight": 45,
+      "hit": true,
+      "outcome": "incorrect"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "docW": 568,
+      "docH": 341,
+      "left": 24,
+      "top": 275.390625,
+      "right": 270,
+      "bottom": 320.390625,
+      "buttonHeight": 45,
+      "hit": true,
+      "outcome": "correct"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "docW": 568,
+      "docH": 341,
+      "left": 24,
+      "top": 275.390625,
+      "right": 270,
+      "bottom": 320.390625,
+      "buttonHeight": 45,
+      "hit": true,
+      "outcome": "incorrect"
     }
   ],
   "errors": [],
-  "badResponses": [],
   "externalRequests": [],
   "screenshots": [
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-320x568-top.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-320x568-bottom.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-393x852-top.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-393x852-bottom.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-740x360-top.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-740x360-bottom.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-568x320-top.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-568x320-bottom.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-768x1024-top.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-768x1024-bottom.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-1024x768-top.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-gallery-1024x768-bottom.png",
-    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3-home-all-cats.png"
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-correct-feedback.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-incorrect-feedback.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-correct-360x780.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-incorrect-360x780.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-correct-390x844.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-incorrect-390x844.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-correct-740x360.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-incorrect-740x360.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-correct-568x320.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-incorrect-568x320.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-home-320x568.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-home-360x640.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-home-393x852.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-home-412x915.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-home-740x360.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-home-768x1024.png",
+    "/workspace/scratch/5c4e94adfdda/miaumaticas/tests/screenshots/v1.3.1-home-1024x768.png"
   ]
 }

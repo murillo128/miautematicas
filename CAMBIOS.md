@@ -1,5 +1,19 @@
 # Cambios de Miautemáticas
 
+## 1.3.1
+
+En Aprender, tocar al michi muestra la respuesta; volver a tocarlo pasa a la siguiente operación. Si la respuesta ya apareció al cumplirse los cinco segundos, el toque avanza directamente. El botón Siguiente y la vuelta a la operación anterior siguen disponibles. El último toque completa la tabla.
+
+Después de un error, la respuesta elegida aparece en rojo y la correcta en verde. La solución permanece visible hasta pulsar Siguiente, sin cuenta atrás. Al acertar también aparece Siguiente, con una barra de cuatro píxeles integrada en el borde inferior: se vacía de derecha a izquierda durante dos segundos y avanza automáticamente, o permite avanzar antes al pulsar el botón. Tras la última pregunta el botón muestra Ver resultados.
+
+En Inicio, la tarjeta Tu pandilla de gatitos gana altura y la miniatura circular es más grande. El personaje se centra completo dentro del círculo, sin recortar las orejas, las patas ni la cola. Se adapta a los formatos compactos y horizontales para mantener la pantalla principal sin scroll.
+
+Al revelar una respuesta, la pantalla de juego conserva su posición y sus espacios. El resultado y las opciones reciben un brillo suave que aparece y se desvanece, sin escalado ni desplazamiento. La transición de entrada se reserva para los cambios de pantalla, y el gatito conserva sus animaciones de celebración. Se respeta la opción de reducir el movimiento.
+
+La pausa al pasar al fondo o abrir la confirmación de salida conserva el tiempo de los aciertos. El avance manual cancela el temporizador pendiente para no saltarse preguntas ni repetir recompensas. Se conservan las tablas, las divisiones, los diez gatos, la firma y el progreso de las versiones anteriores.
+
+Los APK se distribuyen en GitHub Releases. El publicador recibe la versión desde un manifest, verifica el archivo firmado antes de publicarlo y conserva los assets existentes sin reemplazarlos.
+
 ## 1.3.0
 
 El icono utiliza una gatita tricolor con el estilo de peluche de la referencia aportada por el usuario y un cartel amarillo con «2 × 3». La ilustración se exporta como icono adaptativo y en las cinco densidades clásicas, con el contenido dentro de la zona segura para conservar orejas y multiplicación bajo las máscaras habituales de Android.

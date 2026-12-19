@@ -2,39 +2,47 @@
 
 Las comprobaciones funcionales utilizan Chromium y Playwright sobre los archivos web incluidos en la aplicación. Cada script inicia y cierra su propio servidor local; no es necesario publicar la aplicación. La instalación y el audio en un teléfono Android se verifican por separado.
 
-## Ejecutar la comprobación de la versión 1.3.0
+## Ejecutar la comprobación de la versión 1.3.1
 
 Desde la carpeta del proyecto, con Node.js instalado:
 
 ```sh
 npm install --no-save playwright
 npx playwright install chromium
-node tests/gallery-1.3.cjs
+node tests/e2e.cjs
 ```
 
 El paquete `playwright` se resuelve desde el proyecto. Opcionalmente, `PLAYWRIGHT_MODULE` permite indicar otra instalación del módulo y `QA_CHROME` otro ejecutable de Chromium o Chrome. El navegador y sus dependencias son herramientas de prueba y no forman parte del APK.
 
-## Cobertura de la galería y los diez gatitos
+## Cobertura del avance y la lógica de los ejercicios
 
-`gallery-1.3.cjs` contiene **ocho grupos de comprobaciones** centrados en los cambios de esta versión. Carga un progreso válido de la versión anterior y comprueba que se conserven sus estrellas, tablas, preferencias y gato seleccionado. Verifica las diez tarjetas y los cuatro nuevos límites de desbloqueo: Luna a las 32 estrellas, Copito a las 40, Canela a las 49 y Pipa a las 60. Para cada uno comprueba el estado bloqueado una estrella antes, el desbloqueo exacto y la conservación de la elección al recargar. Además, completa Aprender para pasar de 31 a 32 estrellas y confirmar el desbloqueo natural de Luna.
+`e2e.cjs` contiene **catorce grupos de comprobaciones** y muestrea 180 preguntas: los cien productos de las tablas individuales, cuarenta preguntas mezcladas y cuarenta divisiones. Conserva los rangos del 1 al 10 en las tablas individuales y del 2 al 9 en mezcla y división; comprueba tres opciones únicas, exactamente una respuesta correcta, puntuación y recompensas. Aprender sigue mostrando diez factores ascendentes y revela la solución a los cinco segundos o al tocar el gato. Cuando la respuesta ya está visible, otro toque al gato avanza; el botón Siguiente conserva esa misma función.
 
-La prueba decodifica los tres PNG adicionales y revisa sus doce celdas, que deben contener imágenes distintas y zonas transparentes. Comprueba que cada tarjeta use su personaje y que los diez identificadores estén disponibles. Los valores de estrellas utilizados para examinar los umbrales y mostrar todos los gatos son estados de prueba explícitos, no progreso obtenido por una persona.
+Las comprobaciones con reloj real miden el avance automático de dos segundos después de acertar y la contracción de la barra de cuatro píxeles desde la derecha. La barra debe estar dentro de «Siguiente», junto a su borde inferior. Tras un error, la respuesta equivocada debe mostrarse en rojo y la correcta en verde; la solución permanece visible más allá del tiempo del avance automático y no continúa hasta pulsar el botón.
 
-La disposición se comprueba a 320 × 568, 393 × 852, 740 × 360, 568 × 320, 768 × 1024 y 1024 × 768 píxeles. La rueda del navegador desplaza la cuadrícula; se exige que cabecera y pie mantengan su posición y que la página no se desplace. La última tarjeta debe verse completa, recibir el toque y mantener el desplazamiento y el foco tras seleccionarla. Inicio debe seguir mostrando todos sus controles sin desplazamiento. Se guardan capturas de la parte superior e inferior de la galería en esos tamaños.
+El reloj controlado permite probar los reintentos de navegación sin retrasos innecesarios. Se comprueba que pulsar «Siguiente» antes de que acabe la barra cancela el temporizador, que una segunda pulsación no salta la pregunta nueva y que la última pregunta no duplica las recompensas. Al pasar la app al fondo o abrir la confirmación de salida se pausa la cuenta atrás de los aciertos y se conserva el tiempo restante. Los fallos siguen esperando una pulsación al volver a la app o cerrar el diálogo; Aprender mantiene su propia pausa.
 
-La regresión breve de los juegos realiza **seis elecciones**, una correcta y otra incorrecta por modo. Comprueba los rangos, las opciones, la solución y el bloqueo de los botones; mide cinco avances con reloj real y sale de la última pregunta durante la respuesta para comprobar que su temporizador no sustituya la galería. No repite las 180 preguntas de la comprobación anterior.
+Se guardan capturas de acierto y fallo a 360 × 780, 390 × 844, 740 × 360 y 568 × 320 píxeles. La prueba exige que «Siguiente» sea accesible, que la barra permanezca dentro de su botón y que no haya desbordamiento horizontal. Inicio se comprueba por separado en siete tamaños de móvil y tableta: todos sus controles deben verse sin desplazamiento. También se conserva la comprobación de estrellas, gato elegido y sonido después de recargar.
 
-Los resultados actuales están en `report.json` y `report-web-1.3.0.json`. El informe declara su alcance, los estados de prueba, los tiempos observados y los resultados de cada grupo. Las capturas se generan en `screenshots/` y no se incluyen en el paquete del proyecto.
+Los resultados de la ejecución actual se escriben en `report.json` y `report-web-1.3.1.json`. El informe distingue las 180 preguntas muestreadas de las interacciones adicionales para tiempos, navegación y disposición. Las capturas se generan en `screenshots/` y no se incluyen en el historial Git.
 
-## Regresión completa y recursos gráficos
-
-La suite amplia sigue disponible para cambios en la lógica de los ejercicios:
+## Comprobación dirigida de los toques en Aprender
 
 ```sh
-node tests/e2e.cjs
+node tests/learn-tap-1.3.1.cjs
 ```
 
-Comprueba once grupos y 180 preguntas: los cien productos de las tablas individuales, cuarenta preguntas mezcladas y cuarenta divisiones. Incluye la barra de cuatro píxeles, los dos segundos de avance automático, la puntuación y las recompensas, las pausas de los dos temporizadores, la navegación y la persistencia. El resultado previo está conservado en `report-web-1.2.0.json`; ejecutar el script de nuevo genera el informe para la versión activa.
+Esta comprobación dirigida cubre el último cambio de Aprender sin repetir las 180 preguntas de la ejecución amplia. Sus ocho grupos revisan el primer toque para revelar, el segundo para avanzar, el avance tras revelarse automáticamente a los cinco segundos, el botón Siguiente como alternativa y la vuelta a la operación anterior. Los toques al gato se ignoran mientras la app está pausada o hay un diálogo; al volver, el temporizador conserva el tiempo restante. La décima operación termina la tabla y entrega una sola recompensa, que se conserva al recargar.
+
+También comprueba que 10 × 10 = 100 quepa en una pantalla de 320 píxeles de ancho y que revelar la respuesta no desplace la cabecera, la operación ni los controles inferiores. `report-learn-1.3.1.json` registra los resultados y los hashes del código y del CSS examinados. La sección Aprender de `e2e.cjs` queda adaptada para futuras ejecuciones; su informe amplio anterior no se presenta como una repetición posterior a este último cambio.
+
+## Galería e informes anteriores
+
+`gallery-1.3.cjs` y `report-web-1.3.0.json` conservan la comprobación de la versión 1.3.0: diez tarjetas, desbloqueos de Luna a las 32 estrellas, Copito a las 40, Canela a las 49 y Pipa a las 60; conservación del progreso y selección; y desplazamiento exclusivo de la cuadrícula con cabecera y pie fijos. Los estados de estrellas utilizados para examinar los umbrales son datos de prueba explícitos.
+
+Su regresión breve de los juegos esperaba avance automático tras fallar, que era el comportamiento de 1.3.0. Esa parte del script histórico debe adaptarse antes de reutilizarlo sobre versiones posteriores. Para el comportamiento actual del avance se usa `e2e.cjs`; no se atribuyen los resultados antiguos a la versión nueva.
+
+## Recursos gráficos y sonido
 
 Los recursos pueden comprobarse por separado si se modifican:
 
@@ -47,4 +55,8 @@ node tests/cat-sound-check.cjs
 
 ## Alcance e informes históricos
 
-Los informes `report-web-1.1.0.json`, `art-report-1.1.0.json` y `report-web-1.2.0.json` conservan la evidencia de sus respectivas versiones. Las auditorías `native-startup-audit.md` y `native-renderer-audit.md` documentan el trabajo anterior sobre el contenedor Android. Ni esos documentos históricos ni las pruebas web acreditan una nueva ejecución nativa de la versión 1.3.0.
+Los informes `report-web-1.1.0.json`, `art-report-1.1.0.json`, `report-web-1.2.0.json` y `report-web-1.3.0.json` conservan la evidencia de sus respectivas versiones. Las auditorías `native-startup-audit.md` y `native-renderer-audit.md` documentan el trabajo anterior sobre el contenedor Android. Ni esos documentos históricos ni las pruebas web acreditan una nueva ejecución nativa de la versión 1.3.1.
+
+## Estabilidad visual de 1.3.1
+
+`report-home-1.3.1.json` comprueba la tarjeta ampliada y su miniatura en siete tamaños de pantalla, manteniendo Inicio sin scroll. `report-layout-1.3.1.json` registra la corrección posterior de los saltos: 24 combinaciones de tamaño, modo y respuesta, con 601 muestras de geometría, sin variaciones de posición ni tamaño de los elementos medidos. Incluye el brillo suave, pausa, movimiento reducido y el caso 10 × 10 = 100. Estas comprobaciones dirigidas completan la suite aritmética anterior; el último cambio de Aprender se recoge por separado en `report-learn-1.3.1.json`.

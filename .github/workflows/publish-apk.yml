@@ -5,14 +5,14 @@ on:
   push:
     branches: [main]
     paths:
-      - .github/apk-release-v1.3.0.json
+      - .github/apk-release.json
       - .github/workflows/publish-apk.yml
       - scripts/publish-apk.py
 
 permissions: {}
 
 concurrency:
-  group: publish-apk-v1.3.0
+  group: publish-apk
   cancel-in-progress: false
 
 jobs:
@@ -45,7 +45,7 @@ jobs:
               'X-GitHub-Api-Version': '2022-11-28',
               'User-Agent': 'Miautematicas-release',
           }
-          for name in ('scripts/publish-apk.py', '.github/apk-release-v1.3.0.json'):
+          for name in ('scripts/publish-apk.py', '.github/apk-release.json'):
               connection = http.client.HTTPSConnection('api.github.com', timeout=60)
               connection.request('GET', '/repos/murillo128/miautematicas/contents/' + name + '?ref=' + quote(commit), headers=headers)
               response = connection.getresponse()
@@ -61,4 +61,4 @@ jobs:
 
       - name: Verify and publish the existing signed APK
         shell: bash
-        run: python3 scripts/publish-apk.py --manifest .github/apk-release-v1.3.0.json
+        run: python3 scripts/publish-apk.py --manifest .github/apk-release.json

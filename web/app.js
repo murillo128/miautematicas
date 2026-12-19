@@ -1,7 +1,7 @@
-/* Miautemáticas 1.3.0 — entirely local, with no external requests. */
+/* Miautemáticas 1.3.1 — entirely local, with no external requests. */
 (() => {
   'use strict';
-  const VERSION = '1.3.0';
+  const VERSION = '1.3.1';
   const STORAGE_KEY = 'miautematicas.progress.v1';
   const TABLES = Object.freeze(Array.from({ length: 10 }, (_, i) => i + 1));
   const QUIZ_FACTORS = Object.freeze(TABLES.slice(1, -1));
@@ -120,10 +120,14 @@
   function render() {
     stopTimer(true);
     applyPreferences();
+    const previousView = app.firstElementChild?.dataset.view;
     document.body.classList.toggle('on-home', state.screen === 'home');
     document.body.classList.toggle('on-cats', state.screen === 'cats');
     const views = { home: homeView, choose: chooseView, learn: learnView, quiz: quizView, results: resultsView, cats: catsView };
     app.innerHTML = (views[state.screen] || homeView)();
+    const screen = app.firstElementChild;
+    screen.dataset.view = state.screen;
+    if (previousView === state.screen) screen.classList.add('screen-refresh');
     startTimer();
   }
   function homeView() {
@@ -143,7 +147,7 @@
   }
   function chooseView() {
     const learning = state.chooseMode === 'learn';
-    return `<main class="screen choose-screen">${header(learning ? 'Aprender' : 'Practicar una tabla')}<h1 class="page-title">Elige tu tabla</h1><p class="page-intro">${learning ? 'Vamos en orden, del 1 al 10. Piensa la respuesta y deja que el gatito te la enseñe.' : 'Diez preguntas, en orden sorpresa. Tienes todo el tiempo que necesites.'}</p><div class="choose-art"><div aria-hidden="true">${cat('wave')}</div><p>${learning ? '¡Yo te acompaño!<br>Tócame si ya lo sabes.' : '¿Te atreves con una?<br>¡Vamos a practicar!'}</p></div><div class="table-grid" aria-label="Tablas de multiplicar">${TABLES.map(number => `<button class="table-tile ${data.tables[number]?.learned ? 'done' : ''}" data-action="table" data-table="${number}" aria-label="Tabla del ${number}${data.tables[number]?.learned ? ', ya aprendida' : ''}">${number}</button>`).join('')}</div><p class="help-line">${icon(learning ? 'clock' : 'smile')}<span>${learning ? 'La respuesta aparece a los 5 segundos o cuando tocas al gatito. Tú decides cuándo pasar a la siguiente.' : 'Elige una respuesta. Verás la solución durante dos segundos y pasaremos a la siguiente.'}</span></p></main>`;
+    return `<main class="screen choose-screen">${header(learning ? 'Aprender' : 'Practicar una tabla')}<h1 class="page-title">Elige tu tabla</h1><p class="page-intro">${learning ? 'Vamos en orden, del 1 al 10. Piensa la respuesta y deja que el gatito te la enseñe.' : 'Diez preguntas, en orden sorpresa. Tienes todo el tiempo que necesites.'}</p><div class="choose-art"><div aria-hidden="true">${cat('wave')}</div><p>${learning ? '¡Yo te acompaño!<br>Tócame para ver y avanzar.' : '¿Te atreves con una?<br>¡Vamos a practicar!'}</p></div><div class="table-grid" aria-label="Tablas de multiplicar">${TABLES.map(number => `<button class="table-tile ${data.tables[number]?.learned ? 'done' : ''}" data-action="table" data-table="${number}" aria-label="Tabla del ${number}${data.tables[number]?.learned ? ', ya aprendida' : ''}">${number}</button>`).join('')}</div><p class="help-line">${icon(learning ? 'clock' : 'smile')}<span>${learning ? 'La respuesta aparece a los 5 segundos o al tocar al gatito. Tócalo otra vez para pasar a la siguiente.' : 'Elige una respuesta. Si fallas, mira la solución y pulsa Siguiente cuando quieras.'}</span></p></main>`;
   }
   function progress(index) { return `<div class="game-progress"><div class="game-progress-track" aria-hidden="true">${TABLES.map((_, i) => `<i class="${i < index ? 'done' : i === index ? 'current' : ''}"></i>`).join('')}</div><span>${index + 1} / 10</span></div>`; }
   function startLearning(table) {
@@ -156,7 +160,7 @@
     const s = state.session;
     const b = s.index + 1;
     return `<main class="screen game-screen learn-screen" data-table="${s.table}" data-factor="${b}">${header(`Tabla del ${s.table}`, { sound: true })}${progress(s.index)}<div class="game-heading"><p class="eyebrow">Aprendemos juntos</p><h1>¿Cuánto es?</h1></div><div class="equation" aria-label="${s.table} por ${b}${s.revealed ? ` es ${s.table * b}` : ''}"><span>${s.table}</span><span class="operator">×</span><span>${b}</span><span class="operator">=</span><span class="answer ${s.revealed ? 'revealed' : ''}" id="answer">${s.revealed ? s.table * b : '?'}</span></div>
-      <div class="cat-stage"><button class="cat-button" data-action="reveal" aria-label="Toca al gatito para ver la respuesta" ${s.revealed ? 'disabled' : ''}>${cat(s.revealed ? 'happy' : 'think')}</button><span class="cat-bubble" aria-hidden="true">${s.revealed ? '¡Miauravilloso!' : 'Tócame'}</span></div>
+      <div class="cat-stage"><button class="cat-button" data-action="reveal" aria-label="${s.revealed ? b === 10 ? 'Toca al gatito para completar la tabla' : 'Toca al gatito para pasar a la siguiente operación' : 'Toca al gatito para ver la respuesta'}">${cat(s.revealed ? 'happy' : 'think')}</button><span class="cat-bubble" aria-hidden="true">${s.revealed ? b === 10 ? '¡Terminamos!' : '¡Siguiente!' : 'Tócame'}</span></div>
       <div class="thinking-line" aria-live="polite">${s.revealed ? `<strong>${s.table} por ${b} es ${s.table * b}.</strong><span class="learn-note">${b === 1 ? `Empezamos con ${s.table}.` : `Antes teníamos ${s.table * (b - 1)}. ¡Sumamos ${s.table} más!`}</span>` : '<span>Piensa un poquito… <strong id="timer-label">5 s</strong></span><div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timer-fill"></div></div>'}</div>
       <div class="learning-controls"><button class="previous-btn" data-action="previous" aria-label="Operación anterior" ${s.index === 0 ? 'disabled' : ''}>${icon('back')}</button><button class="primary" data-action="learn-next" ${s.revealed ? '' : 'disabled'}>${s.index === 9 ? '¡Tabla completada!' : 'Siguiente'}${icon(s.index === 9 ? 'check' : 'arrow')}</button></div></main>`;
   }
@@ -170,7 +174,7 @@
   function startTimer() {
     stopTimer();
     const learning = state.screen === 'learn' && state.session && !state.session.revealed;
-    const feedback = state.screen === 'quiz' && state.session && state.session.answered;
+    const feedback = state.screen === 'quiz' && state.session && state.session.answered && state.session.correct;
     if (state.paused || state.modal || (!learning && !feedback)) return;
     const timerVersion = state.timerVersion;
     const duration = learning ? THINK_MS : FEEDBACK_MS;
@@ -244,7 +248,7 @@
         const classes = rightAnswer ? 'correct' : wrongAnswer ? 'wrong' : s.answered ? 'faded' : '';
         return `<button class="option ${classes}" data-action="answer" data-value="${value}" aria-label="${value}${rightAnswer ? ', respuesta correcta' : wrongAnswer ? ', respuesta incorrecta' : ''}" ${s.answered ? 'disabled' : ''}>${value}${rightAnswer ? '<span class="option-mark">✓</span>' : wrongAnswer ? '<span class="option-mark">×</span>' : ''}</button>`;
       }).join('')}</div>
-      <div class="feedback-box ${s.answered ? s.correct ? 'correct' : 'incorrect' : ''}" role="status" aria-live="polite">${feedback}</div><div class="quiz-next">${s.answered ? `<div class="answer-countdown ${s.correct ? '' : 'incorrect'}" aria-hidden="true"><div class="answer-countdown-fill" id="answer-countdown-fill" style="transform:scaleX(${state.remaining / FEEDBACK_MS})"></div></div><span class="answer-countdown-label">${s.index === s.deck.length - 1 ? 'Terminando la ronda…' : 'Siguiente pregunta…'}</span>` : '<span class="hint-label">Cada intento te ayuda a aprender.</span>'}</div></main>`;
+      <div class="feedback-box ${s.answered ? s.correct ? 'correct' : 'incorrect' : ''}" role="status" aria-live="polite">${feedback}</div><div class="quiz-next">${s.answered ? `<button class="primary quiz-next-button" data-action="quiz-next"${s.correct ? ' aria-description="También avanza automáticamente al terminar la barra de dos segundos."' : ''}><span>${s.index === s.deck.length - 1 ? 'Ver resultados' : 'Siguiente'}</span>${icon(s.index === s.deck.length - 1 ? 'check' : 'arrow')}${s.correct ? `<span class="answer-countdown" aria-hidden="true"><span class="answer-countdown-fill" id="answer-countdown-fill" style="transform:scaleX(${state.remaining / FEEDBACK_MS})"></span></span>` : ''}</button>` : '<span class="hint-label">Cada intento te ayuda a aprender.</span>'}</div></main>`;
   }
   function answerQuestion(value) {
     const s = state.session;
@@ -332,7 +336,7 @@
     state.toastTimer = setTimeout(() => node.remove(), 2800);
   }
   function modalMarkup(kind) {
-    if (kind === 'settings') return `<div class="modal-header"><h2 id="modal-title">A tu gusto</h2><button class="round-btn" data-action="close-modal" aria-label="Cerrar ajustes">${icon('close')}</button></div><button class="settings-row" data-action="setting-sound" role="switch" aria-checked="${data.sound}">${icon(data.sound ? 'sound' : 'mute')}<span class="settings-copy"><strong>Sonidos de gatitos</strong><small>Maullidos y pequeñas celebraciones</small></span><span class="toggle ${data.sound ? 'on' : ''}" aria-hidden="true"></span></button><button class="settings-row" data-action="setting-motion" role="switch" aria-checked="${!data.reduceMotion}">${icon('paw')}<span class="settings-copy"><strong>Gatitos en movimiento</strong><small>Parpadeos, saltitos y confeti</small></span><span class="toggle ${!data.reduceMotion ? 'on' : ''}" aria-hidden="true"></span></button><div class="settings-row">${icon('clock')}<span class="settings-copy"><strong>5 segundos para pensar</strong><small>En Aprender. También puedes tocar al gato.<br>En los juegos puedes pensar sin límite.<br>Tras responder, avanzas a los 2 segundos.</small></span></div><p class="settings-foot">Aprender y Una tabla: del 1 al 10.<br>Revueltas y Dividir: factores del 2 al 9.<br>Sin internet, sin anuncios y sin compras.<br>Tu progreso se guarda en este dispositivo.<br>Miautemáticas · ${VERSION}</p><button class="reset-button" data-action="reset-confirm">Borrar el progreso</button>`;
+    if (kind === 'settings') return `<div class="modal-header"><h2 id="modal-title">A tu gusto</h2><button class="round-btn" data-action="close-modal" aria-label="Cerrar ajustes">${icon('close')}</button></div><button class="settings-row" data-action="setting-sound" role="switch" aria-checked="${data.sound}">${icon(data.sound ? 'sound' : 'mute')}<span class="settings-copy"><strong>Sonidos de gatitos</strong><small>Maullidos y pequeñas celebraciones</small></span><span class="toggle ${data.sound ? 'on' : ''}" aria-hidden="true"></span></button><button class="settings-row" data-action="setting-motion" role="switch" aria-checked="${!data.reduceMotion}">${icon('paw')}<span class="settings-copy"><strong>Gatitos en movimiento</strong><small>Parpadeos, saltitos y confeti</small></span><span class="toggle ${!data.reduceMotion ? 'on' : ''}" aria-hidden="true"></span></button><div class="settings-row">${icon('clock')}<span class="settings-copy"><strong>5 segundos para pensar</strong><small>En Aprender. Toca al gato para ver la respuesta,<br>y otra vez para avanzar.<br>En los juegos puedes pensar sin límite.<br>Al acertar, Siguiente avanza en 2 segundos o al tocarlo.<br>Si fallas, mira la solución y pulsa Siguiente.</small></span></div><p class="settings-foot">Aprender y Una tabla: del 1 al 10.<br>Revueltas y Dividir: factores del 2 al 9.<br>Sin internet, sin anuncios y sin compras.<br>Tu progreso se guarda en este dispositivo.<br>Miautemáticas · ${VERSION}</p><button class="reset-button" data-action="reset-confirm">Borrar el progreso</button>`;
     if (kind === 'exit') return `<div class="mini-cat" aria-hidden="true">${cat('wave')}</div><h2 id="modal-title">¿Volvemos al inicio?</h2><p style="margin-top:12px">Esta ronda se quedará sin terminar. Tus estrellas y tus gatitos seguirán guardados.</p><div class="modal-actions"><button class="primary" data-action="close-modal">Seguir jugando ${icon('paw')}</button><button class="secondary" data-action="exit-confirm">Volver al inicio</button></div>`;
     return `<h2 id="modal-title">¿Borrar todo el progreso?</h2><p style="margin-top:12px">Se borrarán las estrellas y los gatitos desbloqueados. Empezarás de nuevo con Miso.</p><div class="modal-actions"><button class="primary" data-action="close-modal">Conservar mi progreso</button><button class="secondary" data-action="reset">Sí, empezar de cero</button></div>`;
   }
@@ -389,12 +393,17 @@
         if (state.chooseMode === 'learn') startLearning(table); else startQuiz('single', table);
         break;
       }
-      case 'reveal': revealAnswer(); break;
+      case 'reveal':
+        if (state.screen === 'learn' && !state.paused && !state.modal) {
+          if (state.session.revealed) learnNext(); else revealAnswer();
+        }
+        break;
       case 'learn-next': learnNext(); break;
       case 'previous':
         if (state.screen === 'learn' && state.session.index > 0) { stopTimer(); state.session.index--; state.session.revealed = false; state.remaining = THINK_MS; CatSounds.play('tap'); render(); }
         break;
       case 'answer': answerQuestion(Number(button.dataset.value)); break;
+      case 'quiz-next': quizNext(); break;
       case 'back': CatSounds.play('tap'); handleBack(); break;
       case 'home': case 'exit-confirm': CatSounds.play('tap'); setScreen('home'); break;
       case 'cats': CatSounds.play('tap'); setScreen('cats'); break;

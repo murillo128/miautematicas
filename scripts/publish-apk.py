@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Publish the already signed 1.3.0 APK; never build, sign or replace an asset.
+"""Publish an already signed APK; never build, sign or replace an asset.
 
-Input manifest: filename, size_bytes, sha256, and ordered parts containing
-blob_sha, size_bytes and sha256. Only Python's standard library is needed.
+Input manifest: version, tag, filename, size_bytes, sha256, and two or more
+ordered parts containing blob_sha, size_bytes and sha256. Only Python's standard
+library is needed.
 Git blobs are fetched by immutable object ID, then verified separately and joined.
 """
 
@@ -14,15 +15,10 @@ import os
 from pathlib import Path
 import re
 import sys
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit
 
 REPOSITORY = 'murillo128/miautematicas'
-TAG = 'v1.3.0'
-FILENAME = 'Miautematicas-1.3.0.apk'
-EXPECTED_SIZE = 15173594
-EXPECTED_SHA256 = 'ba044c1e093f5a9d70ccaa178c53f135586c6f30be2f06f3e91e1efd8a238a70'
 API_ROOT = '/repos/' + REPOSITORY
-DOWNLOAD_URL = 'https://github.com/' + REPOSITORY + '/releases/download/' + TAG + '/' + FILENAME
 
 
 class ApiError(RuntimeError):
@@ -38,6 +34,11 @@ def require(condition, message):
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def download_url(manifest):
+    return ('https://github.com/' + REPOSITORY + '/releases/download/'
+            + manifest['tag'] + '/' + manifest['filename'])
 
 
 class GitHub:
@@ -109,20 +110,29 @@ class GitHub:
 
 def load_manifest(path):
     manifest = json.loads(Path(path).read_text(encoding='utf-8'))
-    require(manifest.get('filename') == FILENAME, 'Unexpected APK filename')
-    require(manifest.get('size_bytes') == EXPECTED_SIZE, 'Unexpected APK size')
-    require(manifest.get('sha256') == EXPECTED_SHA256, 'Unexpected signed APK SHA-256')
+    require(isinstance(manifest, dict), 'Invalid release manifest')
+    version = manifest.get('version')
+    require(isinstance(version, str) and re.fullmatch(
+        r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', version) is not None,
+        'Expected an APK version in major.minor.patch format')
+    require(manifest.get('tag') == 'v' + version, 'Release tag does not match APK version')
+    require(manifest.get('filename') == 'Miautematicas-' + version + '.apk',
+            'APK filename does not match its version')
+    expected_size = manifest.get('size_bytes')
+    require(type(expected_size) is int and expected_size > 0, 'Invalid APK size')
+    require(re.fullmatch(r'[0-9a-f]{64}', str(manifest.get('sha256', ''))) is not None,
+            'Invalid signed APK SHA-256')
     parts = manifest.get('parts')
-    require(isinstance(parts, list) and len(parts) == 2, 'Expected exactly two ordered blob parts')
+    require(isinstance(parts, list) and len(parts) >= 2, 'Expected at least two ordered blob parts')
     for part in parts:
         require(isinstance(part, dict), 'Invalid blob part')
         require(re.fullmatch(r'[0-9a-f]{40}', str(part.get('blob_sha', ''))) is not None,
                 'Invalid Git blob object ID')
         require(re.fullmatch(r'[0-9a-f]{64}', str(part.get('sha256', ''))) is not None,
                 'Invalid blob SHA-256')
-        require(isinstance(part.get('size_bytes'), int) and 0 < part['size_bytes'] < EXPECTED_SIZE,
+        require(type(part.get('size_bytes')) is int and 0 < part['size_bytes'] < expected_size,
                 'Invalid blob size')
-    require(sum(part['size_bytes'] for part in parts) == EXPECTED_SIZE, 'Parts do not add up to APK size')
+    require(sum(part['size_bytes'] for part in parts) == expected_size, 'Parts do not add up to APK size')
     return manifest
 
 
@@ -136,49 +146,49 @@ def assemble_apk(client, manifest):
         require(git_id == part['blob_sha'], 'Wrong Git object ID for blob part ' + str(index))
         pieces.append(data)
     apk = b''.join(pieces)
-    require(len(apk) == EXPECTED_SIZE and sha256(apk) == EXPECTED_SHA256,
+    require(len(apk) == manifest['size_bytes'] and sha256(apk) == manifest['sha256'],
             'Reconstructed APK differs from the original signed file')
     return apk
 
 
-def find_release(client):
-    release = client.json('GET', API_ROOT + '/releases/tags/' + TAG, allow_missing=True)
+def find_release(client, tag):
+    release = client.json('GET', API_ROOT + '/releases/tags/' + tag, allow_missing=True)
     if release:
         return release
     # Drafts are visible to the write token through the releases list.
     for page in range(1, 11):
         releases = client.json('GET', API_ROOT + '/releases?per_page=100&page=' + str(page))
         for candidate in releases:
-            if candidate.get('tag_name') == TAG:
+            if candidate.get('tag_name') == tag:
                 return candidate
         if len(releases) < 100:
             return None
     raise RuntimeError('Release lookup exceeded its bounded page count')
 
 
-def find_asset(client, release):
-    require(release.get('tag_name') == TAG, 'Unexpected release tag')
+def find_asset(client, release, manifest):
+    require(release.get('tag_name') == manifest['tag'], 'Unexpected release tag')
     for page in range(1, 11):
         assets = client.json('GET', API_ROOT + '/releases/' + str(release['id'])
                             + '/assets?per_page=100&page=' + str(page))
         for asset in assets:
-            if asset.get('name') == FILENAME:
+            if asset.get('name') == manifest['filename']:
                 return asset
         if len(assets) < 100:
             return None
     raise RuntimeError('Asset lookup exceeded its bounded page count')
 
 
-def verify_asset(client, asset, *, published=False):
-    require(asset.get('name') == FILENAME and asset.get('state') == 'uploaded',
+def verify_asset(client, asset, manifest, *, published=False):
+    require(asset.get('name') == manifest['filename'] and asset.get('state') == 'uploaded',
             'Existing asset is incomplete or unexpected; nothing will be deleted or overwritten')
-    require(asset.get('size') == EXPECTED_SIZE, 'Existing release asset has a different size')
+    require(asset.get('size') == manifest['size_bytes'], 'Existing release asset has a different size')
     digest = asset.get('digest')
     if digest:
-        require(digest == 'sha256:' + EXPECTED_SHA256, 'Existing release asset has a different SHA-256')
+        require(digest == 'sha256:' + manifest['sha256'], 'Existing release asset has a different SHA-256')
     else:
         data = client.asset_bytes(asset['id'])
-        require(len(data) == EXPECTED_SIZE and sha256(data) == EXPECTED_SHA256,
+        require(len(data) == manifest['size_bytes'] and sha256(data) == manifest['sha256'],
                 'Existing release asset has a different SHA-256')
     # GitHub assigns draft assets an untagged-* URL until the release is public.
     # Validate that temporary URL's repository and filename, then require the
@@ -189,35 +199,36 @@ def verify_asset(client, asset, *, published=False):
             and not download.query and not download.fragment
             and download.path.startswith(prefix), 'Unexpected GitHub asset URL')
     tail = download.path[len(prefix):].split('/')
-    require(len(tail) == 2 and tail[1] == FILENAME
-            and (tail[0] == TAG or re.fullmatch(r'untagged-[0-9a-f]+', tail[0]) is not None),
+    require(len(tail) == 2 and tail[1] == manifest['filename']
+            and (tail[0] == manifest['tag'] or re.fullmatch(r'untagged-[0-9a-f]+', tail[0]) is not None),
             'Unexpected asset tag or filename')
     if published:
-        require(asset.get('browser_download_url') == DOWNLOAD_URL, 'Unexpected public download URL')
+        require(asset.get('browser_download_url') == download_url(manifest), 'Unexpected public download URL')
 
 
 def publish(client, manifest, commit):
-    release = find_release(client)
-    asset = find_asset(client, release) if release else None
+    release = find_release(client, manifest['tag'])
+    asset = find_asset(client, release, manifest) if release else None
     if asset:
-        verify_asset(client, asset)
+        verify_asset(client, asset, manifest)
     else:
         apk = assemble_apk(client, manifest)
         if release is None:
-            body = ('APK firmado de Miautemáticas 1.3.0. Android 7.0 o posterior, con '
+            body = ('APK firmado de Miautemáticas ' + manifest['version'] + '. Android 7.0 o posterior, con '
                     'Android System WebView actualizado. Instala el archivo sobre la versión '
-                    'anterior para conservar el progreso.\n\nSHA-256: `' + EXPECTED_SHA256 + '`.')
+                    'anterior para conservar el progreso.\n\nSHA-256: `' + manifest['sha256'] + '`.')
             try:
                 release = client.json('POST', API_ROOT + '/releases', {
-                    'tag_name': TAG, 'target_commitish': commit, 'name': 'Miautemáticas 1.3.0',
+                    'tag_name': manifest['tag'], 'target_commitish': commit,
+                    'name': 'Miautemáticas ' + manifest['version'],
                     'body': body, 'draft': True, 'prerelease': False,
                 })
             except ApiError as error:
                 if error.status != 422:
                     raise
-                release = find_release(client)
+                release = find_release(client, manifest['tag'])
                 require(release is not None, 'Release creation was rejected')
-        asset = find_asset(client, release)
+        asset = find_asset(client, release, manifest)
         if asset is None:
             require(not release.get('immutable'), 'Release is immutable and the APK asset is missing')
             upload = urlsplit(release['upload_url'].split('{', 1)[0])
@@ -225,31 +236,31 @@ def publish(client, manifest, commit):
             require(upload.scheme == 'https' and upload.netloc == 'uploads.github.com'
                     and upload.path == expected_path and not upload.query,
                     'Unexpected GitHub upload endpoint')
-            path = expected_path + '?' + urlencode({'name': FILENAME})
+            path = expected_path + '?' + urlencode({'name': manifest['filename']})
             status, _, result = client.request(
                 'POST', path, body=apk, host='uploads.github.com',
                 content_type='application/vnd.android.package-archive')
             if status == 201:
                 asset = json.loads(result)
             elif status == 422:
-                asset = find_asset(client, release)
+                asset = find_asset(client, release, manifest)
                 require(asset is not None, 'Asset upload was rejected')
             else:
                 raise ApiError(status, 'POST', expected_path)
-        verify_asset(client, asset)
+        verify_asset(client, asset, manifest)
     if release.get('draft'):
         release = client.json('PATCH', API_ROOT + '/releases/' + str(release['id']),
                               {'draft': False, 'make_latest': 'true'})
     require(not release.get('draft') and not release.get('prerelease'), 'Release is not publicly published')
-    asset = find_asset(client, release)
+    asset = find_asset(client, release, manifest)
     require(asset is not None, 'Published release is missing the APK asset')
-    verify_asset(client, asset, published=True)
-    return DOWNLOAD_URL
+    verify_asset(client, asset, manifest, published=True)
+    return download_url(manifest)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--manifest', default='.github/apk-release-v1.3.0.json')
+    parser.add_argument('--manifest', default='.github/apk-release.json')
     args = parser.parse_args()
     manifest = load_manifest(args.manifest)
     require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Unexpected workflow repository')
@@ -260,13 +271,14 @@ def main():
     require(bool(token), 'Missing GitHub Actions token')
     url = publish(GitHub(token), manifest, commit)
     print('Verified signed APK published: ' + url)
-    print('SHA-256: ' + EXPECTED_SHA256)
+    print('SHA-256: ' + manifest['sha256'])
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary, 'a', encoding='utf-8') as output:
-            output.write('## Miautemáticas 1.3.0\n\n[' + FILENAME + '](' + url + ')\n\n')
-            output.write('SHA-256: `' + EXPECTED_SHA256 + '`\n\n')
-            output.write('Original signed APK, ' + str(EXPECTED_SIZE) + ' bytes.\n')
+            output.write('## Miautemáticas ' + manifest['version'] + '\n\n['
+                         + manifest['filename'] + '](' + url + ')\n\n')
+            output.write('SHA-256: `' + manifest['sha256'] + '`\n\n')
+            output.write('Original signed APK, ' + str(manifest['size_bytes']) + ' bytes.\n')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,24 @@
+{
+  "version": "1.3.1",
+  "tag": "v1.3.1",
+  "filename": "Miautematicas-1.3.1.apk",
+  "size_bytes": 15173594,
+  "sha256": "846a65e253c9a91421823404ccc5b97ff1cb251aa0976eaf3d4861df3035444c",
+  "parts": [
+    {
+      "blob_sha": "26918f0321245467c702398caf7d8e46751796b4",
+      "size_bytes": 6000000,
+      "sha256": "a309fef4885f45e175a845469f4b3c886c2ab1189140aee65fca8d4748ce00ad"
+    },
+    {
+      "blob_sha": "01b4abcd61949c5e7ad52ef43fb0fb98fd649bd9",
+      "size_bytes": 6000000,
+      "sha256": "ecfbb2db7aaf2677cddaa8152f5f819d2b4b544d1adf4656f67592b1894b414b"
+    },
+    {
+      "blob_sha": "31ff16de7b6b2387fda56c0387b9cdda748ac0dd",
+      "size_bytes": 3173594,
+      "sha256": "c61e81c11146c43fe87a13c80940ff80001e60fa9c3cb8f4791ab3633ebae85f"
+    }
+  ]
+}

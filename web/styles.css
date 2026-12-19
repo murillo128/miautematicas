@@ -159,14 +159,14 @@ body.on-home{height:100vh;height:100dvh;overflow:hidden}
 .home-screen .card-arrow{top:clamp(10px,1.8dvh,18px);right:clamp(10px,1.8dvh,18px);width:19px;height:19px}
 .home-screen .mode-card h3{font-size:clamp(15px,2.4dvh,20px);line-height:1.12;letter-spacing:-.4px;margin-bottom:3px}
 .home-screen .mode-card p{font-size:clamp(10.5px,1.65dvh,13px);line-height:1.25;max-width:none}
-.home-screen .collection-banner{min-height:62px;margin:0;gap:9px;padding:8px 10px;border-radius:18px}
-.home-screen .collection-mini{width:44px;height:44px}
-.home-screen .collection-mini .cat-art{width:61px;left:-8px;bottom:-10px}
+.home-screen .collection-banner{min-height:clamp(82px,12.5dvh,104px);margin:0;gap:12px;padding:10px 12px;border-radius:22px}
+.home-screen .collection-mini{width:clamp(56px,9dvh,78px);height:clamp(56px,9dvh,78px);display:grid;place-items:center;overflow:visible;box-shadow:inset 0 0 0 1px #dce5d3}
+.home-screen .collection-mini .cat-art{position:static;width:100%;height:100%;max-width:none;left:auto;bottom:auto}
 .home-screen .collection-copy{min-width:0}
-.home-screen .collection-banner strong{font-size:clamp(12px,1.8dvh,14px);line-height:1.2;margin-bottom:3px}
-.home-screen .collection-banner p{font-size:clamp(10px,1.45dvh,11px);line-height:1.25}
-.home-screen .tiny-progress{height:4px;margin-top:5px}
-.home-screen .collection-banner>.icon{width:16px;height:16px}
+.home-screen .collection-banner strong{font-size:clamp(13px,2dvh,16px);line-height:1.2;margin-bottom:4px}
+.home-screen .collection-banner p{font-size:clamp(10.5px,1.65dvh,12.5px);line-height:1.3}
+.home-screen .tiny-progress{height:5px;margin-top:7px}
+.home-screen .collection-banner>.icon{width:18px;height:18px}
 .home-screen .footer-note{margin:0;align-self:center;font-size:clamp(8.5px,1.25dvh,10px);line-height:14px;letter-spacing:.1px;white-space:nowrap}
 
 /* Wider screens keep the kitten large without making the four game cards unwieldy. */
@@ -179,20 +179,19 @@ body.on-home{height:100vh;height:100dvh;overflow:hidden}
   .home-screen .mode-card{padding:clamp(12px,1.8dvh,20px)}
   .home-screen .mode-card h3{font-size:clamp(19px,2.3dvh,23px)}
   .home-screen .mode-card p{font-size:clamp(12px,1.7dvh,15px)}
-  .home-screen .collection-banner{min-height:72px;padding:9px 15px;gap:13px}
-  .home-screen .collection-mini{width:52px;height:52px}
-  .home-screen .collection-mini .cat-art{width:72px;left:-10px;bottom:-11px}
-  .home-screen .collection-banner strong{font-size:16px}
-  .home-screen .collection-banner p{font-size:12px}
+  .home-screen .collection-banner{min-height:106px;padding:12px 16px;gap:15px}
+  .home-screen .collection-mini{width:80px;height:80px}
+  .home-screen .collection-banner strong{font-size:18px}
+  .home-screen .collection-banner p{font-size:14px}
 }
 
 /* In landscape, the welcome and collection sit beside the games instead of stacking. */
 @media(orientation:landscape) and (max-height:600px){
-  .home-screen{max-width:960px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:44px minmax(0,1fr) 58px;column-gap:18px;row-gap:10px;padding:10px 18px calc(10px + var(--safe-bottom))}
+  .home-screen{max-width:960px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:44px minmax(0,1fr) 76px;column-gap:18px;row-gap:8px;padding:10px 18px calc(10px + var(--safe-bottom))}
   .home-screen>.topbar{grid-column:1/-1;grid-row:1}
   .home-screen .hero{grid-column:1;grid-row:2}
   .home-screen>section[aria-labelledby="play-title"]{grid-column:2;grid-row:2}
-  .home-screen .collection-banner{grid-column:1;grid-row:3;min-height:0;height:58px;padding:6px 9px}
+  .home-screen .collection-banner{grid-column:1;grid-row:3;min-height:0;height:76px;padding:7px 9px;gap:9px;border-radius:18px}
   .home-screen .footer-note{grid-column:2;grid-row:3;align-self:center;white-space:normal;font-size:10px;line-height:1.4}
   .home-screen .hero h1{font-size:clamp(25px,4.2vw,34px)}
   .home-screen .hero-copy{width:57%}
@@ -213,36 +212,56 @@ body.on-home{height:100vh;height:100dvh;overflow:hidden}
   .home-screen .mode-card h3{font-size:15px;margin-bottom:2px;line-height:1.08}
   .home-screen .mode-card p{font-size:10px;line-height:1.2}
   .home-screen .card-arrow{width:16px;height:16px;right:9px;top:9px}
-  .home-screen .collection-mini{width:40px;height:40px}
-  .home-screen .collection-mini .cat-art{width:56px;left:-8px;bottom:-9px}
-  .home-screen .collection-banner strong{font-size:11px}
-  .home-screen .collection-banner p{font-size:9.5px}
+  .home-screen .collection-mini{width:58px;height:58px}
+  .home-screen .collection-banner strong{font-size:12.5px}
+  .home-screen .collection-banner p{font-size:10px}
+  .home-screen .tiny-progress{height:4px;margin-top:4px}
 }
 
 /* The two-second feedback timer fits in the existing next-action space. */
-.answer-countdown{height:4px;width:100%;margin:12px 0 6px;background:#dfe9df;border-radius:5px;overflow:hidden}
-.answer-countdown-fill{height:100%;width:100%;background:var(--mint-dark);border-radius:inherit;transform-origin:left center;will-change:transform}
-.answer-countdown.incorrect{background:#f4e3d3}
-.answer-countdown.incorrect .answer-countdown-fill,.answer-countdown-fill.incorrect{background:#cd854a}
-.answer-countdown-label{display:block;text-align:center;font-size:11px;line-height:1.35;color:var(--muted)}
-.feedback-box.incorrect strong{color:#995b33}
-.option.wrong,.option.wrong.faded{opacity:1;background:#ffe7d4;border-color:#d6a071;color:#8f512c;box-shadow:0 3px 0 #e4c09e}
-@media(orientation:landscape) and (max-height:600px){.answer-countdown{margin-top:7px;margin-bottom:5px}.answer-countdown-label{font-size:10px}}
+.quiz-next-button{position:relative;overflow:hidden}
+.answer-countdown{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18);overflow:hidden;pointer-events:none}
+.answer-countdown-fill{display:block;height:100%;width:100%;background:var(--mint);transform-origin:left center;will-change:transform}
+.feedback-box.incorrect strong{color:#a33442}
+.option.wrong,.option.wrong.faded{opacity:1;background:#ffe4e6;border-color:#d87880;color:#9c2f40;box-shadow:0 3px 0 #e9b1b8}
 
 /* Compact landscape keeps full labels visible when system bars leave only 320px. */
 @media(orientation:landscape) and (max-height:340px){
+  .home-screen{grid-template-rows:44px minmax(0,1fr) 72px;row-gap:7px;padding-top:8px;padding-bottom:calc(8px + var(--safe-bottom))}
   .home-screen .mode-card{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;row-gap:2px;align-content:center;align-items:start;justify-content:initial;padding:7px 8px}
   .home-screen .mode-icon{grid-column:1;grid-row:1/3;align-self:center;width:22px;height:22px;margin:0}
   .home-screen .mode-icon .icon{width:17px;height:17px}
   .home-screen .mode-card h3{grid-column:2;grid-row:1;font-size:13.5px;line-height:1.05;margin:0}
   .home-screen .mode-card p{grid-column:2;grid-row:2;font-size:9.5px;line-height:1.2;margin:0}
   .home-screen .card-arrow{display:none}
-  .home-screen .collection-banner{padding:5px 7px;gap:7px}
-  .home-screen .collection-mini{width:34px;height:34px}
-  .home-screen .collection-mini .cat-art{width:48px;left:-7px;bottom:-8px}
+  .home-screen .collection-banner{height:72px;padding:7px;gap:7px}
+  .home-screen .collection-mini{width:54px;height:54px}
+  .home-screen .collection-banner strong{font-size:12px}
   .home-screen .collection-banner>.icon{width:13px;height:13px}
 }
-.option.wrong .option-mark{color:#8f512c}
+.option.wrong .option-mark{color:#9c2f40}
+
+/* Answer updates keep every control in place; only a soft light pulse changes. */
+.screen.screen-refresh{animation:none}
+.game-screen .equation .answer{flex:none;width:calc(3ch + 24px);min-width:0}
+.game-screen .equation .answer.revealed,.quiz-screen .option.correct,.quiz-screen .option.wrong{animation:answer-glow .48s ease-in-out both}
+.quiz-screen .option:active{transform:none}
+.quiz-screen .feedback-box{min-height:80px;flex-shrink:0}
+.quiz-screen .quiz-next{height:57px;min-height:57px}
+@keyframes answer-glow{0%,100%{filter:brightness(1)}45%{filter:brightness(1.14)}}
+body.miau-paused .game-screen .answer.revealed,body.miau-paused .quiz-screen .option.correct,body.miau-paused .quiz-screen .option.wrong{animation-play-state:paused}
+body.reduce-motion .game-screen .answer.revealed,body.reduce-motion .quiz-screen .option.correct,body.reduce-motion .quiz-screen .option.wrong{animation:none}
+@media(prefers-reduced-motion:reduce){.game-screen .equation .answer.revealed,.quiz-screen .option.correct,.quiz-screen .option.wrong{animation:none}}
+@media(max-height:700px) and (orientation:portrait){
+  .quiz-screen .feedback-box{min-height:76px}
+  .quiz-screen .quiz-next{height:53px;min-height:53px}
+  .quiz-screen .cat-stage.quiz{min-height:138px}
+  .quiz-screen .cat-stage.quiz .cat-art{width:138px;height:138px}
+}
+@media(orientation:landscape) and (max-height:600px){
+  .quiz-screen .feedback-box{min-height:62px}
+  .quiz-screen .quiz-next{height:52px;min-height:52px}
+}
 
 /* In the collection only the cats scroll; navigation and rewards stay visible. */
 body.on-cats{height:100vh;height:100dvh;overflow:hidden}

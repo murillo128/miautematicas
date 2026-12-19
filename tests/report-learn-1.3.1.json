@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-19T00:49:53.882Z",
+  "appVersion": "1.3.1",
+  "browser": "143.0.7499.4",
+  "scope": "Targeted web checks for kitten tap to reveal or advance in learning mode, with a controlled browser clock. No full 180-question rerun and no new Android device/emulator execution.",
+  "sourceSha256": {
+    "app.js": "2b27118e463f214f5945d5bc717a80b93aa6fa2f21eff54d48e1ff527199fa1a",
+    "styles.css": "2fee287a7fa303c738752383257bb0c876c4d4adb08cd8851ba9bf8516ec5848"
+  },
+  "results": [
+    {
+      "name": "First kitten tap reveals; the next tap advances and starts a fresh five-second timer",
+      "ok": true,
+      "ms": 1743
+    },
+    {
+      "name": "After the five-second reveal, one kitten tap advances; Siguiente remains an alternative",
+      "ok": true,
+      "ms": 292
+    },
+    {
+      "name": "Anterior restores the previous factor and the kitten keeps both interactions",
+      "ok": true,
+      "ms": 281
+    },
+    {
+      "name": "Paused app ignores kitten taps and resumes only the remaining thinking time",
+      "ok": true,
+      "ms": 1597
+    },
+    {
+      "name": "Exit confirmation ignores background kitten taps before and after the answer is revealed",
+      "ok": true,
+      "ms": 902
+    },
+    {
+      "name": "Ten ascending factors finish via kitten tap and award one star and one round only",
+      "ok": true,
+      "ms": 2032
+    },
+    {
+      "name": "Learning 10 by 10 fits at 320px and revealing does not move equation, header or controls",
+      "ok": true,
+      "ms": 1563
+    },
+    {
+      "name": "No browser errors or external requests",
+      "ok": true,
+      "ms": 1
+    }
+  ],
+  "learningGeometry": {
+    "before": {
+      "boxes": {
+        ".topbar": {
+          "left": 18,
+          "top": 10,
+          "width": 284,
+          "height": 44
+        },
+        ".equation": {
+          "left": 18,
+          "top": 153.25,
+          "width": 284,
+          "height": 61
+        },
+        ".learning-controls": {
+          "left": 18,
+          "top": 501,
+          "width": 284,
+          "height": 54
+        }
+      },
+      "viewport": 320,
+      "docWidth": 320,
+      "answer": {
+        "left": 196,
+        "right": 298,
+        "clientWidth": 98,
+        "scrollWidth": 98
+      }
+    },
+    "after": {
+      "boxes": {
+        ".topbar": {
+          "left": 18,
+          "top": 10,
+          "width": 284,
+          "height": 44
+        },
+        ".equation": {
+          "left": 18,
+          "top": 153.25,
+          "width": 284,
+          "height": 61
+        },
+        ".learning-controls": {
+          "left": 18,
+          "top": 501,
+          "width": 284,
+          "height": 54
+        }
+      },
+      "viewport": 320,
+      "docWidth": 320,
+      "answer": {
+        "left": 196,
+        "right": 298,
+        "clientWidth": 98,
+        "scrollWidth": 98
+      }
+    }
+  },
+  "errors": [],
+  "externalRequests": [],
+  "fatal": null
+}

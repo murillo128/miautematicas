@@ -1,4 +1,4 @@
-# Android: Miautemáticas 1.3.0
+# Android: Miautemáticas 1.3.1
 
 El APK instala una aplicación local para Android 7.0 o posterior, con Android System WebView actualizado. El paquete es `com.miaumaticas.app`; no requiere permisos ni acceso a Internet. Incluye la interfaz, las ilustraciones y los sonidos dentro del APK y conserva el progreso en el almacenamiento privado del WebView. No utiliza servicios de analítica ni SDK externos.
 
@@ -13,9 +13,9 @@ chmod +x build-android.sh
 ./build-android.sh
 ```
 
-La primera vez se descargan Android Build Tools 35.0.0 y la plataforma Android 35 desde Google; se verifican sus sumas SHA-256. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. No se necesita Gradle. El resultado firmado se crea en `dist/Miautematicas-1.3.0.apk`. La aplicación funciona sin red una vez instalada.
+La primera vez se descargan Android Build Tools 35.0.0 y la plataforma Android 35 desde Google; se verifican sus sumas SHA-256. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. No se necesita Gradle. El resultado firmado se crea en `dist/Miautematicas-1.3.1.apk`. La aplicación funciona sin red una vez instalada.
 
-La versión 1.3.0 utiliza `versionCode="4"`, conserva el mismo paquete y certificado, e incorpora los cambios de la interfaz web y el nuevo icono de aplicación. El código de la actividad Android permanece igual que en 1.1.0.
+La versión 1.3.1 utiliza `versionCode="5"`, conserva el mismo paquete, certificado e icono, e incorpora el botón Siguiente con barra integrada y la espera manual tras los errores. El código de la actividad Android permanece igual que en 1.1.0.
 
 Al terminar, `verify-android.py` comprueba la identidad del paquete y del certificado original, las firmas v2/v3, la alineación y la coincidencia exacta de cada archivo de `web/` con su copia dentro del APK. Guarda el resultado en `dist/build-info.json`. Puedes repetir esta comprobación con `python3 verify-android.py`; no ejecuta la aplicación en Android. `dist/build-info-1.1.0.json` y `dist/build-info-1.2.0.json` conservan los informes anteriores como histórico.
 
@@ -39,4 +39,4 @@ La actividad reserva espacio para las barras del sistema y los recortes de panta
 
 Los recursos locales se sirven con un origen HTTPS interno mediante `shouldInterceptRequest`. No hay servidor ni solicitudes a la red: los archivos se leen de los recursos del APK. Se desactiva el acceso a archivos del dispositivo, contenido externo, ventanas emergentes y conexiones de red. No existe un puente JavaScript con acceso a APIs nativas.
 
-La compilación valida los recursos, compila Java y DEX, alinea el APK y comprueba su firma con `apksigner`. La prueba funcional del contenido web se realiza por separado. Durante el desarrollo de 1.1.0, un emulador Android 15 reprodujo el fallo original de arranque y confirmó que el código corregido llega a crear la actividad y genera eventos `Displayed`; no se verificó visualmente la interfaz completa del juego. El WebView de ese entorno sufrió después un fallo nativo al comprobar su snapshot V8, antes de ejecutar el JavaScript del juego. La recuperación de ese proceso se compiló y revisó estáticamente, pero no se ejecutó en el emulador. La versión 1.3.0 no añade una prueba nativa nueva: las interacciones completas en Android siguen pendientes de validación. Véase `../tests/android-runtime/runtime-report.json` y la auditoría nativa. No se ha probado en un teléfono físico.
+La compilación valida los recursos, compila Java y DEX, alinea el APK y comprueba su firma con `apksigner`. La prueba funcional del contenido web se realiza por separado. Durante el desarrollo de 1.1.0, un emulador Android 15 reprodujo el fallo original de arranque y confirmó que el código corregido llega a crear la actividad y genera eventos `Displayed`; no se verificó visualmente la interfaz completa del juego. El WebView de ese entorno sufrió después un fallo nativo al comprobar su snapshot V8, antes de ejecutar el JavaScript del juego. La recuperación de ese proceso se compiló y revisó estáticamente, pero no se ejecutó en el emulador. La versión 1.3.1 no añade una prueba nativa nueva: las interacciones completas en Android siguen pendientes de validación. Véase `../tests/android-runtime/runtime-report.json` y la auditoría nativa. No se ha probado en un teléfono físico.
