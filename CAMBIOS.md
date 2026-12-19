@@ -1,5 +1,9 @@
 # Cambios de Miautemáticas
 
+## Pendiente de próxima versión
+
+El círculo lila junto al gato de Inicio contiene un ovillo de lana coral, con el diseño aprobado en la vista previa. Sustituye la cruz decorativa que podía parecer un botón de cerrar, sin repetir la huella de la cabecera. Se conservan el cartel «2 × 3», las posiciones y las animaciones del gato. Este cambio está en el código del repositorio; no se ha generado un APK nuevo.
+
 ## 1.3.2
 
 El pie de la galería se ajusta a su texto, queda alineado abajo y utiliza márgenes más pequeños. La zona de gatos aprovecha el espacio restante; la cabecera y el pie permanecen fijos. El contenedor Android deja de reenviar al WebView los márgenes de las barras del sistema que ya ha aplicado como padding, evitando una segunda reserva de espacio y el hueco inferior en WebView recientes. Los cambios de orientación reciben los valores actualizados; en Android 11 o posterior se conservan los demás tipos de margen, incluido el teclado.

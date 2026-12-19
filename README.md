@@ -8,6 +8,8 @@ Aplicación para Android, en español, para practicar multiplicaciones y divisio
 
 El historial Git contiene el código, las ilustraciones y las pruebas. Los APK se distribuyen como archivos de GitHub Releases; las claves privadas permanecen fuera del repositorio.
 
+**Cambio pendiente de la próxima versión:** en el código de Inicio, la cruz decorativa del círculo lila se sustituye por un ovillo de lana coral. El APK publicado sigue siendo 1.3.2 y todavía no incorpora este cambio.
+
 ## 1. Cómo se juega
 
 - **Aprender:** tablas del 1 al 10, en orden ascendente. La respuesta aparece después de cinco segundos o al tocar al gatito; otro toque al gato o el botón Siguiente permiten avanzar al propio ritmo.
