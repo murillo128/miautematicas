@@ -2,7 +2,11 @@
 
 Aplicación para Android, en español, para practicar multiplicaciones y divisiones con gatitos de peluche, animaciones, sonidos y estrellas. Funciona sin conexión y no incluye publicidad, cuentas, compras, analítica ni permisos de red.
 
-**Versión actual: 1.3.0.** Requiere Android 7.0 o posterior y Android System WebView actualizado. El APK firmado se entrega por separado y conserva el paquete y la firma de las versiones anteriores para actualizar sin borrar el progreso. Este repositorio contiene el código, las ilustraciones y las pruebas; no almacena los APK ni las claves privadas.
+**Versión actual: 1.3.0.** Requiere Android 7.0 o posterior y Android System WebView actualizado. El APK firmado conserva el paquete y la firma de las versiones anteriores para actualizar sin borrar el progreso.
+
+**[Descargar Miautematicas-1.3.0.apk](https://github.com/murillo128/miautematicas/releases/download/v1.3.0/Miautematicas-1.3.0.apk)** · [Página de la versión](https://github.com/murillo128/miautematicas/releases/tag/v1.3.0). Descarga el archivo desde Android y ábrelo para instalar o actualizar. Esta descarga contiene exactamente el APK 1.3.0 ya firmado; SHA-256: `ba044c1e093f5a9d70ccaa178c53f135586c6f30be2f06f3e91e1efd8a238a70`.
+
+El historial Git contiene el código, las ilustraciones y las pruebas. Los APK se distribuyen como archivos de GitHub Releases; las claves privadas permanecen fuera del repositorio.
 
 ## 1. Cómo se juega
 
