@@ -1,24 +1,24 @@
 {
-  "version": "1.3.2",
-  "tag": "v1.3.2",
-  "filename": "Miautematicas-1.3.2.apk",
-  "size_bytes": 15173594,
-  "sha256": "0eed661ed2a30b9b11079a296ca95d98de845b02dede015cfde0ca4323b5a23e",
+  "version": "1.3.3",
+  "tag": "v1.3.3",
+  "filename": "Miautematicas-1.3.3.apk",
+  "size_bytes": 16422945,
+  "sha256": "29d38a5be66e6a5a225d1d8bbfe70078aaffd9a8d72d7c1fc2fd0a47eaf2e126",
   "parts": [
     {
-      "blob_sha": "a75f1e898c382f8030e4e66518d52b95add02456",
+      "blob_sha": "45139b2328433f957b0d1ca3c9b3a7236e5750c5",
       "size_bytes": 6000000,
-      "sha256": "e1907dfd9ea4443057b1883bf511c738f846eb554abb26070c5655b26bd341e3"
+      "sha256": "3a81a2541ad284e5cbe736cf1c2ba86deb32bf3dd39f0435c5cd2e22084e81a9"
     },
     {
-      "blob_sha": "ede750d5d77796386b81752d069d57b812843cc7",
+      "blob_sha": "b2685e60a57b7d4fb7a7ac8aa2a7e626b7d73f34",
       "size_bytes": 6000000,
-      "sha256": "a0622c5e7f7a4ccaa62273b011e2b5b489a55ab55bcb9c2a21bd5dd3e586d351"
+      "sha256": "23225070e34b9362b7bb2cfbc7843fcd79b8fc07b2b30b044269922dc75ef42b"
     },
     {
-      "blob_sha": "748fb5bb950d45ca782e69f30acc61279b6a14bf",
-      "size_bytes": 3173594,
-      "sha256": "169b6d2e7132ce888eba8e392671783417fa82801f6dd25d8a514f3b752eb331"
+      "blob_sha": "f87a1ba0a11ef50a9bc92f240edf64d735dbe5c8",
+      "size_bytes": 4422945,
+      "sha256": "5b2f86d6231d3b0691531511652997ea793ddc519ff3aad0baa3afabae4edd69"
     }
   ]
 }

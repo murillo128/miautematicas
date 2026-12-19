@@ -1,8 +1,8 @@
 # Cambios de Miautemáticas
 
-## Pendiente de próxima versión
+## 1.3.3
 
-El círculo lila junto al gato de Inicio contiene un ovillo de lana coral, con el diseño aprobado en la vista previa. Sustituye la cruz decorativa que podía parecer un botón de cerrar, sin repetir la huella de la cabecera. Se conservan el cartel «2 × 3», las posiciones y las animaciones del gato. Este cambio está en el código del repositorio; no se ha generado un APK nuevo.
+El círculo lila junto al gato de Inicio contiene un ovillo de lana coral, con el diseño aprobado en la vista previa. Sustituye la cruz decorativa que podía parecer un botón de cerrar, sin repetir la huella de la cabecera. Se conservan el cartel «2 × 3», las posiciones y las animaciones del gato. El nuevo APK incluye el ovillo como recurso local y conserva el paquete, la firma y el progreso de las versiones anteriores. Se mantienen los ajustes de la galería y las celebraciones al seleccionar un gato de 1.3.2.
 
 ## 1.3.2
 

@@ -2,13 +2,13 @@
 
 Aplicación para Android, en español, para practicar multiplicaciones y divisiones con gatitos de peluche, animaciones, sonidos y estrellas. Funciona sin conexión y no incluye publicidad, cuentas, compras, analítica ni permisos de red.
 
-**Versión actual: 1.3.2.** Requiere Android 7.0 o posterior y Android System WebView actualizado. El APK firmado conserva el paquete y la firma de las versiones anteriores para actualizar sin borrar el progreso.
+**Versión actual: 1.3.3.** Requiere Android 7.0 o posterior y Android System WebView actualizado. El APK firmado conserva el paquete y la firma de las versiones anteriores para actualizar sin borrar el progreso.
 
-**[Descargar Miautematicas-1.3.2.apk](https://github.com/murillo128/miautematicas/releases/download/v1.3.2/Miautematicas-1.3.2.apk)** · [Página de la versión](https://github.com/murillo128/miautematicas/releases/tag/v1.3.2). Descarga el archivo desde Android y ábrelo para instalar o actualizar. Esta descarga contiene el APK firmado con el certificado original; la versión de GitHub incluye su SHA-256.
+**[Descargar Miautematicas-1.3.3.apk](https://github.com/murillo128/miautematicas/releases/download/v1.3.3/Miautematicas-1.3.3.apk)** · [Página de la versión](https://github.com/murillo128/miautematicas/releases/tag/v1.3.3). Descarga el archivo desde Android y ábrelo para instalar o actualizar. Esta descarga contiene el APK firmado con el certificado original; la versión de GitHub incluye su SHA-256.
 
 El historial Git contiene el código, las ilustraciones y las pruebas. Los APK se distribuyen como archivos de GitHub Releases; las claves privadas permanecen fuera del repositorio.
 
-**Cambio pendiente de la próxima versión:** en el código de Inicio, la cruz decorativa del círculo lila se sustituye por un ovillo de lana coral. El APK publicado sigue siendo 1.3.2 y todavía no incorpora este cambio.
+**Novedad de 1.3.3:** el círculo lila junto al gato de Inicio muestra un ovillo de lana coral, con el diseño aprobado en la vista previa. Se conserva el cartel «2 × 3» y la huella de la cabecera.
 
 ## 1. Cómo se juega
 
@@ -30,7 +30,7 @@ chmod +x build-android.sh
 ./build-android.sh
 ```
 
-El script descarga las herramientas oficiales de Android 35, verifica sus sumas SHA-256 y genera `dist/Miautematicas-1.3.2.apk`. `verify-android.py` comprueba paquete, versión, certificado original, firmas, alineación, iconos y coincidencia de los recursos web; escribe `dist/build-info.json`. Puedes repetirlo con `python3 verify-android.py`.
+El script descarga las herramientas oficiales de Android 35, verifica sus sumas SHA-256 y genera `dist/Miautematicas-1.3.3.apk`. `verify-android.py` comprueba paquete, versión, certificado original, firmas, alineación, iconos y coincidencia de los recursos web; escribe `dist/build-info.json`. Puedes repetirlo con `python3 verify-android.py`.
 
 **Un clon público no contiene la firma privada.** Si falta, el script actual genera otra clave y puede dejar un APK creado, pero la verificación falla porque exige el certificado original. Ese archivo no actualiza la aplicación existente. Crear una aplicación independiente con otra identidad requiere cambiar expresamente el paquete y la configuración de firma/verificación. Los detalles de compilación y exportación del icono están en [android/README-ANDROID.md](android/README-ANDROID.md).
 
@@ -44,7 +44,7 @@ npx playwright install chromium
 node tests/e2e.cjs
 ```
 
-[tests/README.md](tests/README.md) describe la cobertura y los informes. La comprobación dirigida de 1.3.2 se recoge en [el informe de la galería](tests/report-gallery-footer-1.3.2.json); la regresión de los juegos de 1.3.1 se conserva como antecedente. La [revisión de los márgenes de Android](tests/native-insets-audit-1.3.2.md) documenta la corrección del hueco y su alcance. La verificación del APK comprueba el empaquetado; **no se ha realizado una ejecución nativa de 1.3.2 en emulador ni en teléfono**.
+[tests/README.md](tests/README.md) describe la cobertura y los informes. La [revisión del ovillo en Inicio](tests/home-yarn-review.md) registra su comprobación web previa al incremento de versión. La comprobación dirigida de 1.3.2 se recoge en [el informe de la galería](tests/report-gallery-footer-1.3.2.json); la regresión de los juegos de 1.3.1 se conserva como antecedente. La [revisión de los márgenes de Android](tests/native-insets-audit-1.3.2.md) documenta la corrección del hueco y su alcance. La verificación del APK comprueba el empaquetado; **no se ha realizado una ejecución nativa de 1.3.3 en emulador ni en teléfono**.
 
 ## 4. Documentación y mantenimiento
 
