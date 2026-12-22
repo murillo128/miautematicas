@@ -1,24 +1,28 @@
 {
-  "version": "1.3.3",
-  "tag": "v1.3.3",
-  "filename": "Miautematicas-1.3.3.apk",
-  "size_bytes": 16422945,
-  "sha256": "29d38a5be66e6a5a225d1d8bbfe70078aaffd9a8d72d7c1fc2fd0a47eaf2e126",
+  "version": "1.4.0",
+  "tag": "v1.4.0",
+  "filename": "Miautematicas-1.4.0.aab",
+  "size_bytes": 16134310,
+  "sha256": "6c37c05f354d46a2c050e539cae07a51060a0b7e63afe1136b11d57e917a5153",
+  "application_id": "com.murillo.miautematicas",
+  "min_sdk_version": 24,
+  "target_sdk_version": 36,
+  "release_notes": "Versión 1.4.0 · versionCode 8.\n\nEl identificador solicitado es `com.murillo.miautematicas`. Es una aplicación independiente de las versiones anteriores con `com.miaumaticas.app`; no actualiza esas instalaciones ni migra automáticamente su progreso.\n\nAAB firmado con el certificado original y validado con bundletool y jarsigner. Se ha generado y verificado un APK universal desde este mismo bundle, incluidos el manifiesto, la actividad de arranque, la firma y los 16 recursos web. No se ha ejecutado esta versión en un dispositivo Android ni enviado a Play Console.\n\nSe conservan los juegos, los gatitos, el ovillo de Inicio y los ajustes de interfaz de 1.3.3.",
   "parts": [
     {
-      "blob_sha": "45139b2328433f957b0d1ca3c9b3a7236e5750c5",
+      "blob_sha": "bbdaec49c87b17303cf1fc3428b6d56e98a329e1",
       "size_bytes": 6000000,
-      "sha256": "3a81a2541ad284e5cbe736cf1c2ba86deb32bf3dd39f0435c5cd2e22084e81a9"
+      "sha256": "ada1ceeb0ddddd3916fe2aeeca1b2a7bdca577c467f1279cc0011ddef028022d"
     },
     {
-      "blob_sha": "b2685e60a57b7d4fb7a7ac8aa2a7e626b7d73f34",
+      "blob_sha": "25ddd1a74f82d877e50029d8ae6566808fc5c960",
       "size_bytes": 6000000,
-      "sha256": "23225070e34b9362b7bb2cfbc7843fcd79b8fc07b2b30b044269922dc75ef42b"
+      "sha256": "849a66f095987bb09303ce97d89c4c8cf728da5b07a5fc87305c23e67d23aa7a"
     },
     {
-      "blob_sha": "f87a1ba0a11ef50a9bc92f240edf64d735dbe5c8",
-      "size_bytes": 4422945,
-      "sha256": "5b2f86d6231d3b0691531511652997ea793ddc519ff3aad0baa3afabae4edd69"
+      "blob_sha": "5a9c86e7bf2f432e8410ffdfaa794d6c09891549",
+      "size_bytes": 4134310,
+      "sha256": "71890c511b4c4cc763fa53b714e4c54397adf795d740addcfa10d732448a69b8"
     }
   ]
 }

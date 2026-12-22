@@ -1,5 +1,13 @@
 # Cambios de Miautemáticas
 
+## 1.4.0
+
+Se incorpora un Android App Bundle firmado para Play Console, con `versionName="1.4.0"`, `versionCode="8"`, Android mínimo API 24 y SDK de destino y compilación API 36. `./build-bundle.sh` genera el AAB como entrega principal y un APK universal derivado para validación; `./build-android.sh` permite generar únicamente el APK.
+
+Por petición expresa del usuario, el identificador cambia de `com.miaumaticas.app` a **`com.murillo.miautematicas`**. Android lo considera una aplicación separada: no actualiza las instalaciones anteriores y sus datos no se migran automáticamente. Se mantienen el origen local del WebView, las claves de almacenamiento y el esquema del progreso dentro de la nueva aplicación, así como la interfaz y el ovillo de 1.3.3.
+
+Se recuperó la clave original y se conservó su certificado. Los scripts se detienen al principio si falta: se elimina la generación automática de una clave distinta. La compilación de 1.4.0 superó la validación de estructura con bundletool, la comprobación estricta de firma del AAB y la verificación del APK derivado, incluida la actividad de arranque en DEX y la coincidencia de los 16 recursos web. Los recibos se guardan en `dist/bundle-info.json` y `dist/build-info.json`. No se ha ejecutado esta versión en Android ni se ha enviado a Play Console; los informes funcionales anteriores mantienen su alcance histórico.
+
 ## 1.3.3
 
 El círculo lila junto al gato de Inicio contiene un ovillo de lana coral, con el diseño aprobado en la vista previa. Sustituye la cruz decorativa que podía parecer un botón de cerrar, sin repetir la huella de la cabecera. Se conservan el cartel «2 × 3», las posiciones y las animaciones del gato. El nuevo APK incluye el ovillo como recurso local y conserva el paquete, la firma y el progreso de las versiones anteriores. Se mantienen los ajustes de la galería y las celebraciones al seleccionar un gato de 1.3.2.

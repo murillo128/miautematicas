@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Publish an already signed APK; never build, sign or replace an asset.
+"""Publish an already signed APK or AAB; never build, sign or replace an asset.
 
 Input manifest: version, tag, filename, size_bytes, sha256, and two or more
-ordered parts containing blob_sha, size_bytes and sha256. Only Python's standard
-library is needed.
+ordered parts containing blob_sha, size_bytes and sha256. AABs also require
+application_id and target_sdk_version. Optional min_sdk_version defaults to 24;
+release_notes adds Markdown to the release. Legacy APK manifests remain valid.
+Only Python's standard library is needed.
 Git blobs are fetched by immutable object ID, then verified separately and joined.
 """
 
@@ -19,6 +21,12 @@ from urllib.parse import urlencode, urlsplit
 
 REPOSITORY = 'murillo128/miautematicas'
 API_ROOT = '/repos/' + REPOSITORY
+LEGACY_APPLICATION_ID = 'com.miaumaticas.app'
+APPLICATION_IDS = (LEGACY_APPLICATION_ID, 'com.murillo.miautematicas')
+CONTENT_TYPES = {
+    'apk': 'application/vnd.android.package-archive',
+    'aab': 'application/octet-stream',
+}
 
 
 class ApiError(RuntimeError):
@@ -39,6 +47,30 @@ def sha256(data):
 def download_url(manifest):
     return ('https://github.com/' + REPOSITORY + '/releases/download/'
             + manifest['tag'] + '/' + manifest['filename'])
+
+
+def artifact_format(manifest):
+    return manifest['filename'].rsplit('.', 1)[1]
+
+
+def release_body(manifest):
+    kind = artifact_format(manifest).upper()
+    application_id = manifest.get('application_id', LEGACY_APPLICATION_ID)
+    minimum = manifest.get('min_sdk_version', 24)
+    target = manifest.get('target_sdk_version', 35)
+    paragraphs = [kind + ' firmado de Miautemáticas ' + manifest['version'] + '.']
+    if kind == 'AAB':
+        paragraphs.append('Android App Bundle para publicar en Google Play Console.')
+    else:
+        paragraphs.append('APK para instalar en Android, con Android System WebView actualizado. '
+                          'Actualiza instalaciones con el mismo identificador y certificado de firma.')
+    paragraphs.append('Identificador de aplicación: `' + application_id + '`. '
+                      'SDK mínimo: ' + str(minimum) + '. SDK objetivo: ' + str(target) + '.')
+    notes = manifest.get('release_notes', '').strip()
+    if notes:
+        paragraphs.append(notes)
+    paragraphs.append('SHA-256: `' + manifest['sha256'] + '`.')
+    return '\n\n'.join(paragraphs)
 
 
 class GitHub:
@@ -114,29 +146,46 @@ def load_manifest(path):
     version = manifest.get('version')
     require(isinstance(version, str) and re.fullmatch(
         r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', version) is not None,
-        'Expected an APK version in major.minor.patch format')
-    require(manifest.get('tag') == 'v' + version, 'Release tag does not match APK version')
-    require(manifest.get('filename') == 'Miautematicas-' + version + '.apk',
-            'APK filename does not match its version')
+        'Expected a version in major.minor.patch format')
+    require(manifest.get('tag') == 'v' + version, 'Release tag does not match artifact version')
+    require(manifest.get('filename') in tuple('Miautematicas-' + version + '.' + ext
+                                            for ext in CONTENT_TYPES),
+            'Expected an APK or AAB filename matching its version')
     expected_size = manifest.get('size_bytes')
-    require(type(expected_size) is int and expected_size > 0, 'Invalid APK size')
-    require(re.fullmatch(r'[0-9a-f]{64}', str(manifest.get('sha256', ''))) is not None,
-            'Invalid signed APK SHA-256')
+    require(type(expected_size) is int and expected_size > 0, 'Invalid artifact size')
+    require(isinstance(manifest.get('sha256'), str)
+            and re.fullmatch(r'[0-9a-f]{64}', manifest['sha256']) is not None,
+            'Invalid signed artifact SHA-256')
+    if artifact_format(manifest) == 'aab':
+        require('application_id' in manifest and 'target_sdk_version' in manifest,
+                'AAB publication requires an explicit application ID and target SDK')
+    application_id = manifest.get('application_id', LEGACY_APPLICATION_ID)
+    require(application_id in APPLICATION_IDS, 'Unexpected application ID')
+    if application_id != LEGACY_APPLICATION_ID:
+        require('target_sdk_version' in manifest, 'A new application ID requires an explicit target SDK')
+    minimum = manifest.get('min_sdk_version', 24)
+    target = manifest.get('target_sdk_version', 35)
+    require(type(minimum) is int and type(target) is int and 0 < minimum <= target,
+            'Invalid minimum or target SDK')
+    notes = manifest.get('release_notes', '')
+    require(isinstance(notes, str) and len(notes) <= 20000, 'Invalid or oversized release notes')
     parts = manifest.get('parts')
     require(isinstance(parts, list) and len(parts) >= 2, 'Expected at least two ordered blob parts')
     for part in parts:
         require(isinstance(part, dict), 'Invalid blob part')
-        require(re.fullmatch(r'[0-9a-f]{40}', str(part.get('blob_sha', ''))) is not None,
+        require(isinstance(part.get('blob_sha'), str)
+                and re.fullmatch(r'[0-9a-f]{40}', part['blob_sha']) is not None,
                 'Invalid Git blob object ID')
-        require(re.fullmatch(r'[0-9a-f]{64}', str(part.get('sha256', ''))) is not None,
+        require(isinstance(part.get('sha256'), str)
+                and re.fullmatch(r'[0-9a-f]{64}', part['sha256']) is not None,
                 'Invalid blob SHA-256')
         require(type(part.get('size_bytes')) is int and 0 < part['size_bytes'] < expected_size,
                 'Invalid blob size')
-    require(sum(part['size_bytes'] for part in parts) == expected_size, 'Parts do not add up to APK size')
+    require(sum(part['size_bytes'] for part in parts) == expected_size, 'Parts do not add up to artifact size')
     return manifest
 
 
-def assemble_apk(client, manifest):
+def assemble_artifact(client, manifest):
     pieces = []
     for index, part in enumerate(manifest['parts'], start=1):
         data = client.blob(part['blob_sha'])
@@ -145,10 +194,14 @@ def assemble_apk(client, manifest):
         git_id = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
         require(git_id == part['blob_sha'], 'Wrong Git object ID for blob part ' + str(index))
         pieces.append(data)
-    apk = b''.join(pieces)
-    require(len(apk) == manifest['size_bytes'] and sha256(apk) == manifest['sha256'],
-            'Reconstructed APK differs from the original signed file')
-    return apk
+    artifact = b''.join(pieces)
+    require(len(artifact) == manifest['size_bytes'] and sha256(artifact) == manifest['sha256'],
+            'Reconstructed artifact differs from the original signed file')
+    return artifact
+
+
+# Keep the entry point used by existing local APK transfer checks.
+assemble_apk = assemble_artifact
 
 
 def find_release(client, tag):
@@ -212,16 +265,13 @@ def publish(client, manifest, commit):
     if asset:
         verify_asset(client, asset, manifest)
     else:
-        apk = assemble_apk(client, manifest)
+        artifact = assemble_artifact(client, manifest)
         if release is None:
-            body = ('APK firmado de Miautemáticas ' + manifest['version'] + '. Android 7.0 o posterior, con '
-                    'Android System WebView actualizado. Instala el archivo sobre la versión '
-                    'anterior para conservar el progreso.\n\nSHA-256: `' + manifest['sha256'] + '`.')
             try:
                 release = client.json('POST', API_ROOT + '/releases', {
                     'tag_name': manifest['tag'], 'target_commitish': commit,
                     'name': 'Miautemáticas ' + manifest['version'],
-                    'body': body, 'draft': True, 'prerelease': False,
+                    'body': release_body(manifest), 'draft': True, 'prerelease': False,
                 })
             except ApiError as error:
                 if error.status != 422:
@@ -230,7 +280,7 @@ def publish(client, manifest, commit):
                 require(release is not None, 'Release creation was rejected')
         asset = find_asset(client, release, manifest)
         if asset is None:
-            require(not release.get('immutable'), 'Release is immutable and the APK asset is missing')
+            require(not release.get('immutable'), 'Release is immutable and the requested asset is missing')
             upload = urlsplit(release['upload_url'].split('{', 1)[0])
             expected_path = API_ROOT + '/releases/' + str(release['id']) + '/assets'
             require(upload.scheme == 'https' and upload.netloc == 'uploads.github.com'
@@ -238,8 +288,8 @@ def publish(client, manifest, commit):
                     'Unexpected GitHub upload endpoint')
             path = expected_path + '?' + urlencode({'name': manifest['filename']})
             status, _, result = client.request(
-                'POST', path, body=apk, host='uploads.github.com',
-                content_type='application/vnd.android.package-archive')
+                'POST', path, body=artifact, host='uploads.github.com',
+                content_type=CONTENT_TYPES[artifact_format(manifest)])
             if status == 201:
                 asset = json.loads(result)
             elif status == 422:
@@ -253,7 +303,7 @@ def publish(client, manifest, commit):
                               {'draft': False, 'make_latest': 'true'})
     require(not release.get('draft') and not release.get('prerelease'), 'Release is not publicly published')
     asset = find_asset(client, release, manifest)
-    require(asset is not None, 'Published release is missing the APK asset')
+    require(asset is not None, 'Published release is missing the requested asset')
     verify_asset(client, asset, manifest, published=True)
     return download_url(manifest)
 
@@ -270,7 +320,7 @@ def main():
     token = os.environ.get('GITHUB_TOKEN', '')
     require(bool(token), 'Missing GitHub Actions token')
     url = publish(GitHub(token), manifest, commit)
-    print('Verified signed APK published: ' + url)
+    print('Verified signed ' + artifact_format(manifest).upper() + ' published: ' + url)
     print('SHA-256: ' + manifest['sha256'])
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
@@ -278,7 +328,8 @@ def main():
             output.write('## Miautemáticas ' + manifest['version'] + '\n\n['
                          + manifest['filename'] + '](' + url + ')\n\n')
             output.write('SHA-256: `' + manifest['sha256'] + '`\n\n')
-            output.write('Original signed APK, ' + str(manifest['size_bytes']) + ' bytes.\n')
+            output.write('Original signed ' + artifact_format(manifest).upper() + ', '
+                         + str(manifest['size_bytes']) + ' bytes.\n')
 
 
 if __name__ == '__main__':

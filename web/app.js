@@ -1,7 +1,7 @@
-/* Miautemáticas 1.3.3 — entirely local, with no external requests. */
+/* Miautemáticas 1.4.0 — entirely local, with no external requests. */
 (() => {
   'use strict';
-  const VERSION = '1.3.3';
+  const VERSION = '1.4.0';
   const STORAGE_KEY = 'miautematicas.progress.v1';
   const TABLES = Object.freeze(Array.from({ length: 10 }, (_, i) => i + 1));
   const QUIZ_FACTORS = Object.freeze(TABLES.slice(1, -1));

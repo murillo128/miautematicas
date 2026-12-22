@@ -19,3 +19,6 @@ password.txt
 *.zip
 downloads/
 *.apk
+*.aab
+*.apks
+__pycache__/

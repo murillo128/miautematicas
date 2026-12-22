@@ -1,4 +1,4 @@
-package com.miaumaticas.app;
+package com.murillo.miautematicas;
 
 import android.app.Activity;
 import android.graphics.Color;
