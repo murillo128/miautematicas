@@ -1,28 +1,28 @@
 {
-  "version": "1.4.0",
-  "tag": "v1.4.0",
-  "filename": "Miautematicas-1.4.0.aab",
-  "size_bytes": 16134310,
-  "sha256": "6c37c05f354d46a2c050e539cae07a51060a0b7e63afe1136b11d57e917a5153",
+  "version": "1.4.1",
+  "tag": "v1.4.1",
+  "filename": "Miautematicas-1.4.1.aab",
+  "size_bytes": 16137416,
+  "sha256": "4bf3ed7dd2553418ab85813d445ed5e2709b86a3f7c997ea798840e25a08d391",
   "application_id": "com.murillo.miautematicas",
   "min_sdk_version": 24,
   "target_sdk_version": 36,
-  "release_notes": "Versión 1.4.0 · versionCode 8.\n\nEl identificador solicitado es `com.murillo.miautematicas`. Es una aplicación independiente de las versiones anteriores con `com.miaumaticas.app`; no actualiza esas instalaciones ni migra automáticamente su progreso.\n\nAAB firmado con el certificado original y validado con bundletool y jarsigner. Se ha generado y verificado un APK universal desde este mismo bundle, incluidos el manifiesto, la actividad de arranque, la firma y los 16 recursos web. No se ha ejecutado esta versión en un dispositivo Android ni enviado a Play Console.\n\nSe conservan los juegos, los gatitos, el ovillo de Inicio y los ajustes de interfaz de 1.3.3.",
+  "release_notes": "Versión 1.4.1 · versionCode 9.\n\nSe añade Ajustes → Política de privacidad, con el texto completo incluido en la aplicación y disponible sin conexión. Solo se desplaza el texto; el título y Volver a Ajustes permanecen visibles. Atrás y Escape regresan a Ajustes sin perder el progreso.\n\nPolítica pública para Play Console: https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md\n\nExplica el almacenamiento local, el borrado del progreso, las preferencias y el canal de consultas. La aplicación conserva su identificador, la firma original y los datos de 1.4.0, sin añadir permisos ni conexiones de red.\n\nVerificados los seis grupos de pruebas web de privacidad en cuatro tamaños, el AAB firmado y el APK derivado. No se ha ejecutado esta versión en un dispositivo Android ni enviado a Play Console.",
   "parts": [
     {
-      "blob_sha": "bbdaec49c87b17303cf1fc3428b6d56e98a329e1",
+      "blob_sha": "020e91844cccec3a74010e7f9feae8cf871bf32e",
       "size_bytes": 6000000,
-      "sha256": "ada1ceeb0ddddd3916fe2aeeca1b2a7bdca577c467f1279cc0011ddef028022d"
+      "sha256": "72709308899932a0b3c35e1edf92c181506efac90d94d4d55bbbd594251d1db8"
     },
     {
-      "blob_sha": "25ddd1a74f82d877e50029d8ae6566808fc5c960",
+      "blob_sha": "080d6ee0e11f6a158370e6c70dab0e2840a9c2b2",
       "size_bytes": 6000000,
-      "sha256": "849a66f095987bb09303ce97d89c4c8cf728da5b07a5fc87305c23e67d23aa7a"
+      "sha256": "3970fcbd64dd6d2d32d2acf7da308e371035e6b7d8e84053b48011e62b26b020"
     },
     {
-      "blob_sha": "5a9c86e7bf2f432e8410ffdfaa794d6c09891549",
-      "size_bytes": 4134310,
-      "sha256": "71890c511b4c4cc763fa53b714e4c54397adf795d740addcfa10d732448a69b8"
+      "blob_sha": "b3b30324bb8bb4833ab29aca898edebe4a58c0ef",
+      "size_bytes": 4137416,
+      "sha256": "52d61e51b549c53d4ad0ab0d88b6763da89e5806054175bf63041684cbf06bb8"
     }
   ]
 }

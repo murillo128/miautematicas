@@ -1,7 +1,7 @@
-/* Miautemáticas 1.4.0 — entirely local, with no external requests. */
+/* Miautemáticas 1.4.1 — entirely local, with no external requests. */
 (() => {
   'use strict';
-  const VERSION = '1.4.0';
+  const VERSION = '1.4.1';
   const STORAGE_KEY = 'miautematicas.progress.v1';
   const TABLES = Object.freeze(Array.from({ length: 10 }, (_, i) => i + 1));
   const QUIZ_FACTORS = Object.freeze(TABLES.slice(1, -1));
@@ -348,21 +348,35 @@
     document.body.appendChild(node);
     state.toastTimer = setTimeout(() => node.remove(), 2800);
   }
+  function privacyMarkup() {
+    const policy = window.MiauPrivacy || {};
+    const sections = Array.isArray(policy.sections) ? policy.sections : [];
+    const title = policy.title || 'Política de privacidad';
+    const content = sections.map(section => `<section class="privacy-section"><h3>${escape(section.title || '')}</h3>${(Array.isArray(section.paragraphs) ? section.paragraphs : []).map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</section>`).join('');
+    return `<div class="modal-header privacy-header"><h2 id="modal-title">${escape(title)}</h2></div><article class="privacy-content" tabindex="0" aria-label="Texto completo de la política de privacidad"><p class="privacy-meta">${escape(policy.appName || 'Miautemáticas')}${policy.updated ? ` · Actualizada: ${escape(policy.updated)}` : ''}</p>${policy.summary ? `<p class="privacy-summary">${escape(policy.summary)}</p>` : ''}${content || '<p>No se ha podido cargar el texto de la política de privacidad.</p>'}</article><div class="privacy-footer"><button class="primary" data-action="privacy-back">${icon('back')}Volver a Ajustes</button></div>`;
+  }
   function modalMarkup(kind) {
-    if (kind === 'settings') return `<div class="modal-header"><h2 id="modal-title">A tu gusto</h2><button class="round-btn" data-action="close-modal" aria-label="Cerrar ajustes">${icon('close')}</button></div><button class="settings-row" data-action="setting-sound" role="switch" aria-checked="${data.sound}">${icon(data.sound ? 'sound' : 'mute')}<span class="settings-copy"><strong>Sonidos de gatitos</strong><small>Maullidos y pequeñas celebraciones</small></span><span class="toggle ${data.sound ? 'on' : ''}" aria-hidden="true"></span></button><button class="settings-row" data-action="setting-motion" role="switch" aria-checked="${!data.reduceMotion}">${icon('paw')}<span class="settings-copy"><strong>Gatitos en movimiento</strong><small>Parpadeos, saltitos y confeti</small></span><span class="toggle ${!data.reduceMotion ? 'on' : ''}" aria-hidden="true"></span></button><div class="settings-row">${icon('clock')}<span class="settings-copy"><strong>5 segundos para pensar</strong><small>En Aprender. Toca al gato para ver la respuesta,<br>y otra vez para avanzar.<br>En los juegos puedes pensar sin límite.<br>Al acertar, Siguiente avanza en 2 segundos o al tocarlo.<br>Si fallas, mira la solución y pulsa Siguiente.</small></span></div><p class="settings-foot">Aprender y Una tabla: del 1 al 10.<br>Revueltas y Dividir: factores del 2 al 9.<br>Sin internet, sin anuncios y sin compras.<br>Tu progreso se guarda en este dispositivo.<br>Miautemáticas · ${VERSION}</p><button class="reset-button" data-action="reset-confirm">Borrar el progreso</button>`;
+    if (kind === 'privacy') return privacyMarkup();
+    if (kind === 'settings') return `<div class="modal-header"><h2 id="modal-title">A tu gusto</h2><button class="round-btn" data-action="close-modal" aria-label="Cerrar ajustes">${icon('close')}</button></div><button class="settings-row" data-action="setting-sound" role="switch" aria-checked="${data.sound}">${icon(data.sound ? 'sound' : 'mute')}<span class="settings-copy"><strong>Sonidos de gatitos</strong><small>Maullidos y pequeñas celebraciones</small></span><span class="toggle ${data.sound ? 'on' : ''}" aria-hidden="true"></span></button><button class="settings-row" data-action="setting-motion" role="switch" aria-checked="${!data.reduceMotion}">${icon('paw')}<span class="settings-copy"><strong>Gatitos en movimiento</strong><small>Parpadeos, saltitos y confeti</small></span><span class="toggle ${!data.reduceMotion ? 'on' : ''}" aria-hidden="true"></span></button><button class="settings-row privacy-link" data-action="privacy">${icon('lock')}<span class="settings-copy"><strong>Política de privacidad</strong><small>Información para las familias</small></span>${icon('arrow')}</button><div class="settings-row">${icon('clock')}<span class="settings-copy"><strong>5 segundos para pensar</strong><small>En Aprender. Toca al gato para ver la respuesta,<br>y otra vez para avanzar.<br>En los juegos puedes pensar sin límite.<br>Al acertar, Siguiente avanza en 2 segundos o al tocarlo.<br>Si fallas, mira la solución y pulsa Siguiente.</small></span></div><p class="settings-foot">Aprender y Una tabla: del 1 al 10.<br>Revueltas y Dividir: factores del 2 al 9.<br>Sin internet, sin anuncios y sin compras.<br>Tu progreso se guarda en este dispositivo.<br>Miautemáticas · ${VERSION}</p><button class="reset-button" data-action="reset-confirm">Borrar el progreso</button>`;
     if (kind === 'exit') return `<div class="mini-cat" aria-hidden="true">${cat('wave')}</div><h2 id="modal-title">¿Volvemos al inicio?</h2><p style="margin-top:12px">Esta ronda se quedará sin terminar. Tus estrellas y tus gatitos seguirán guardados.</p><div class="modal-actions"><button class="primary" data-action="close-modal">Seguir jugando ${icon('paw')}</button><button class="secondary" data-action="exit-confirm">Volver al inicio</button></div>`;
     return `<h2 id="modal-title">¿Borrar todo el progreso?</h2><p style="margin-top:12px">Se borrarán las estrellas y los gatitos desbloqueados. Empezarás de nuevo con Miso.</p><div class="modal-actions"><button class="primary" data-action="close-modal">Conservar mi progreso</button><button class="secondary" data-action="reset">Sí, empezar de cero</button></div>`;
   }
   let previousFocus = null;
-  function showModal(kind) {
+  let settingsScrollTop = 0;
+  function showModal(kind, options = {}) {
     stopTimer(true);
     if (!state.modal) previousFocus = document.activeElement;
     state.modal = kind;
-    overlay.innerHTML = `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">${modalMarkup(kind)}</section></div>`;
+    overlay.innerHTML = `<div class="modal-backdrop${kind === 'privacy' ? ' privacy-backdrop' : ''}"><section class="modal${kind === 'privacy' ? ' privacy-modal' : ''}" role="dialog" aria-modal="true" aria-labelledby="modal-title">${modalMarkup(kind)}</section></div>`;
     app.setAttribute('inert', '');
     app.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = 'hidden';
-    overlay.querySelector('button')?.focus({ preventScroll: true });
+    overlay.querySelector('.modal').scrollTop = options.scrollTop || 0;
+    const focusTarget = kind === 'privacy' ? overlay.querySelector('.privacy-content') : options.privacyFocus ? overlay.querySelector('[data-action="privacy"]') : overlay.querySelector('button');
+    focusTarget?.focus({ preventScroll: true });
+  }
+  function returnToSettings() {
+    showModal('settings', { scrollTop: settingsScrollTop, privacyFocus: true });
   }
   function closeModal(resume = true) {
     const hadModal = !!state.modal;
@@ -375,6 +389,7 @@
     if (resume && !state.paused) startTimer();
   }
   function handleBack() {
+    if (state.modal === 'privacy') { returnToSettings(); return true; }
     if (state.modal) { closeModal(); return true; }
     if (state.screen === 'learn' || state.screen === 'quiz') { showModal('exit'); return true; }
     if (state.screen !== 'home') { setScreen('home'); return true; }
@@ -441,6 +456,13 @@
         break;
       }
       case 'settings': CatSounds.play('tap'); showModal('settings'); break;
+      case 'privacy':
+        if (state.modal !== 'settings') break;
+        settingsScrollTop = overlay.querySelector('.modal').scrollTop;
+        CatSounds.play('tap'); showModal('privacy'); break;
+      case 'privacy-back':
+        if (state.modal === 'privacy') { CatSounds.play('tap'); returnToSettings(); }
+        break;
       case 'close-modal': CatSounds.play('tap'); closeModal(); break;
       case 'mute': setMuted(); break;
       case 'setting-sound': data.sound = !data.sound; save(); applyPreferences(); showModal('settings'); if (data.sound) CatSounds.play('meow'); break;
@@ -471,9 +493,9 @@
   window.addEventListener('app-paused', pause);
   window.addEventListener('app-resumed', resume);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { event.preventDefault(); handleBack(); }
+    if (event.key === 'Escape') { event.preventDefault(); if (!event.repeat) handleBack(); return; }
     if (event.key !== 'Tab' || !state.modal) return;
-    const elements = [...overlay.querySelectorAll('button:not(:disabled)')];
+    const elements = [...overlay.querySelectorAll('button:not(:disabled),[tabindex="0"]')];
     if (!elements.length) return;
     const first = elements[0], last = elements[elements.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }

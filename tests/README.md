@@ -2,6 +2,23 @@
 
 Las comprobaciones funcionales utilizan Chromium y Playwright sobre los archivos web incluidos en la aplicación. Cada script inicia y cierra su propio servidor local; no es necesario publicar la aplicación. La instalación y el audio en un teléfono Android se verifican por separado.
 
+## Privacidad offline de 1.4.1
+
+Con Node.js, Playwright y Chromium disponibles, ejecuta desde la raíz:
+
+```sh
+python3 scripts/render-privacy.py --check
+node tests/privacy-1.4.1.cjs
+```
+
+La prueba usa la política local real de `web/privacy.js`, generada desde `privacy/policy.json`; no sustituye su contenido por una política de ejemplo. Sus seis grupos comprueban la lectura íntegra sin conexión, el desplazamiento exclusivo del texto con cabecera y pie fijos, y que Inicio siga sin scroll a 320 × 568, 393 × 852, 740 × 360 y 568 × 320. Revisa también la vuelta a Ajustes mediante el botón, Escape y `MiauApp.handleBack()`, la restauración del foco y del desplazamiento, y la conservación de estrellas, gato, tablas y preferencias después de recargar.
+
+Las cadenas con aspecto de HTML deben mostrarse como texto, sin crear elementos ni activar solicitudes. La prueba comprueba la ausencia de errores de carga y peticiones externas, y verifica que una cuenta atrás de Aprender siga pausada mientras Ajustes o Privacidad permanezcan abiertos. Para este último caso inserta un control temporal en el DOM de prueba que invoca el manejador existente de Ajustes; ese control no forma parte del producto. La llamada JavaScript de Atrás no equivale a probar el botón del sistema en Android.
+
+`report-privacy-1.4.1.json` registra seis grupos aprobados, los cuatro tamaños, capturas y hashes de los archivos examinados. La ejecución se limita a este cambio; no repite las 180 preguntas históricas. `--check`, también integrado en el build, verifica la igualdad de las salidas `web/privacy.js`, `PRIVACY.md` y `docs/privacidad/index.html` con su fuente. La URL pública principal es la [página de lectura en GitHub](https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md); el HTML no implica una publicación en GitHub Pages.
+
+La compilación de 1.4.1, código 9, verifica por separado el AAB y su APK derivado: misma identidad `com.murillo.miautematicas` y certificado de 1.4.0, SDK mínimo 24 y destino/compilación 36, estructura, firma y 17 recursos web idénticos. `../android/release-1.4.1.json` conserva el resultado. No hay una ejecución nueva en Android ni un envío a Play Console.
+
 ## Ejecutar la comprobación de la versión 1.3.1
 
 Desde la carpeta del proyecto, con Node.js instalado:

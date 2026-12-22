@@ -1,5 +1,13 @@
 # Cambios de Miautemáticas
 
+## 1.4.1
+
+Ajustes incorpora la política de privacidad completa, disponible sin conexión. Solo se desplaza el texto; la cabecera y el pie con Volver a Ajustes permanecen fijos. El botón, Atrás y Escape regresan a Ajustes y restauran su foco y desplazamiento, conservando el progreso y las preferencias.
+
+La política se mantiene en `privacy/policy.json`. `python3 scripts/render-privacy.py` genera la copia local `web/privacy.js`, la [página pública de lectura en GitHub](https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md) y el HTML `docs/privacidad/index.html`, preparado para alojamiento opcional. GitHub Pages no está activado. La compilación ejecuta `--check` para impedir que estas copias queden desincronizadas.
+
+La versión pasa a `1.4.1`, código `9`, con el mismo identificador `com.murillo.miautematicas`, certificado original y almacenamiento de 1.4.0; puede actualizar esa versión conservando sus datos. Se mantienen Android mínimo API 24 y destino y compilación API 36. La prueba web dirigida supera seis grupos y cuatro tamaños de pantalla; el AAB y su APK derivado superan las verificaciones de estructura, firma y contenido, con 17 recursos web idénticos a la fuente. La evidencia está en `tests/report-privacy-1.4.1.json` y `android/release-1.4.1.json`. No se ha ejecutado esta versión en Android ni se ha enviado a Play Console.
+
 ## 1.4.0
 
 Se incorpora un Android App Bundle firmado para Play Console, con `versionName="1.4.0"`, `versionCode="8"`, Android mínimo API 24 y SDK de destino y compilación API 36. `./build-bundle.sh` genera el AAB como entrega principal y un APK universal derivado para validación; `./build-android.sh` permite generar únicamente el APK.
