@@ -1,0 +1,203 @@
+{
+  "app": "Miautemáticas",
+  "package": "com.murillo.miautematicas",
+  "version": "1.4.1",
+  "locale": "es-ES",
+  "prepared_on": "2026-12-22",
+  "app_source_commit": "2119f0846e38fc91795f0f6346f3ffcf81a3345d",
+  "descriptions": {
+    "short": {
+      "characters": 71,
+      "limit": 80
+    },
+    "full": {
+      "characters": 2105,
+      "limit": 4000
+    }
+  },
+  "screenshots": 18,
+  "total_images": 20,
+  "provenance": "Actual app web UI rendered in Chromium with local demonstration data. Marketing feature artwork generated separately; app icon preserved.",
+  "files": [
+    {
+      "file": "es-ES/graphics/phone/01-inicio.png",
+      "category": "phone",
+      "width": 1080,
+      "height": 1920,
+      "color_type": 2,
+      "size_bytes": 474646,
+      "sha256": "d9d5d5da733bfbbe4f1ab712c935429900944c6d9fd495cdb86427ce2a2a86f0"
+    },
+    {
+      "file": "es-ES/graphics/phone/02-aprender.png",
+      "category": "phone",
+      "width": 1080,
+      "height": 1920,
+      "color_type": 2,
+      "size_bytes": 388677,
+      "sha256": "3dae7f8c10bf0dc69f3f40a1a3bbc8a77ad6f4e5c447ec08c0bf7851fb5f1920"
+    },
+    {
+      "file": "es-ES/graphics/phone/03-una-tabla.png",
+      "category": "phone",
+      "width": 1080,
+      "height": 1920,
+      "color_type": 2,
+      "size_bytes": 274600,
+      "sha256": "f7838908c7bec38a2201ee1fa3f0649ce857413b5e29ba96db85f5bb4afb7e36"
+    },
+    {
+      "file": "es-ES/graphics/phone/04-revueltas.png",
+      "category": "phone",
+      "width": 1080,
+      "height": 1920,
+      "color_type": 2,
+      "size_bytes": 270044,
+      "sha256": "4f3824c6b52e38b4a7535fdf519096a4df203bea3c64a8e4fb4c92cfb2a15d27"
+    },
+    {
+      "file": "es-ES/graphics/phone/05-dividir.png",
+      "category": "phone",
+      "width": 1080,
+      "height": 1920,
+      "color_type": 2,
+      "size_bytes": 272665,
+      "sha256": "6f5fb7deecd51d05bb6484666010aadd0d5b79d5a1ee27a8d11902b64f3c1e25"
+    },
+    {
+      "file": "es-ES/graphics/phone/06-galeria.png",
+      "category": "phone",
+      "width": 1080,
+      "height": 1920,
+      "color_type": 2,
+      "size_bytes": 738394,
+      "sha256": "068fd7d02fd264f0e693f8d1ea43f5edfc263076e7cf9bdcce999bcb400ca622"
+    },
+    {
+      "file": "es-ES/graphics/foldable/01-inicio-abierto.png",
+      "category": "foldable",
+      "width": 1440,
+      "height": 1440,
+      "color_type": 2,
+      "size_bytes": 390973,
+      "sha256": "35b9850f261f55aff97f101551e7d97d2cd9078f1b436824d483572ca0347686"
+    },
+    {
+      "file": "es-ES/graphics/foldable/02-galeria-abierta.png",
+      "category": "foldable",
+      "width": 1920,
+      "height": 1440,
+      "color_type": 2,
+      "size_bytes": 836797,
+      "sha256": "07e465a52da30fad7007ef6de6dd7bb61834577735d36fd90abd49db3e218d5b"
+    },
+    {
+      "file": "es-ES/graphics/foldable/03-revueltas-abierto.png",
+      "category": "foldable",
+      "width": 1440,
+      "height": 1920,
+      "color_type": 2,
+      "size_bytes": 275702,
+      "sha256": "3497590995ff183cb68f487ba8e6f135c57596eca8edb313c429b2d24c8b4f8e"
+    },
+    {
+      "file": "es-ES/graphics/foldable/04-aprender-plegado.png",
+      "category": "foldable",
+      "width": 1200,
+      "height": 1920,
+      "color_type": 2,
+      "size_bytes": 390158,
+      "sha256": "de1e08ea0cca61ce296f0213f4d751a6f4161e655aa3982b2c5ece73bb851ce4"
+    },
+    {
+      "file": "es-ES/graphics/tablet-7/01-inicio.png",
+      "category": "tablet-7",
+      "width": 1440,
+      "height": 2560,
+      "color_type": 2,
+      "size_bytes": 605211,
+      "sha256": "a4217cc180bd0166e3632573422d019e33a6227985586dec4284b69aa5467a76"
+    },
+    {
+      "file": "es-ES/graphics/tablet-7/02-aprender.png",
+      "category": "tablet-7",
+      "width": 1440,
+      "height": 2560,
+      "color_type": 2,
+      "size_bytes": 355129,
+      "sha256": "36275c07f738502306a0280d95af77a9dfb8152cf8a3f5e99a118eeba0324a40"
+    },
+    {
+      "file": "es-ES/graphics/tablet-7/03-revueltas.png",
+      "category": "tablet-7",
+      "width": 1440,
+      "height": 2560,
+      "color_type": 2,
+      "size_bytes": 278443,
+      "sha256": "d0e2ca0bcaac09f1886ee3c76bd7d57e548d37abe79c9c44f4a5c7d09358ce8b"
+    },
+    {
+      "file": "es-ES/graphics/tablet-7/04-galeria.png",
+      "category": "tablet-7",
+      "width": 1440,
+      "height": 2560,
+      "color_type": 2,
+      "size_bytes": 1378420,
+      "sha256": "018a044cc575fccf49ff1846287c8d8acaa63762a89fe2e36dee235b0d7f9c52"
+    },
+    {
+      "file": "es-ES/graphics/tablet-10/01-inicio.png",
+      "category": "tablet-10",
+      "width": 2560,
+      "height": 1440,
+      "color_type": 2,
+      "size_bytes": 401346,
+      "sha256": "c7ce1d7e70457a9a649bf71f9dc786c3f1547ff305da4b4d39935f5283f1e4bc"
+    },
+    {
+      "file": "es-ES/graphics/tablet-10/02-aprender.png",
+      "category": "tablet-10",
+      "width": 2560,
+      "height": 1440,
+      "color_type": 2,
+      "size_bytes": 354256,
+      "sha256": "ec999e7c2e5769d172b8aabd921a01a49f6c276a580bbcf952bd053656e57fd6"
+    },
+    {
+      "file": "es-ES/graphics/tablet-10/03-dividir.png",
+      "category": "tablet-10",
+      "width": 2560,
+      "height": 1440,
+      "color_type": 2,
+      "size_bytes": 283529,
+      "sha256": "d39a749ae202c9141e8488912d18db1fd1a13e670f30a1f8f25658ca85a5b891"
+    },
+    {
+      "file": "es-ES/graphics/tablet-10/04-galeria.png",
+      "category": "tablet-10",
+      "width": 2560,
+      "height": 1440,
+      "color_type": 2,
+      "size_bytes": 849093,
+      "sha256": "45625be591e2395e1b2745f902c3812559a75986294dddd40a49f3fa75162823"
+    },
+    {
+      "file": "es-ES/graphics/app-icon-512.png",
+      "category": "brand",
+      "width": 512,
+      "height": 512,
+      "color_type": 6,
+      "size_bytes": 270052,
+      "sha256": "06b03ebd958371b54facea4f62c1e02f3912ca8352527455b0197a3add76de12"
+    },
+    {
+      "file": "es-ES/graphics/feature-graphic-1024x500.png",
+      "category": "brand",
+      "width": 1024,
+      "height": 500,
+      "color_type": 2,
+      "size_bytes": 692584,
+      "sha256": "b6d1a6c2864e3cafcddfb3a6790b182f7f8a667fb4611dee0d72922c82d144fe"
+    }
+  ]
+}

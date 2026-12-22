@@ -1,0 +1,28 @@
+{
+  "icon_source": "android/art/icon-calico-math.png",
+  "icon_source_sha256": "26a8edf2fd6c8a8a20cc9464c0968852f0df92b11e6645539fdf13a4597935c9",
+  "icon_export": "Unchanged calico and multiplication artwork, resized and centered on a full square mint background. No outer mask or shadow.",
+  "feature_source": "store-listing/art/feature-graphic-master.png",
+  "feature_source_sha256": "65ec00909a35e7a68d2891fba19a4526986181005883653b5e90b5d7b5c98738",
+  "feature_export": "AI-generated marketing artwork based on the existing plush kittens. Technical resize to 1024x500, sRGB RGB PNG; no alpha.",
+  "outputs": [
+    {
+      "file": "es-ES/graphics/app-icon-512.png",
+      "width": 512,
+      "height": 512,
+      "channels": 4,
+      "color_space": "srgb",
+      "size_bytes": 270052,
+      "sha256": "06b03ebd958371b54facea4f62c1e02f3912ca8352527455b0197a3add76de12"
+    },
+    {
+      "file": "es-ES/graphics/feature-graphic-1024x500.png",
+      "width": 1024,
+      "height": 500,
+      "channels": 3,
+      "color_space": "srgb",
+      "size_bytes": 692584,
+      "sha256": "b6d1a6c2864e3cafcddfb3a6790b182f7f8a667fb4611dee0d72922c82d144fe"
+    }
+  ]
+}
