@@ -1,0 +1,507 @@
+/* Miautemáticas 1.4.1 — entirely local, with no external requests. */
+(() => {
+  'use strict';
+  const VERSION = '1.4.1';
+  const STORAGE_KEY = 'miautematicas.progress.v1';
+  const TABLES = Object.freeze(Array.from({ length: 10 }, (_, i) => i + 1));
+  const QUIZ_FACTORS = Object.freeze(TABLES.slice(1, -1));
+  const THINK_MS = 5000;
+  const FEEDBACK_MS = 2000;
+  const CATS = Object.freeze([
+    { id: 'ginger', name: 'Miso', stars: 0, note: 'Tu primer compañero' },
+    { id: 'tuxedo', name: 'Pixel', stars: 3, note: 'Un experto en travesuras' },
+    { id: 'gray', name: 'Nube', stars: 7, note: 'Suave como una siesta' },
+    { id: 'cream', name: 'Mochi', stars: 12, note: 'Pequeño y curioso' },
+    { id: 'calico', name: 'Chispa', stars: 18, note: 'Siempre quiere jugar' },
+    { id: 'brown', name: 'Cacao', stars: 25, note: 'El rey de las cajas' },
+    { id: 'black', name: 'Luna', stars: 32, note: 'Una pequeña pantera' },
+    { id: 'white', name: 'Copito', stars: 40, note: 'Un abrazo de nieve' },
+    { id: 'siamese', name: 'Canela', stars: 49, note: 'Curioso y cariñoso' },
+    { id: 'tabby', name: 'Pipa', stars: 60, note: 'Rayitas y travesuras' }
+  ]);
+  const app = document.getElementById('app');
+  const overlay = document.getElementById('overlay');
+  const live = document.getElementById('live');
+  const paths = {
+    paw: '<ellipse cx="12" cy="16" rx="6" ry="5" fill="currentColor" stroke="none"/><ellipse cx="5" cy="9" rx="2.3" ry="3" transform="rotate(-22 5 9)" fill="currentColor" stroke="none"/><ellipse cx="10" cy="5.5" rx="2.1" ry="3" fill="currentColor" stroke="none"/><ellipse cx="16" cy="6" rx="2.1" ry="3" fill="currentColor" stroke="none"/><ellipse cx="20" cy="10" rx="2.1" ry="2.7" transform="rotate(24 20 10)" fill="currentColor" stroke="none"/>',
+    star: '<path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>',
+    settings: '<path d="m9 3-.8 2.4-2.5.3-1.6 2.8 1.2 2.1-.4 2.4-1.6 1.8 1.6 2.8 2.5.3L9 21h6l.8-2.4 2.5-.3 1.6-2.8-1.2-2.1.4-2.4 1.6-1.8-1.6-2.8-2.5-.3L15 3z"/><circle cx="12" cy="12" r="3"/>',
+    arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
+    back: '<path d="M19 12H5m5-5-5 5 5 5"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    book: '<path d="M3 4.5c4-1 6 .5 9 2 3-1.5 5-3 9-2v15c-4-1-6 .5-9 2-3-1.5-5-3-9-2zM12 6.5v15M6 9l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    shuffle: '<path d="M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-4-4 4 4-4 4"/>',
+    divide: '<path d="M4 12h16"/><circle cx="12" cy="5" r="2" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="2" fill="currentColor" stroke="none"/>',
+    sound: '<path d="m11 4-5 5H3v6h3l5 5zM15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/>',
+    mute: '<path d="m11 4-5 5H3v6h3l5 5zM16 9l5 6m0-6-5 6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    check: '<path d="m5 12 4 4L19 6"/>',
+    lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+    home: '<path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/>',
+    bulb: '<path d="M9 18c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8M9 18h6m-5 3h4"/>',
+    repeat: '<path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/>',
+    smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M8 8h.1m7.9 0h.1"/>'
+  };
+  const icon = (name, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.paw}</svg>`;
+  const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  const boundedInt = (value, min, max, fallback = min) => Number.isInteger(value) && value >= min && value <= max ? value : fallback;
+  function initialData() {
+    return { version: 1, stars: 0, selectedCat: 'ginger', sound: true, reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches, rounds: 0, tables: {} };
+  }
+  function readData() {
+    const data = initialData();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!saved || saved.version !== 1) return data;
+      data.stars = boundedInt(saved.stars, 0, 1000000);
+      data.rounds = boundedInt(saved.rounds, 0, 1000000);
+      data.sound = typeof saved.sound === 'boolean' ? saved.sound : true;
+      data.reduceMotion = typeof saved.reduceMotion === 'boolean' ? saved.reduceMotion : data.reduceMotion;
+      if (CATS.some(cat => cat.id === saved.selectedCat && cat.stars <= data.stars)) data.selectedCat = saved.selectedCat;
+      for (const table of TABLES) {
+        const stat = saved.tables && saved.tables[table];
+        if (stat && typeof stat === 'object') data.tables[table] = { learned: stat.learned === true, rounds: boundedInt(stat.rounds, 0, 1000000), best: boundedInt(stat.best, 0, 10) };
+      }
+    } catch (_) { /* A missing/corrupt store must never prevent playing. */ }
+    return data;
+  }
+  let data = readData();
+  const state = { screen: 'home', chooseMode: 'learn', session: null, modal: null, paused: document.hidden, frame: 0, timerStart: null, timerVersion: 0, remaining: THINK_MS, toastTimer: 0 };
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) { announce('El progreso no se ha podido guardar en este dispositivo.'); }
+  }
+  function applyPreferences() {
+    document.body.classList.toggle('reduce-motion', data.reduceMotion);
+    document.body.classList.toggle('miau-motion-off', data.reduceMotion);
+    CatSounds.setEnabled(data.sound);
+  }
+  function announce(message) { live.textContent = message; }
+  function cat(mood = 'idle', variant = data.selectedCat, label) { return CatArt.render({ variant, mood, label: label || `Gatito ${CATS.find(item => item.id === variant)?.name || 'Miso'}` }); }
+  function currentCat() { return CATS.find(item => item.id === data.selectedCat) || CATS[0]; }
+  function shuffle(items) {
+    const out = [...items];
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  }
+  function answerOptions(a, b, mode) {
+    const correct = mode === 'divide' ? b : a * b;
+    const factors = mode === 'single' ? TABLES : QUIZ_FACTORS;
+    let candidates;
+    if (mode === 'divide') candidates = factors.filter(value => value !== correct);
+    else {
+      // Distractors use the same factor range as the questions in this mode.
+      const neighbors = [b - 1, b + 1, b - 2, b + 2].filter(value => factors.includes(value)).map(value => value * a);
+      candidates = [...new Set([...shuffle(neighbors), ...shuffle(factors.map(value => value * a))])].filter(value => value !== correct);
+    }
+    const wrong = mode === 'divide' ? shuffle(candidates).slice(0, 2) : candidates.slice(0, 2);
+    return shuffle([correct, ...wrong]);
+  }
+  function buildDeck(mode, table) {
+    if (mode === 'single') return shuffle(TABLES).map(b => ({ a: table, b, options: answerOptions(table, b, mode) }));
+    // Cover tables 2..9, then add two different pairs to keep ten questions.
+    const pairs = QUIZ_FACTORS.map(a => ({ a, b: QUIZ_FACTORS[Math.floor(Math.random() * QUIZ_FACTORS.length)] }));
+    const unused = QUIZ_FACTORS.flatMap(a => QUIZ_FACTORS.map(b => ({ a, b })))
+      .filter(q => !pairs.some(used => used.a === q.a && used.b === q.b));
+    pairs.push(...shuffle(unused).slice(0, 10 - pairs.length));
+    return shuffle(pairs).map(({ a, b }) => ({ a, b, options: answerOptions(a, b, mode) }));
+  }
+  function soundButton() { return `<button class="round-btn" data-action="mute" aria-label="${data.sound ? 'Silenciar sonidos' : 'Activar sonidos'}" aria-pressed="${data.sound}" title="Sonido">${icon(data.sound ? 'sound' : 'mute')}</button>`; }
+  function header(title, options = {}) {
+    return `<header class="topbar"><button class="round-btn" data-action="back" aria-label="Volver">${icon('back')}</button><div class="header-title">${title}</div>${options.sound ? soundButton() : `<div class="star-counter" aria-label="${data.stars} estrellas">${icon('star')}<span>${data.stars}</span></div>`}</header>`;
+  }
+  function setScreen(screen) {
+    stopTimer();
+    closeModal(false);
+    state.screen = screen;
+    render();
+    window.scrollTo(0, 0);
+  }
+  function render() {
+    stopTimer(true);
+    applyPreferences();
+    const previousView = app.firstElementChild?.dataset.view;
+    document.body.classList.toggle('on-home', state.screen === 'home');
+    document.body.classList.toggle('on-cats', state.screen === 'cats');
+    const views = { home: homeView, choose: chooseView, learn: learnView, quiz: quizView, results: resultsView, cats: catsView };
+    app.innerHTML = (views[state.screen] || homeView)();
+    const screen = app.firstElementChild;
+    screen.dataset.view = state.screen;
+    if (previousView === state.screen) screen.classList.add('screen-refresh');
+    startTimer();
+  }
+  function homeView() {
+    const next = CATS.find(item => item.stars > data.stars);
+    const unlocked = CATS.filter(item => item.stars <= data.stars).length;
+    const progress = next ? Math.min(100, data.stars / next.stars * 100) : 100;
+    return `<main class="screen home-screen"><header class="topbar"><div class="brand"><span class="brand-mark">${icon('paw')}</span>miautemáticas</div><div class="header-actions"><button class="star-counter" data-action="cats" aria-label="Mis gatitos, ${data.stars} estrellas">${icon('star')}<span>${data.stars}</span></button><button class="round-btn" data-action="settings" aria-label="Ajustes">${icon('settings')}</button></div></header>
+      <section class="hero"><div class="hero-copy"><p class="eyebrow">Tu ratito de mates</p><h1>Multiplica<br>la <em>diversión.</em></h1><p>Unos números, muchos gatitos.<br>Aprende jugando, a tu ritmo.</p></div><div class="hero-art" aria-hidden="true"><div class="hero-blob"></div><span class="floating-number float-a">2 × 3</span><span class="floating-number float-b"><img class="yarn-icon" src="art/yarn-coral.png" alt="" width="1254" height="1254" draggable="false"></span>${cat('wave')}</div></section>
+      <section aria-labelledby="play-title"><div class="section-heading"><h2 id="play-title">¿A qué jugamos?</h2><span>Tablas del 1 al 10</span></div><div class="mode-grid">
+        <button class="mode-card learn" data-action="mode" data-mode="learn"><span class="mode-icon">${icon('book')}</span>${icon('arrow', 'card-arrow')}<h3>Aprender</h3><p>Una tabla, paso a paso.<br>¡Toca al gatito!</p></button>
+        <button class="mode-card single" data-action="mode" data-mode="single"><span class="mode-icon">${icon('target')}</span>${icon('arrow', 'card-arrow')}<h3>Una tabla</h3><p>Tres respuestas.<br>¿Cuál será la buena?</p></button>
+        <button class="mode-card mixed" data-action="mode" data-mode="mixed"><span class="mode-icon">${icon('shuffle')}</span>${icon('arrow', 'card-arrow')}<h3>Todas revueltas</h3><p>Tablas del 2 al 9.<br>¡Mézclalas y juega!</p></button>
+        <button class="mode-card divide" data-action="mode" data-mode="divide"><span class="mode-icon">${icon('divide')}</span>${icon('arrow', 'card-arrow')}<h3>Dividir</h3><p>Divide y descubre.<br>Del 2 al 9.</p></button>
+      </div></section>
+      <button class="collection-banner" data-action="cats"><span class="collection-mini" aria-hidden="true">${cat('idle', next?.id || currentCat().id)}</span><div class="collection-copy"><strong>Tu pandilla de gatitos <span style="font-size:11px;color:var(--muted)">${unlocked}/${CATS.length}</span></strong><p>${next ? `A ${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'} de conocer a ${next.name}.` : '¡Ya están todos! Elige tu compañero.'}</p><div class="tiny-progress" aria-hidden="true"><i style="width:${progress}%"></i></div></div>${icon('arrow')}</button>
+      <p class="footer-note">Sin prisas. Cada intento cuenta. ${icon('paw').replace('class="icon ', 'style="width:11px;height:11px;margin-left:2px" class="icon ')}</p></main>`;
+  }
+  function chooseView() {
+    const learning = state.chooseMode === 'learn';
+    return `<main class="screen choose-screen">${header(learning ? 'Aprender' : 'Practicar una tabla')}<h1 class="page-title">Elige tu tabla</h1><p class="page-intro">${learning ? 'Vamos en orden, del 1 al 10. Piensa la respuesta y deja que el gatito te la enseñe.' : 'Diez preguntas, en orden sorpresa. Tienes todo el tiempo que necesites.'}</p><div class="choose-art"><div aria-hidden="true">${cat('wave')}</div><p>${learning ? '¡Yo te acompaño!<br>Tócame para ver y avanzar.' : '¿Te atreves con una?<br>¡Vamos a practicar!'}</p></div><div class="table-grid" aria-label="Tablas de multiplicar">${TABLES.map(number => `<button class="table-tile ${data.tables[number]?.learned ? 'done' : ''}" data-action="table" data-table="${number}" aria-label="Tabla del ${number}${data.tables[number]?.learned ? ', ya aprendida' : ''}">${number}</button>`).join('')}</div><p class="help-line">${icon(learning ? 'clock' : 'smile')}<span>${learning ? 'La respuesta aparece a los 5 segundos o al tocar al gatito. Tócalo otra vez para pasar a la siguiente.' : 'Elige una respuesta. Si fallas, mira la solución y pulsa Siguiente cuando quieras.'}</span></p></main>`;
+  }
+  function progress(index) { return `<div class="game-progress"><div class="game-progress-track" aria-hidden="true">${TABLES.map((_, i) => `<i class="${i < index ? 'done' : i === index ? 'current' : ''}"></i>`).join('')}</div><span>${index + 1} / 10</span></div>`; }
+  function startLearning(table) {
+    if (!TABLES.includes(table)) return;
+    state.session = { mode: 'learn', table, index: 0, revealed: false, completed: false };
+    state.remaining = THINK_MS;
+    setScreen('learn');
+  }
+  function learnView() {
+    const s = state.session;
+    const b = s.index + 1;
+    return `<main class="screen game-screen learn-screen" data-table="${s.table}" data-factor="${b}">${header(`Tabla del ${s.table}`, { sound: true })}${progress(s.index)}<div class="game-heading"><p class="eyebrow">Aprendemos juntos</p><h1>¿Cuánto es?</h1></div><div class="equation" aria-label="${s.table} por ${b}${s.revealed ? ` es ${s.table * b}` : ''}"><span>${s.table}</span><span class="operator">×</span><span>${b}</span><span class="operator">=</span><span class="answer ${s.revealed ? 'revealed' : ''}" id="answer">${s.revealed ? s.table * b : '?'}</span></div>
+      <div class="cat-stage"><button class="cat-button" data-action="reveal" aria-label="${s.revealed ? b === 10 ? 'Toca al gatito para completar la tabla' : 'Toca al gatito para pasar a la siguiente operación' : 'Toca al gatito para ver la respuesta'}">${cat(s.revealed ? 'happy' : 'think')}</button><span class="cat-bubble" aria-hidden="true">${s.revealed ? b === 10 ? '¡Terminamos!' : '¡Siguiente!' : 'Tócame'}</span></div>
+      <div class="thinking-line" aria-live="polite">${s.revealed ? `<strong>${s.table} por ${b} es ${s.table * b}.</strong><span class="learn-note">${b === 1 ? `Empezamos con ${s.table}.` : `Antes teníamos ${s.table * (b - 1)}. ¡Sumamos ${s.table} más!`}</span>` : '<span>Piensa un poquito… <strong id="timer-label">5 s</strong></span><div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timer-fill"></div></div>'}</div>
+      <div class="learning-controls"><button class="previous-btn" data-action="previous" aria-label="Operación anterior" ${s.index === 0 ? 'disabled' : ''}>${icon('back')}</button><button class="primary" data-action="learn-next" ${s.revealed ? '' : 'disabled'}>${s.index === 9 ? '¡Tabla completada!' : 'Siguiente'}${icon(s.index === 9 ? 'check' : 'arrow')}</button></div></main>`;
+  }
+  function stopTimer(preserve = false) {
+    if (state.frame) cancelAnimationFrame(state.frame);
+    state.frame = 0;
+    state.timerVersion++;
+    if (preserve && state.timerStart !== null) state.remaining = Math.max(0, state.remaining - (performance.now() - state.timerStart));
+    state.timerStart = null;
+  }
+  function startTimer() {
+    stopTimer();
+    const learning = state.screen === 'learn' && state.session && !state.session.revealed;
+    const feedback = state.screen === 'quiz' && state.session && state.session.answered && state.session.correct;
+    if (state.paused || state.modal || (!learning && !feedback)) return;
+    const timerVersion = state.timerVersion;
+    const duration = learning ? THINK_MS : FEEDBACK_MS;
+    const paint = remaining => {
+      if (learning) {
+        const label = document.getElementById('timer-label');
+        const fill = document.getElementById('timer-fill');
+        if (label) { const seconds = `${Math.ceil(remaining / 1000)} s`; if (label.textContent !== seconds) label.textContent = seconds; }
+        if (fill) fill.style.width = `${remaining / duration * 100}%`;
+      } else {
+        const fill = document.getElementById('answer-countdown-fill');
+        if (fill) fill.style.transform = `scaleX(${remaining / duration})`;
+      }
+    };
+    state.timerStart = performance.now();
+    paint(state.remaining);
+    const tick = now => {
+      if (timerVersion !== state.timerVersion || state.paused || state.modal) return;
+      const remaining = Math.max(0, state.remaining - (now - state.timerStart));
+      paint(remaining);
+      if (remaining <= 0) {
+        stopTimer();
+        if (learning) revealAnswer(); else quizNext();
+        return;
+      }
+      state.frame = requestAnimationFrame(tick);
+    };
+    state.frame = requestAnimationFrame(tick);
+  }
+  function revealAnswer() {
+    if (state.screen !== 'learn' || state.session.revealed) return;
+    stopTimer();
+    state.session.revealed = true;
+    CatSounds.play('reveal');
+    render();
+    announce(`${state.session.table} por ${state.session.index + 1} es ${state.session.table * (state.session.index + 1)}.`);
+  }
+  function learnNext() {
+    const s = state.session;
+    if (state.screen !== 'learn' || !s.revealed) return;
+    if (s.index === 9) { finishRound(); return; }
+    s.index += 1;
+    s.revealed = false;
+    state.remaining = THINK_MS;
+    CatSounds.play('tap');
+    render();
+  }
+  function startQuiz(mode, table = null) {
+    if (!['single', 'mixed', 'divide'].includes(mode) || (mode === 'single' && !TABLES.includes(table))) return;
+    state.session = { mode, table, index: 0, deck: buildDeck(mode, table), selected: null, firstTry: 0, answered: false, correct: false, completed: false };
+    state.remaining = FEEDBACK_MS;
+    setScreen('quiz');
+  }
+  function quizTitle(mode) { return mode === 'single' ? `Tabla del ${state.session.table}` : mode === 'mixed' ? 'Todas revueltas' : 'Dividir'; }
+  function quizView() {
+    const s = state.session;
+    const q = s.deck[s.index];
+    const isDivide = s.mode === 'divide';
+    const answer = isDivide ? q.b : q.a * q.b;
+    const left = isDivide ? q.a * q.b : q.a;
+    const right = isDivide ? q.a : q.b;
+    const spoken = `${left} ${isDivide ? 'dividido entre' : 'por'} ${right}`;
+    const feedback = s.answered
+      ? `<strong>${s.correct ? ['¡Muy bien, gatocrack!', '¡Miauravilloso!', '¡Lo tienes!', '¡Así se hace!'][s.index % 4] : `La respuesta es ${answer}. ¡Seguimos aprendiendo!`}</strong><p>${isDivide ? `${q.a} × ${q.b} = ${q.a * q.b}. ¡Son la misma familia!` : `${q.a} por ${q.b} es ${answer}.`}</p>`
+      : `<span>${isDivide ? '¿Qué número falta? Elige uno.' : 'Elige la respuesta correcta.'}</span>`;
+    return `<main class="screen game-screen quiz-screen" data-mode="${s.mode}">${header(quizTitle(s.mode), { sound: true })}${progress(s.index)}<div class="game-heading"><p class="eyebrow">${isDivide ? 'La multiplicación, al revés' : 'Diez pequeños retos'}</p><h1>${isDivide ? '¿Cuánto toca?' : '¿Cuánto es?'}</h1></div><div class="equation" aria-label="${spoken}${s.answered ? ` es ${answer}` : ''}"><span>${left}</span><span class="operator">${isDivide ? '÷' : '×'}</span><span>${right}</span><span class="operator">=</span><span class="answer ${s.answered ? 'revealed' : ''}">${s.answered ? answer : '?'}</span></div>
+      <div class="cat-stage quiz" aria-hidden="true">${cat(s.answered ? s.correct ? 'happy' : 'wave' : 'think')}<span class="cat-bubble">${s.answered ? s.correct ? '¡Bien hecho!' : '¡Seguimos!' : 'Sin prisa'}</span></div>
+      <div class="options" role="group" aria-label="Tres respuestas">${q.options.map(value => {
+        const rightAnswer = s.answered && value === answer;
+        const wrongAnswer = s.answered && value === s.selected && !s.correct;
+        const classes = rightAnswer ? 'correct' : wrongAnswer ? 'wrong' : s.answered ? 'faded' : '';
+        return `<button class="option ${classes}" data-action="answer" data-value="${value}" aria-label="${value}${rightAnswer ? ', respuesta correcta' : wrongAnswer ? ', respuesta incorrecta' : ''}" ${s.answered ? 'disabled' : ''}>${value}${rightAnswer ? '<span class="option-mark">✓</span>' : wrongAnswer ? '<span class="option-mark">×</span>' : ''}</button>`;
+      }).join('')}</div>
+      <div class="feedback-box ${s.answered ? s.correct ? 'correct' : 'incorrect' : ''}" role="status" aria-live="polite">${feedback}</div><div class="quiz-next">${s.answered ? `<button class="primary quiz-next-button" data-action="quiz-next"${s.correct ? ' aria-description="También avanza automáticamente al terminar la barra de dos segundos."' : ''}><span>${s.index === s.deck.length - 1 ? 'Ver resultados' : 'Siguiente'}</span>${icon(s.index === s.deck.length - 1 ? 'check' : 'arrow')}${s.correct ? `<span class="answer-countdown" aria-hidden="true"><span class="answer-countdown-fill" id="answer-countdown-fill" style="transform:scaleX(${state.remaining / FEEDBACK_MS})"></span></span>` : ''}</button>` : '<span class="hint-label">Cada intento te ayuda a aprender.</span>'}</div></main>`;
+  }
+  function answerQuestion(value) {
+    const s = state.session;
+    if (state.screen !== 'quiz' || s.answered || state.paused || state.modal) return;
+    const q = s.deck[s.index];
+    if (!q.options.includes(value)) return;
+    const correct = s.mode === 'divide' ? q.b : q.a * q.b;
+    s.selected = value;
+    s.answered = true;
+    s.correct = value === correct;
+    if (s.correct) s.firstTry++;
+    state.remaining = FEEDBACK_MS;
+    CatSounds.play(s.correct ? 'correct' : 'tryAgain');
+    render();
+    announce(`${s.correct ? '¡Bien!' : 'Seguimos aprendiendo.'} ${s.mode === 'divide' ? `${q.a * q.b} dividido entre ${q.a}` : `${q.a} por ${q.b}`} es ${correct}.`);
+    if (s.correct) celebrate(12);
+  }
+  function quizNext() {
+    const s = state.session;
+    if (state.screen !== 'quiz' || !s.answered || state.paused || state.modal) return;
+    stopTimer();
+    if (s.index === s.deck.length - 1) { finishRound(); return; }
+    s.index++;
+    s.answered = false;
+    s.correct = false;
+    s.selected = null;
+    state.remaining = FEEDBACK_MS;
+    CatSounds.play('tap');
+    render();
+    const q = s.deck[s.index];
+    announce(`Pregunta ${s.index + 1} de ${s.deck.length}. ¿Cuánto es ${s.mode === 'divide' ? `${q.a * q.b} dividido entre ${q.a}` : `${q.a} por ${q.b}`}?`);
+  }
+  function finishRound() {
+    const s = state.session;
+    if (!s || s.completed) return;
+    s.completed = true;
+    s.earned = s.mode === 'learn' ? 1 : s.firstTry >= 8 ? 3 : s.firstTry >= 5 ? 2 : 1;
+    s.oldStars = data.stars;
+    data.stars += s.earned;
+    data.rounds++;
+    s.unlocked = CATS.filter(item => item.stars > s.oldStars && item.stars <= data.stars);
+    if (s.table) {
+      const stats = data.tables[s.table] || { learned: false, rounds: 0, best: 0 };
+      if (s.mode === 'learn') stats.learned = true;
+      else { stats.rounds++; stats.best = Math.max(stats.best, s.firstTry); }
+      data.tables[s.table] = stats;
+    }
+    save();
+    CatSounds.play('finish');
+    setScreen('results');
+    celebrate(28);
+  }
+  function resultsView() {
+    const s = state.session;
+    const learn = s.mode === 'learn';
+    const next = CATS.find(item => item.stars > data.stars);
+    return `<main class="screen results-screen">${header('¡Buen trabajo!')}<div class="result-art" aria-hidden="true">${cat('happy', s.unlocked[0]?.id || data.selectedCat)}</div><div class="earned-stars" aria-label="Has ganado ${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}">${Array.from({ length: s.earned }, () => icon('star')).join('')}</div><h1>${learn ? `¡La tabla del ${s.table}, aprendida!` : s.firstTry === 10 ? '¡Diez de diez, gatocrack!' : '¡Una ronda más, un gran miau!'}</h1><p class="result-description">${learn ? `Has recorrido la tabla del ${s.table} del principio al final. ¿La ponemos en práctica?` : `Has completado las 10 preguntas y acertado ${s.firstTry}. ${s.firstTry >= 8 ? '¡Tu práctica se nota!' : 'Cada intento te ha ayudado a aprender.'}`}<br>Has ganado <strong>${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}</strong>.</p><div class="result-reward">${s.unlocked.length ? `<strong>¡${s.unlocked.map(item => item.name).join(' y ')} se une a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.` : next ? `${icon('paw')} Te faltan <strong>${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'}</strong> para conocer a ${next.name}.` : '¡Toda la pandilla está contigo! Sigue jugando con tu favorito.'}</div><div class="result-buttons"><button class="primary" data-action="${learn ? 'practice-now' : 'again'}">${icon(learn ? 'target' : 'repeat')}${learn ? 'Practicar esta tabla' : '¡Otra ronda!'}</button>${s.unlocked.length ? `<button class="secondary" data-action="cats">${icon('paw')}Conocer a ${s.unlocked[0].name}</button>` : ''}<button class="secondary" data-action="home">${icon('home')}Volver al inicio</button></div></main>`;
+  }
+  function catsView() {
+    const unlockedCount = CATS.filter(item => item.stars <= data.stars).length;
+    return `<main class="screen cats-screen"><div class="cats-header">${header('Tu pandilla')}<div class="gallery-heading"><h1>Un montón de miaus</h1><span class="collection-count" aria-label="${unlockedCount} de ${CATS.length} gatitos desbloqueados">${unlockedCount} / ${CATS.length}</span></div><p class="page-intro">Toca un gatito para elegir a tu compañero.</p></div>
+      <section class="cats-scroll" tabindex="0" role="region" aria-label="Galería de ${CATS.length} gatitos"><div class="cat-grid">${CATS.map(item => {
+        const unlocked = item.stars <= data.stars;
+        const selected = data.selectedCat === item.id;
+        return `<button class="cat-card ${unlocked ? '' : 'locked'} ${selected ? 'selected' : ''}" data-action="select-cat" data-cat="${item.id}" aria-label="${item.name}, ${selected ? 'tu compañero actual' : unlocked ? 'elegir gatito' : `se desbloquea con ${item.stars} estrellas`}" aria-pressed="${selected}">${selected ? '<span class="selected-check" aria-hidden="true">✓</span>' : ''}<div aria-hidden="true">${cat(selected ? 'wave' : unlocked ? 'idle' : 'sleep', item.id)}</div><strong>${item.name}</strong>${unlocked ? `<span>${selected ? '¡Juego contigo!' : item.note}</span>` : `<span class="lock-chip">${icon('lock')}${item.stars} estrellas</span>`}</button>`;
+      }).join('')}</div></section>
+      <footer class="cats-footer"><div class="gallery-reward">${icon('star')}<p><strong>¡Siempre ganas al terminar!</strong><span>Aprender: 1 estrella. Una ronda: 1, 2 o 3.<br>Con 5 aciertos ganas 2; con 8, ganas 3.</span></p></div></footer></main>`;
+  }
+  function greetSelectedCat(button) {
+    const artwork = button?.querySelector('.cat-art');
+    if (!artwork || state.paused || data.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const finish = event => {
+      if (event.animationName !== 'plush-picked') return;
+      artwork.classList.remove('cat-picked');
+      artwork.removeEventListener('animationend', finish);
+      artwork.removeEventListener('animationcancel', finish);
+    };
+    artwork.addEventListener('animationend', finish);
+    artwork.addEventListener('animationcancel', finish);
+    artwork.classList.add('cat-picked');
+  }
+  function celebrate(count) {
+    if (data.reduceMotion || state.paused) return;
+    document.querySelectorAll('.confetti').forEach(node => node.remove());
+    const layer = document.createElement('div');
+    layer.className = 'confetti'; layer.setAttribute('aria-hidden', 'true');
+    const colors = ['#ef8e53', '#f7d575', '#91bfa2', '#b6a5d6', '#70a49d'];
+    layer.innerHTML = Array.from({ length: count }, (_, i) => `<i style="--x:${Math.random() * 100}%;--c:${colors[i % colors.length]};--dur:${1.3 + Math.random() * .8}s;--delay:${Math.random() * .25}s;--rot:${Math.random() * 800 - 400}deg"></i>`).join('');
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 2600);
+  }
+  function toast(message) {
+    clearTimeout(state.toastTimer);
+    document.querySelectorAll('.toast').forEach(node => node.remove());
+    const node = document.createElement('div');
+    node.className = 'toast'; node.setAttribute('role', 'status'); node.textContent = message;
+    document.body.appendChild(node);
+    state.toastTimer = setTimeout(() => node.remove(), 2800);
+  }
+  function privacyMarkup() {
+    const policy = window.MiauPrivacy || {};
+    const sections = Array.isArray(policy.sections) ? policy.sections : [];
+    const title = policy.title || 'Política de privacidad';
+    const content = sections.map(section => `<section class="privacy-section"><h3>${escape(section.title || '')}</h3>${(Array.isArray(section.paragraphs) ? section.paragraphs : []).map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</section>`).join('');
+    return `<div class="modal-header privacy-header"><h2 id="modal-title">${escape(title)}</h2></div><article class="privacy-content" tabindex="0" aria-label="Texto completo de la política de privacidad"><p class="privacy-meta">${escape(policy.appName || 'Miautemáticas')}${policy.updated ? ` · Actualizada: ${escape(policy.updated)}` : ''}</p>${policy.summary ? `<p class="privacy-summary">${escape(policy.summary)}</p>` : ''}${content || '<p>No se ha podido cargar el texto de la política de privacidad.</p>'}</article><div class="privacy-footer"><button class="primary" data-action="privacy-back">${icon('back')}Volver a Ajustes</button></div>`;
+  }
+  function modalMarkup(kind) {
+    if (kind === 'privacy') return privacyMarkup();
+    if (kind === 'settings') return `<div class="modal-header"><h2 id="modal-title">A tu gusto</h2><button class="round-btn" data-action="close-modal" aria-label="Cerrar ajustes">${icon('close')}</button></div><button class="settings-row" data-action="setting-sound" role="switch" aria-checked="${data.sound}">${icon(data.sound ? 'sound' : 'mute')}<span class="settings-copy"><strong>Sonidos de gatitos</strong><small>Maullidos y pequeñas celebraciones</small></span><span class="toggle ${data.sound ? 'on' : ''}" aria-hidden="true"></span></button><button class="settings-row" data-action="setting-motion" role="switch" aria-checked="${!data.reduceMotion}">${icon('paw')}<span class="settings-copy"><strong>Gatitos en movimiento</strong><small>Parpadeos, saltitos y confeti</small></span><span class="toggle ${!data.reduceMotion ? 'on' : ''}" aria-hidden="true"></span></button><button class="settings-row privacy-link" data-action="privacy">${icon('lock')}<span class="settings-copy"><strong>Política de privacidad</strong><small>Información para las familias</small></span>${icon('arrow')}</button><div class="settings-row">${icon('clock')}<span class="settings-copy"><strong>5 segundos para pensar</strong><small>En Aprender. Toca al gato para ver la respuesta,<br>y otra vez para avanzar.<br>En los juegos puedes pensar sin límite.<br>Al acertar, Siguiente avanza en 2 segundos o al tocarlo.<br>Si fallas, mira la solución y pulsa Siguiente.</small></span></div><p class="settings-foot">Aprender y Una tabla: del 1 al 10.<br>Revueltas y Dividir: factores del 2 al 9.<br>Sin anuncios ni compras.<br>Tu progreso se guarda en este navegador o app web.<br><span id="offline-state" role="status">${window.offlineLabel}</span><br>${window.installHint}<br>Miautemáticas web · ${VERSION}</p><button class="reset-button" data-action="reset-confirm">Borrar el progreso</button>`;
+    if (kind === 'exit') return `<div class="mini-cat" aria-hidden="true">${cat('wave')}</div><h2 id="modal-title">¿Volvemos al inicio?</h2><p style="margin-top:12px">Esta ronda se quedará sin terminar. Tus estrellas y tus gatitos seguirán guardados.</p><div class="modal-actions"><button class="primary" data-action="close-modal">Seguir jugando ${icon('paw')}</button><button class="secondary" data-action="exit-confirm">Volver al inicio</button></div>`;
+    return `<h2 id="modal-title">¿Borrar todo el progreso?</h2><p style="margin-top:12px">Se borrarán las estrellas y los gatitos desbloqueados. Empezarás de nuevo con Miso.</p><div class="modal-actions"><button class="primary" data-action="close-modal">Conservar mi progreso</button><button class="secondary" data-action="reset">Sí, empezar de cero</button></div>`;
+  }
+  let previousFocus = null;
+  let settingsScrollTop = 0;
+  function showModal(kind, options = {}) {
+    stopTimer(true);
+    if (!state.modal) previousFocus = document.activeElement;
+    state.modal = kind;
+    overlay.innerHTML = `<div class="modal-backdrop${kind === 'privacy' ? ' privacy-backdrop' : ''}"><section class="modal${kind === 'privacy' ? ' privacy-modal' : ''}" role="dialog" aria-modal="true" aria-labelledby="modal-title">${modalMarkup(kind)}</section></div>`;
+    app.setAttribute('inert', '');
+    app.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = 'hidden';
+    overlay.querySelector('.modal').scrollTop = options.scrollTop || 0;
+    const focusTarget = kind === 'privacy' ? overlay.querySelector('.privacy-content') : options.privacyFocus ? overlay.querySelector('[data-action="privacy"]') : overlay.querySelector('button');
+    focusTarget?.focus({ preventScroll: true });
+  }
+  function returnToSettings() {
+    showModal('settings', { scrollTop: settingsScrollTop, privacyFocus: true });
+  }
+  function closeModal(resume = true) {
+    const hadModal = !!state.modal;
+    state.modal = null;
+    overlay.innerHTML = '';
+    app.removeAttribute('inert');
+    app.removeAttribute('aria-hidden');
+    document.body.style.overflow = '';
+    if (hadModal && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    if (resume && !state.paused) startTimer();
+  }
+  function handleBack() {
+    if (state.modal === 'privacy') { returnToSettings(); return true; }
+    if (state.modal) { closeModal(); return true; }
+    if (state.screen === 'learn' || state.screen === 'quiz') { showModal('exit'); return true; }
+    if (state.screen !== 'home') { setScreen('home'); return true; }
+    return false;
+  }
+  function setMuted() {
+    data.sound = !data.sound; save(); applyPreferences();
+    if (data.sound) CatSounds.play('meow');
+    // Updating only this button preserves the ongoing five-second countdown.
+    const button = app.querySelector('[data-action="mute"]');
+    if (button) { button.innerHTML = icon(data.sound ? 'sound' : 'mute'); button.setAttribute('aria-label', data.sound ? 'Silenciar sonidos' : 'Activar sonidos'); button.setAttribute('aria-pressed', String(data.sound)); }
+  }
+  function onClick(event) {
+    const button = event.target.closest('button[data-action]');
+    if (!button || button.disabled) return;
+    CatSounds.unlock();
+    const action = button.dataset.action;
+    switch (action) {
+      case 'mode': {
+        CatSounds.play('tap');
+        const mode = button.dataset.mode;
+        if (mode === 'learn' || mode === 'single') { state.chooseMode = mode; setScreen('choose'); }
+        else startQuiz(mode);
+        break;
+      }
+      case 'table': {
+        CatSounds.play('meow');
+        const table = Number(button.dataset.table);
+        if (state.chooseMode === 'learn') startLearning(table); else startQuiz('single', table);
+        break;
+      }
+      case 'reveal':
+        if (state.screen === 'learn' && !state.paused && !state.modal) {
+          if (state.session.revealed) learnNext(); else revealAnswer();
+        }
+        break;
+      case 'learn-next': learnNext(); break;
+      case 'previous':
+        if (state.screen === 'learn' && state.session.index > 0) { stopTimer(); state.session.index--; state.session.revealed = false; state.remaining = THINK_MS; CatSounds.play('tap'); render(); }
+        break;
+      case 'answer': answerQuestion(Number(button.dataset.value)); break;
+      case 'quiz-next': quizNext(); break;
+      case 'back': CatSounds.play('tap'); handleBack(); break;
+      case 'home': case 'exit-confirm': CatSounds.play('tap'); setScreen('home'); break;
+      case 'cats': CatSounds.play('tap'); setScreen('cats'); break;
+      case 'select-cat': {
+        const item = CATS.find(entry => entry.id === button.dataset.cat);
+        if (!item) break;
+        if (item.stars > data.stars) { CatSounds.play('tap'); toast(`Faltan ${item.stars - data.stars} ${item.stars - data.stars === 1 ? 'estrella' : 'estrellas'} para conocer a ${item.name}.`); }
+        else {
+          const scrollTop = app.querySelector('.cats-scroll')?.scrollTop || 0;
+          const hadFocus = document.activeElement === button;
+          data.selectedCat = item.id;
+          save();
+          CatSounds.play('meow');
+          render();
+          const scroller = app.querySelector('.cats-scroll');
+          if (scroller) scroller.scrollTop = scrollTop;
+          const selectedButton = app.querySelector(`[data-cat="${item.id}"]`);
+          if (hadFocus) selectedButton?.focus({ preventScroll: true });
+          greetSelectedCat(selectedButton);
+          toast(`¡${item.name} juega contigo!`);
+        }
+        break;
+      }
+      case 'settings': CatSounds.play('tap'); showModal('settings'); break;
+      case 'privacy':
+        if (state.modal !== 'settings') break;
+        settingsScrollTop = overlay.querySelector('.modal').scrollTop;
+        CatSounds.play('tap'); showModal('privacy'); break;
+      case 'privacy-back':
+        if (state.modal === 'privacy') { CatSounds.play('tap'); returnToSettings(); }
+        break;
+      case 'close-modal': CatSounds.play('tap'); closeModal(); break;
+      case 'mute': setMuted(); break;
+      case 'setting-sound': data.sound = !data.sound; save(); applyPreferences(); showModal('settings'); if (data.sound) CatSounds.play('meow'); break;
+      case 'setting-motion': data.reduceMotion = !data.reduceMotion; save(); applyPreferences(); CatSounds.play('tap'); showModal('settings'); break;
+      case 'reset-confirm': showModal('reset'); break;
+      case 'reset': data = initialData(); save(); setScreen('home'); toast('Empezamos de nuevo. ¡Hola, Miso!'); break;
+      case 'practice-now': CatSounds.play('tap'); startQuiz('single', state.session.table); break;
+      case 'again': { const { mode, table } = state.session; CatSounds.play('tap'); if (mode === 'learn') startLearning(table); else startQuiz(mode, table); break; }
+    }
+  }
+  function pause() {
+    if (state.paused) return;
+    state.paused = true;
+    stopTimer(true);
+    document.body.classList.add('miau-paused');
+    CatSounds.pause();
+  }
+  function resume() {
+    if (document.hidden || !state.paused) return;
+    state.paused = false;
+    document.body.classList.remove('miau-paused');
+    if (data.sound) CatSounds.resume();
+    if (!state.modal) startTimer();
+  }
+  document.addEventListener('click', onClick);
+  document.addEventListener('pointerdown', () => CatSounds.unlock(), { passive: true });
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+  window.addEventListener('app-paused', pause);
+  window.addEventListener('app-resumed', resume);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); if (!event.repeat) handleBack(); return; }
+    if (event.key !== 'Tab' || !state.modal) return;
+    const elements = [...overlay.querySelectorAll('button:not(:disabled),[tabindex="0"]')];
+    if (!elements.length) return;
+    const first = elements[0], last = elements[elements.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  window.MiauApp = Object.freeze({ handleBack, pause, resume, version: VERSION });
+  applyPreferences();
+  render();
+})();

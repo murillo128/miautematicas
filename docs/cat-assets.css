@@ -1,0 +1,47 @@
+/* Soft, small movements preserve the plush artwork and its crisp silhouette. */
+.cat-art{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;pointer-events:none;}
+.cat-art .cat-whole,.cat-art .cat-pose{transform-box:view-box;transform-origin:160px 294px;}
+.cat-art .cat-whole{animation:plush-breathe 3.8s ease-in-out infinite;}
+.cat-art .cat-pose{animation:plush-sway 5.6s ease-in-out infinite;}
+.cat-art .cat-raster{image-rendering:auto;}
+.cat-art .cat-eyelids{opacity:0;animation:plush-blink 4.8s steps(1,end) infinite;}
+.cat-art .cat-greeting{opacity:0;}
+.cat-art .cat-thought{transform-box:fill-box;transform-origin:50% 100%;animation:plush-thought 2.8s ease-in-out infinite;}
+.cat-art .cat-snooze{transform-box:fill-box;transform-origin:50% 50%;animation:plush-snooze 3.4s ease-in-out infinite;}
+.cat-art--think .cat-pose{animation:plush-curious 5.6s ease-in-out infinite;}
+.cat-art--wave .cat-neutral{animation:plush-hello-neutral 6.8s steps(1,end) infinite;}
+.cat-art--wave .cat-greeting{animation:plush-hello-paw 6.8s steps(1,end) infinite;}
+.cat-art--wave .cat-pose{animation:plush-greeting 6.8s ease-in-out infinite;}
+.cat-art--happy .cat-whole{animation:plush-hop .92s ease-in-out infinite;}
+.cat-art--happy .cat-pose{animation:plush-happy-sway 1.84s ease-in-out infinite;}
+.cat-art--sleep .cat-whole{animation-duration:5.8s;}
+.cat-art--sleep .cat-pose{animation:none;transform:rotate(1deg);}
+.cat-art .cat-eyelids--asleep{animation:none;opacity:1;}
+.cat-art--tuxedo .cat-eyelids{animation-delay:-1.3s;}
+.cat-art--gray .cat-eyelids{animation-delay:-2.7s;}
+.cat-art--cream .cat-eyelids{animation-delay:-.7s;}
+.cat-art--calico .cat-eyelids{animation-delay:-3.5s;}
+.cat-art--brown .cat-eyelids{animation-delay:-2s;}
+.cat-art--black .cat-eyelids{animation-delay:-.35s;}
+.cat-art--white .cat-eyelids{animation-delay:-1.9s;}
+.cat-art--siamese .cat-eyelids{animation-delay:-3.1s;}
+.cat-art--tabby .cat-eyelids{animation-delay:-.9s;}
+@keyframes plush-breathe{0%,100%{transform:translateY(0) scale(1,1);}50%{transform:translateY(-1.3px) scale(1.003,1.012);}}
+@keyframes plush-sway{0%,100%{transform:rotate(-.6deg);}50%{transform:rotate(.7deg);}}
+@keyframes plush-curious{0%,100%{transform:rotate(-1.1deg);}42%,60%{transform:rotate(1.3deg);}}
+@keyframes plush-blink{0%,95%{opacity:0;}95.001%,97.5%{opacity:1;}97.501%,100%{opacity:0;}}
+@keyframes plush-hello-neutral{0%,77%{opacity:1;}77.001%,95%{opacity:0;}95.001%,100%{opacity:1;}}
+@keyframes plush-hello-paw{0%,77%{opacity:0;}77.001%,95%{opacity:1;}95.001%,100%{opacity:0;}}
+@keyframes plush-greeting{0%,60%,100%{transform:rotate(-.5deg);}40%{transform:rotate(.6deg);}79%,91%{transform:rotate(-1.5deg);}85%{transform:rotate(1.5deg);}}
+@keyframes plush-hop{0%,100%{transform:translateY(0) scale(1.008,.995);}43%{transform:translateY(-10px) scale(.998,1.008);}70%{transform:translateY(-1px) scale(1.006,.995);}}
+@keyframes plush-happy-sway{0%,100%{transform:rotate(-1deg);}50%{transform:rotate(1deg);}}
+@keyframes plush-thought{0%,100%{transform:translateY(0);opacity:.65;}50%{transform:translateY(-4px);opacity:1;}}
+@keyframes plush-snooze{0%{transform:translate(0,4px);opacity:0;}25%,65%{opacity:.9;}100%{transform:translate(3px,-10px);opacity:0;}}
+/* A tap starts one immediate greeting inside the unchanged gallery card. */
+.cat-art.cat-picked .cat-whole{animation:plush-picked .9s ease-in-out both;}
+.cat-art.cat-picked .cat-pose{animation:none;transform:rotate(0);}
+.cat-art.cat-picked .cat-neutral{animation:none;opacity:0;}
+.cat-art.cat-picked .cat-greeting{animation:none;opacity:1;}
+@keyframes plush-picked{0%,100%{transform:translateY(0) rotate(0);}28%{transform:translateY(-9px) rotate(-2deg);}55%{transform:translateY(0) rotate(1deg);}76%{transform:translateY(-4px) rotate(1.5deg);}}
+body.miau-paused .cat-art *, .miau-motion-off .cat-art *{animation-play-state:paused!important;}
+@media(prefers-reduced-motion:reduce){.cat-art *{animation:none!important;}.cat-art .cat-eyelids{opacity:0;}.cat-art .cat-eyelids--asleep{opacity:1;}.cat-art .cat-neutral{opacity:1;}.cat-art .cat-greeting{opacity:0;}}

@@ -29,7 +29,7 @@ En **Ajustes → Política de privacidad** se puede leer el texto completo sin c
 
 La [política pública de Miautemáticas](https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md) es una página de lectura de GitHub. La app incluye su propia copia y no abre GitHub automáticamente. El texto explica los datos locales, su uso y borrado, menores y contacto del desarrollador.
 
-La fuente es `privacy/policy.json`. Tras modificarla, ejecuta `python3 scripts/render-privacy.py`: genera `web/privacy.js`, `PRIVACY.md` y `docs/privacidad/index.html`. El HTML queda preparado para un alojamiento opcional; GitHub Pages no está activado. `python3 scripts/render-privacy.py --check` comprueba que las copias coincidan y forma parte de la compilación.
+La fuente es `privacy/policy.json`. Tras modificarla, ejecuta `python3 scripts/render-privacy.py`: genera `web/privacy.js`, `PRIVACY.md` y `docs/privacidad/index.html`. El HTML se incluye con la edición web de GitHub Pages. `python3 scripts/render-privacy.py --check` comprueba que las copias coincidan y forma parte de la compilación.
 
 ## 3. Compilar el AAB y el APK de validación
 
@@ -66,3 +66,9 @@ El AAB y su APK derivado están verificados como artefactos: estructura, certifi
 El publicador admite APK y AAB ya firmados mediante `.github/apk-release.json` y el workflow `publish-apk.yml`: comprueba el tipo de artefacto, la versión, las partes y el archivo completo antes de crear el tag y la Release. La entrega 1.4.1 publica el AAB como archivo principal. Este proceso distribuye los artefactos en GitHub sin compilar ni incorporar claves de firma; la subida a Play Console es un paso distinto.
 
 La [ficha de Google Play en español](store-listing/README.md) incluye las dos descripciones, el icono, el gráfico destacado y 18 capturas distribuidas entre móvil, plegable y tabletas de 7 y 10 pulgadas. Se entrega también como [Miautematicas-1.4.1-Google-Play-es-ES.zip](https://github.com/murillo128/miautematicas/releases/download/v1.4.1/Miautematicas-1.4.1-Google-Play-es-ES.zip). Los recursos muestran la interfaz web real de 1.4.1 a los tamaños indicados; esta preparación de la ficha no cambia el AAB ni constituye una prueba en hardware Android.
+
+## 6. Web instalable para iPhone y iPad
+
+[Jugar a Miautemáticas](https://miautematicas.aridblimp64.chatgpt.site/). En Safari, abre Compartir, elige Añadir a pantalla de inicio y activa Abrir como app web si aparece. Abre el icono con conexión y espera a que Ajustes indique «¡Listo para jugar sin conexión!». Las estrellas y preferencias se guardan por navegador e instalación, sin sincronización con Android ni entre dominios.
+
+La edición web comparte la interfaz y recursos de `web/`. Para actualizar la copia de Pages ejecuta `python3 pwa/build.py` y copia el contenido de `dist/pwa/` en `docs/` sin borrar `docs/privacidad/`. La carpeta se sirve en GitHub Pages seleccionando la rama `main` y `/docs`. La activación requiere acceso a la configuración del repositorio. La versión web incluye su propio aviso de privacidad, iconos y caché de recursos. La caché se renueva al cerrar las pestañas de la versión anterior y volver a entrar.
