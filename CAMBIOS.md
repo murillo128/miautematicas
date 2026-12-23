@@ -1,5 +1,7 @@
 # Cambios de Miautemáticas
 
+**Galería web y código fuente.** La pandilla crece a 12 con Ponyo, la persa blanca (70 estrellas), y Shamsa, el bebé maine coon (82 estrellas). Las estrellas y el compañero elegido se conservan. Estos cambios son posteriores al paquete Android 1.4.1.
+
 ## 1.4.1
 
 Ajustes incorpora la política de privacidad completa, disponible sin conexión. Solo se desplaza el texto; la cabecera y el pie con Volver a Ajustes permanecen fijos. El botón, Atrás y Escape regresan a Ajustes y restauran su foco y desplazamiento, conservando el progreso y las preferencias.

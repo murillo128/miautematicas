@@ -17,7 +17,9 @@
     { id: 'black', name: 'Luna', stars: 32, note: 'Una pequeña pantera' },
     { id: 'white', name: 'Copito', stars: 40, note: 'Un abrazo de nieve' },
     { id: 'siamese', name: 'Canela', stars: 49, note: 'Curioso y cariñoso' },
-    { id: 'tabby', name: 'Pipa', stars: 60, note: 'Rayitas y travesuras' }
+    { id: 'tabby', name: 'Pipa', stars: 60, note: 'Rayitas y travesuras' },
+    { id: 'ponyo', name: 'Ponyo', stars: 70, note: 'Persita de ojos dorados' },
+    { id: 'shamsa', name: 'Shamsa', stars: 82, note: 'Patitas de gigante' }
   ]);
   const app = document.getElementById('app');
   const overlay = document.getElementById('overlay');

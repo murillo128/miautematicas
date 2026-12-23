@@ -1,5 +1,7 @@
 # Miautemáticas
 
+**Galería web y código fuente.** La pandilla crece a 12 con Ponyo, la persa blanca (70 estrellas), y Shamsa, el bebé maine coon (82 estrellas). Las estrellas y el compañero elegido se conservan. Estos cambios son posteriores al paquete Android 1.4.1.
+
 Aplicación para Android, en español, para practicar multiplicaciones y divisiones con gatitos de peluche, animaciones, sonidos y estrellas. Funciona sin conexión y no incluye publicidad, cuentas, compras, analítica ni permisos de red.
 
 **Versión 1.4.1 · versionCode 9.** La entrega principal es un Android App Bundle firmado (`.aab`) para Play Console. La configuración utiliza `applicationId="com.murillo.miautematicas"`, `minSdkVersion=24`, `targetSdkVersion=36` y compilación con la plataforma Android 36. Requiere Android 7.0 o posterior y Android System WebView actualizado.
@@ -10,7 +12,7 @@ Desde 1.4.0 se utiliza el identificador solicitado `com.murillo.miautematicas`. 
 
 La descarga histórica [Miautematicas-1.3.3.apk](https://github.com/murillo128/miautematicas/releases/download/v1.3.3/Miautematicas-1.3.3.apk) y su [página de versión](https://github.com/murillo128/miautematicas/releases/tag/v1.3.3) corresponden a la identidad anterior. El historial Git contiene código, ilustraciones y pruebas; los APK y AAB se entregan por separado y las claves privadas permanecen fuera del repositorio.
 
-Se mantiene la interfaz de 1.3.3: el círculo lila junto al gato de Inicio muestra el ovillo de lana coral aprobado, y se conservan el cartel «2 × 3», los cuatro modos y la galería de diez gatos.
+Se mantiene la interfaz de 1.3.3: el círculo lila junto al gato de Inicio muestra el ovillo de lana coral aprobado, y se conservan el cartel «2 × 3», los cuatro modos y la galería, ahora con doce gatos.
 
 ## 1. Cómo se juega
 
@@ -21,7 +23,7 @@ Se mantiene la interfaz de 1.3.3: el círculo lila junto al gato de Inicio muest
 
 En los tres modos con opciones, la solución se muestra tras cada elección. Si hay un error, la opción elegida se marca en rojo y la correcta en verde, y la pantalla espera hasta pulsar **Siguiente**. Al acertar aparece el mismo botón con una barra de cuatro píxeles integrada en su borde inferior: se vacía durante dos segundos y avanza, o puedes pulsarlo antes. Tras la décima pregunta el botón indica **Ver resultados**. La cuenta atrás se pausa al pasar al fondo o abrir la confirmación de salida. Al responder aparece un brillo suave, sin cambiar el tamaño de los números ni desplazar los controles. Las estrellas desbloquean una colección de **diez gatos**; el progreso y los ajustes se guardan en el dispositivo.
 
-La colección reúne diez compañeros y mantiene visibles la cabecera y el pie de la galería mientras se desplazan los gatos. El pie se ajusta al texto y queda abajo; Android reserva una sola vez el espacio de sus barras, evitando el hueco duplicado. Al elegir un gato aparece el tick y una celebración inmediata de menos de un segundo, sin mover su tarjeta. El icono muestra a la gatita tricolor con «2 × 3». La tarjeta de la colección en Inicio y su círculo muestran el gatito completo. La interfaz admite orientación vertical y horizontal, sonidos opcionales y movimiento reducido.
+La colección reúne doce compañeros y mantiene visibles la cabecera y el pie de la galería mientras se desplazan los gatos. El pie se ajusta al texto y queda abajo; Android reserva una sola vez el espacio de sus barras, evitando el hueco duplicado. Al elegir un gato aparece el tick y una celebración inmediata de menos de un segundo, sin mover su tarjeta. El icono muestra a la gatita tricolor con «2 × 3». La tarjeta de la colección en Inicio y su círculo muestran el gatito completo. La interfaz admite orientación vertical y horizontal, sonidos opcionales y movimiento reducido.
 
 ## 2. Privacidad
 

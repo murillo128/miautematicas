@@ -3,7 +3,7 @@
    atlases. SVG cropping keeps the original artwork intact and fully local. */
 (function () {
   'use strict';
-  var variants = ['ginger', 'tuxedo', 'gray', 'cream', 'calico', 'brown', 'black', 'white', 'siamese', 'tabby'];
+  var variants = ['ginger', 'tuxedo', 'gray', 'cream', 'calico', 'brown', 'black', 'white', 'siamese', 'tabby', 'ponyo', 'shamsa'];
   var moods = ['idle', 'think', 'happy', 'sleep', 'wave'];
   var serial = 0;
   function escapeText(value) {
@@ -21,15 +21,21 @@
     // Twelve viewBox units of transparent breathing room prevent clipped ears
     // during the very small whole-body tilts and the happy bounce.
     var extra = index >= 6;
-    var cellIndex = extra ? index - 6 : index;
+    var duo = index >= 10;
+    var cellIndex = duo ? index - 10 : extra ? index - 6 : index;
     var columns = extra ? 2 : 3;
     var atlasPrefix = extra ? 'cats-extra-' : 'cats-';
     var x = 12 - (cellIndex % columns) * 296;
     var y = 12 - Math.floor(cellIndex / columns) * 296;
-    // Both sets share the same pose; the new faces sit slightly farther right.
-    var leftEye = extra ? 119 : 104;
-    var rightEye = extra ? 209 : 205;
+    var leftEye = duo ? (cellIndex ? 109 : 130) : extra ? 119 : 104;
+    var rightEye = duo ? (cellIndex ? 176 : 200) : extra ? 209 : 205;
+    var eyeBox = duo ? 'cy="' + (cellIndex ? 144 : 136) + '" rx="33" ry="30"' : 'cy="124" rx="45" ry="42"';
     function frame(name, attributes) {
+      // Ponyo and Shamsa share one sheet with a row per expression.
+      if (duo) {
+        var row = ['idle', 'blink', 'happy'].indexOf(name);
+        return '<image class="cat-raster" href="art/cats-duo.png" x="' + x + '" y="' + (12 - row * 296) + '" width="592" height="888" preserveAspectRatio="none"/>';
+      }
       return '<image class="cat-raster" href="art/' + atlasPrefix + name + '.png" x="' + x + '" y="' + y + '" width="' + (columns * 296) + '" height="592" preserveAspectRatio="none"' + (attributes || '') + '/>';
     }
     var size = Number(opts.size);
@@ -45,7 +51,7 @@
     return '<svg class="cat-art cat-art--' + variant + ' cat-art--' + mood + '" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + escapeText(opts.label || 'Un gatito de peluche simpático') + '" focusable="false"' + sizeAttribute + '>' +
       '<defs><clipPath id="' + id + '-cell"><rect x="12" y="12" width="296" height="296"/></clipPath>' +
       '<radialGradient id="' + id + '-feather"><stop offset="78%" stop-color="white"/><stop offset="100%" stop-color="black"/></radialGradient>' +
-      '<mask id="' + id + '-eyes" x="0" y="0" width="320" height="320" maskUnits="userSpaceOnUse"><ellipse cx="' + leftEye + '" cy="124" rx="45" ry="42" fill="url(#' + id + '-feather)"/><ellipse cx="' + rightEye + '" cy="124" rx="45" ry="42" fill="url(#' + id + '-feather)"/></mask></defs>' +
+      '<mask id="' + id + '-eyes" x="0" y="0" width="320" height="320" maskUnits="userSpaceOnUse"><ellipse cx="' + leftEye + '" ' + eyeBox + ' fill="url(#' + id + '-feather)"/><ellipse cx="' + rightEye + '" ' + eyeBox + ' fill="url(#' + id + '-feather)"/></mask></defs>' +
       '<g class="cat-whole"><g class="cat-pose"><g clip-path="url(#' + id + '-cell)">' + character + '</g></g></g>' + accent + '</svg>';
   }
   window.CatArt = Object.freeze({render: render, variants: Object.freeze(variants)});
