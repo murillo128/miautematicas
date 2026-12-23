@@ -1,6 +1,6 @@
 # Cambios de Miautemáticas
 
-**Galería web y código fuente.** La pandilla crece a 12 con Ponyo, la persa blanca (70 estrellas), y Shamsa, el bebé maine coon (82 estrellas). Las estrellas y el compañero elegido se conservan. Estos cambios son posteriores al paquete Android 1.4.1.
+**Galería web y código fuente.** La pandilla crece a 12 con Ponyo, la persa blanca (70 estrellas), y Shamsa, el bebé maine coon (82 estrellas). Ponyo mantiene los ojos almendrados y luce una sonrisa discreta. Al parpadear solo se mueven los párpados. Las estrellas y el compañero elegido se conservan. Estos cambios son posteriores al paquete Android 1.4.1.
 
 ## 1.4.1
 

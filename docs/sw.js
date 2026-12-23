@@ -1,5 +1,5 @@
 const prefix = 'miautematicas-' + self.registration.scope + '-';
-const current = prefix + '8569a40045055122';
+const current = prefix + 'c810e47e61e4a22c';
 const files = ["app.js", "apple-touch-icon.png", "art/cats-blink.png", "art/cats-duo.png", "art/cats-extra-blink.png", "art/cats-extra-happy.png", "art/cats-extra-idle.png", "art/cats-happy.png", "art/cats-idle.png", "art/yarn-coral.png", "cat-assets.css", "cats.js", "fonts/Nunito-Bold.ttf", "fonts/Nunito-Regular.ttf", "fonts/OFL.txt", "icon-192.png", "icon-512.png", "index.html", "install.js", "privacy.js", "site.webmanifest", "sounds.js", "styles.css"];
 const urls = new Set(files.map(f => new URL(f === 'index.html' ? './' : f,self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil((async () => {

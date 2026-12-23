@@ -80,7 +80,7 @@ node tests/art-check.cjs
 node tests/cat-sound-check.cjs
 ```
 
-`art-check.cjs` examina los seis atlas locales y sus treinta celdas, además de las pantallas con gatos y la colección. `cat-sound-check.cjs` revisa movimiento, parpadeos, activación y pausa del audio, y renderiza los siete efectos con `OfflineAudioContext` para comprobar que contienen señal sin clipping. Sus resultados en navegador no equivalen a escuchar los efectos en un teléfono.
+`art-check.cjs` examina los siete atlas locales y sus treinta y seis celdas, además de las pantallas con gatos y la colección. `cat-sound-check.cjs` revisa movimiento, parpadeos, activación y pausa del audio, y renderiza los siete efectos con `OfflineAudioContext` para comprobar que contienen señal sin clipping. Sus resultados en navegador no equivalen a escuchar los efectos en un teléfono.
 
 ## Alcance e informes históricos
 

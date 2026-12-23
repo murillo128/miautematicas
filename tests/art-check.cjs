@@ -25,7 +25,13 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   version=await page.evaluate(()=>window.MiauApp?.version||'unknown');
   atlases=await page.evaluate(async()=>{
    const output=[];
-   for(const family of [{prefix:'cats',columns:3,rows:2},{prefix:'cats-extra',columns:2,rows:2}])for(const name of ['idle','blink','happy']){
+   const poses=['idle','blink','happy'];
+   const families=[
+     {prefix:'cats',columns:3,rows:2,frames:poses},
+     {prefix:'cats-extra',columns:2,rows:2,frames:poses},
+     {prefix:'cats',columns:2,rows:3,frames:['duo']}
+   ];
+   for(const family of families)for(const name of family.frames){
     const image=new Image();image.src=`art/${family.prefix}-${name}.png`;await image.decode();
     const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;c.getContext('2d').drawImage(image,0,0);
     const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
@@ -47,12 +53,12 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   await home();await page.locator('[data-action="mode"][data-mode="mixed"]').click();await fit('Quiz 393x852');await page.screenshot({path:path.join(out,`art-quiz-393x852-${version}.png`),fullPage:true});
   for(const viewport of [{width:320,height:568},{width:740,height:360}]){await page.setViewportSize(viewport);await fit(`Quiz ${viewport.width}x${viewport.height}`);await page.screenshot({path:path.join(out,`art-quiz-${viewport.width}x${viewport.height}-${version}.png`),fullPage:true});await home();await page.locator('[data-action="mode"][data-mode="learn"]').click();await page.locator('[data-action="table"][data-table="10"]').click();await fit(`Learn ${viewport.width}x${viewport.height}`);await page.screenshot({path:path.join(out,`art-learn-${viewport.width}x${viewport.height}-${version}.png`),fullPage:true});await home();await page.locator('[data-action="mode"][data-mode="mixed"]').click();}
   await page.setViewportSize({width:393,height:852});
-  // An explicit fixture unlocks all ten cats; the collection itself scrolls.
-  await page.evaluate(()=>localStorage.setItem('miautematicas.progress.v1',JSON.stringify({version:1,stars:60,rounds:20,selectedCat:'ginger',sound:false,reduceMotion:true,tables:{}})));await page.reload();await page.locator('[data-action="cats"]').first().click();
-  assert.equal(await page.locator('[data-action="select-cat"]').count(),10);await page.screenshot({path:path.join(out,`art-collection-fixture-${version}.png`),fullPage:true});
+  // An explicit fixture unlocks all twelve cats; the collection itself scrolls.
+  await page.evaluate(()=>localStorage.setItem('miautematicas.progress.v1',JSON.stringify({version:1,stars:82,rounds:30,selectedCat:'ponyo',sound:false,reduceMotion:true,tables:{}})));await page.reload();await page.locator('[data-action="cats"]').first().click();
+  assert.equal(await page.locator('[data-action="select-cat"]').count(),12);await page.locator('.cats-scroll').evaluate(el=>el.scrollTop=el.scrollHeight);await page.screenshot({path:path.join(out,`art-collection-fixture-${version}.png`),fullPage:true});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false);
   assert.deepEqual(errors,[]);assert.deepEqual(badRequests,[]);
  }catch(e){fatal=String(e);}
- fs.writeFileSync(path.join(__dirname,`art-report-${version}.json`),JSON.stringify({date:new Date().toISOString(),appVersion:await page.evaluate(()=>window.MiauApp?.version),scope:'Local PNG decoding in browser; 6 atlases and all 30 cells sampled; collection screenshot uses a 60-star fixture; low alpha allows soft transparent edges',atlases,layouts,errors,badRequests,ok:!fatal,fatal},null,2));
- await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal){console.error(fatal);process.exitCode=1;}else console.log('PASS: 6 local PNG atlases, 30 cells with visible artwork and transparency, portrait/compact/landscape screenshots, all 10 cats, no HTTP/runtime errors');
+ fs.writeFileSync(path.join(__dirname,`art-report-${version}.json`),JSON.stringify({date:new Date().toISOString(),appVersion:await page.evaluate(()=>window.MiauApp?.version),scope:'Local PNG decoding in browser; 7 atlases and all 36 cells sampled; collection screenshot uses a 82-star fixture; low alpha allows soft transparent edges',atlases,layouts,errors,badRequests,ok:!fatal,fatal},null,2));
+ await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal){console.error(fatal);process.exitCode=1;}else console.log('PASS: 7 local PNG atlases, 36 cells with visible artwork and transparency, portrait/compact/landscape screenshots, all 12 cats, no HTTP/runtime errors');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

@@ -26,7 +26,7 @@ replace('index.html','  <title>', '''  <link rel="manifest" href="./site.webmani
   <meta name="apple-mobile-web-app-title" content="Miautemáticas">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="description" content="Aprende las tablas del 1 al 10, practica divisiones y reúne una pandilla de diez gatitos.">
+  <meta name="description" content="Aprende las tablas del 1 al 10, practica divisiones y reúne una pandilla de doce gatitos.">
   <script defer src="./install.js"></script>
   <title>''')
 replace('app.js','Sin internet, sin anuncios y sin compras.<br>Tu progreso se guarda en este dispositivo.', 'Sin anuncios ni compras.<br>Tu progreso se guarda en este navegador o app web.<br><span id="offline-state" role="status">${window.offlineLabel}</span><br>${window.installHint}')
