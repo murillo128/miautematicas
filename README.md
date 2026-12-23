@@ -79,7 +79,7 @@ Se verificaron la estructura del AAB y el APK, sus firmas, el certificado origin
 
 El publicador admite APK y AAB ya firmados mediante `.github/apk-release.json` y el workflow `publish-apk.yml`: comprueba el tipo de artefacto, la versión, las partes y el archivo completo antes de crear el tag y la Release. La entrega 1.6.2 publica el AAB como archivo principal. Este proceso distribuye los artefactos en GitHub sin compilar ni incorporar claves de firma; la subida a Play Console es un paso distinto.
 
-La [ficha de Google Play en español](store-listing/README.md) incluye las dos descripciones, el icono, el gráfico destacado y 18 capturas distribuidas entre móvil, plegable y tabletas de 7 y 10 pulgadas. Se entrega también como [Miautematicas-1.4.1-Google-Play-es-ES.zip](https://github.com/murillo128/miautematicas/releases/download/v1.4.1/Miautematicas-1.4.1-Google-Play-es-ES.zip). Los recursos muestran la interfaz web real de 1.4.1 a los tamaños indicados; esta preparación de la ficha no cambia el AAB ni constituye una prueba en hardware Android.
+La [ficha de Google Play en español](store-listing/README.md) conserva el icono y la portada «Multiplica la diversión». Incluye las descripciones, 20 capturas para móvil, plegable y tabletas de 7 y 10 pulgadas, los textos alternativos y las notas de versión. [Descarga Miautematicas-1.6.2-Google-Play-es-ES.zip](https://github.com/murillo128/miautematicas/releases/download/v1.6.2/Miautematicas-1.6.2-Google-Play-es-ES.zip). Las capturas muestran la interfaz incluida en el AAB de la 1.6.2, renderizada en Chromium con partidas de demostración.
 
 ## 6. Web instalable para iPhone y iPad
 

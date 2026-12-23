@@ -1,34 +1,27 @@
-# Ficha de Google Play · Miautemáticas
+# Ficha de Google Play · Miautemáticas 1.6.2
 
-Material de la ficha en **español de España (`es-ES`)**, preparado para la app **1.4.1**, paquete `com.murillo.miautematicas`. Esta entrega añade textos e imágenes de la tienda; el AAB y el número de versión de la aplicación se conservan.
+Material en español de España para `com.murillo.miautematicas`. [Descarga el ZIP](https://github.com/murillo128/miautematicas/releases/download/v1.6.2/Miautematicas-1.6.2-Google-Play-es-ES.zip) y sigue [las instrucciones de subida](LEEME.txt). La ficha conserva el icono de la gatita tricolor, la portada «Multiplica la diversión» y la descripción corta. Los primeros cinco pantallazos de móvil enseñan el inicio y los cuatro modos de práctica. A continuación aparecen la galería y dos ejemplos de lo que se descubre al avanzar.
 
-## 1. Qué subir en Default store listing
+## 1. Archivos de la ficha
 
-Descomprime `Miautematicas-1.4.1-Google-Play-es-ES.zip`. Copia el contenido de los dos TXT en sus campos, sin incluir el nombre del archivo. Sube las imágenes de cada carpeta a la categoría correspondiente y conserva el orden numérico de sus nombres. El ZIP organiza los recursos; las imágenes se suben individualmente a Play Console.
-
-| Campo de Play Console | Archivo o carpeta dentro del ZIP | Contenido |
+| Campo de Play Console | Archivo o carpeta | Contenido |
 | --- | --- | --- |
-| Short description | `es-ES/short-description.txt` | 71 caracteres; máximo 80 |
-| Full description | `es-ES/full-description.txt` | 2105 caracteres; máximo 4000 |
-| App icon | `es-ES/graphics/app-icon-512.png` | 512 × 512, PNG RGBA sRGB |
-| Feature graphic | `es-ES/graphics/feature-graphic-1024x500.png` | 1024 × 500, PNG RGB sin transparencia |
-| Phone screenshots | `es-ES/graphics/phone/` | 6 capturas de 1080 × 1920 |
-| Foldable screenshots | `es-ES/graphics/foldable/` | 4 capturas: 1440 × 1440, 1920 × 1440, 1440 × 1920 y 1200 × 1920 |
-| 7-inch tablet screenshots | `es-ES/graphics/tablet-7/` | 4 capturas de 1440 × 2560 |
-| 10-inch tablet screenshots | `es-ES/graphics/tablet-10/` | 4 capturas de 2560 × 1440 |
+| App name | [app-name.txt](es-ES/app-name.txt) | Miautemáticas |
+| Short description | [short-description.txt](es-ES/short-description.txt) | 71 caracteres |
+| Full description | [full-description.txt](es-ES/full-description.txt) | 2168 caracteres |
+| App icon | [app-icon-512.png](es-ES/graphics/app-icon-512.png) | 512 × 512 |
+| Feature graphic | [feature-graphic-1024x500.png](es-ES/graphics/feature-graphic-1024x500.png) | 1024 × 500 |
+| Phone screenshots | [phone/](es-ES/graphics/phone/) | 8 de 1080 × 1920 |
+| Foldable screenshots | [foldable/](es-ES/graphics/foldable/) | 1440 × 1440, 1440 × 1920, 1200 × 1920 y 1920 × 1440 |
+| 7-inch tablet screenshots | [tablet-7/](es-ES/graphics/tablet-7/) | 4 de 1440 × 2560 |
+| 10-inch tablet screenshots | [tablet-10/](es-ES/graphics/tablet-10/) | 4 de 2560 × 1440 |
 
-El nombre de la aplicación es **Miautemáticas**. La política de privacidad pública está en <https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md> y su copia completa se lee desde Ajustes, sin conexión.
+Los [textos alternativos](es-ES/alt-text.txt) se corresponden con los 22 gráficos. Las [notas de versión](es-ES/release-notes.txt) sirven para el campo de novedades del lanzamiento. La [política de privacidad](https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md) también se puede consultar desde Ajustes.
 
-## 2. Diseño y procedencia
+## 2. Procedencia y verificación
 
-El icono conserva el original de la gatita tricolor con «2 × 3», exportado sobre un fondo menta cuadrado. Google Play aplica su propia máscara y sombra exterior. El gráfico destacado es una ilustración promocional generada para esta ficha, basada en los mismos gatitos de peluche y la paleta de la app; el archivo preparado para subir es la exportación exacta de 1024 × 500.
+Las capturas se generaron en Chromium a partir de la interfaz de la app, con partidas de demostración locales, sin añadir texto comercial, marcos ni elementos externos. Se comprobó que los 166 archivos de `base/assets/` del AAB de la 1.6.2 coinciden con los archivos de la interfaz web utilizada. No se usaron dispositivos Android físicos ni emuladores. El [registro de capturas](capture-manifest.json) conserva estados, escalas y comprobaciones. El [manifiesto](manifest.json) recoge las dimensiones, los tamaños y las huellas SHA-256.
 
-Las 18 capturas muestran la interfaz real del código web que utiliza la app, renderizada en Chromium con los tamaños y densidades indicados. Se han usado datos de demostración locales para mostrar operaciones y gatos desbloqueados; no son datos de una niña. No se han inventado pantallas ni añadido marcos de teléfono. Estas capturas no constituyen una prueba de ejecución en dispositivos Android físicos ni en emuladores. `capture-manifest.json` documenta los estados y las comprobaciones.
+Para regenerar los gráficos de marca se utiliza `node scripts/export-store-art.cjs` con Sharp. Las capturas se actualizan con `node scripts/capture-store-listing.cjs` y Playwright con Chromium. El comando `python3 scripts/package-store-listing.py` verifica los textos, los PNG y su correspondencia con los originales. El ZIP de `dist/` incluye solo el material de subida y la guía de uso. Consulta las [especificaciones](specifications.md) para los formatos.
 
-Las capturas son PNG RGB sin transparencia y pesan menos de 8 MB cada una. Los plegables incluyen pantalla interior cuadrada, interior horizontal 4:3, interior vertical 3:4 y exterior vertical 10:16. El manifiesto de entrega enumera los archivos, dimensiones, tamaños y huellas SHA-256.
-
-## 3. Mantenimiento
-
-Los requisitos oficiales y sus matices están documentados en `specifications.md`. Para regenerar los recursos técnicos se utilizan `scripts/export-store-art.cjs` y `scripts/capture-store-listing.cjs`, con Sharp y Playwright/Chromium disponibles. La exportación del icono y el gráfico no redibuja sus originales. `scripts/package-store-listing.py` valida los archivos finales y genera el ZIP en `dist/`.
-
-El gráfico maestro de `art/` se conserva en Git para futuras exportaciones, pero no se incluye en el paquete de subida. Los archivos PNG de `es-ES/graphics/` son las versiones finales para Play Console. El workflow `publish-store-listing.yml` añade el ZIP verificado a la Release existente `v1.4.1`, sin cambiar su tag, su AAB ni los demás archivos publicados. La aceptación de la ficha corresponde a la revisión de Google Play.
+El flujo `publish-store-listing.yml` añade el ZIP a la publicación existente `v1.6.2` en GitHub. La ficha de Play Console se actualiza manualmente. El AAB se conserva.

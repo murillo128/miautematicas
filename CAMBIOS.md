@@ -6,6 +6,8 @@ Ponyo conserva su nariz chata y sus ojos color miel, ahora con una expresión m�
 
 Android conserva el paquete `com.murillo.miautematicas` y la firma de subida original, con código de versión 13. La web actualiza las imágenes sin conexión. Se mantienen los gatos desbloqueados, las estrellas, el progreso de cada sueño y los ajustes.
 
+La [ficha de Google Play](store-listing/README.md) mantiene la portada «Multiplica la diversión» y presenta los cuatro modos de práctica antes de la colección. Se actualizan la descripción completa, las 20 capturas, los textos alternativos y las notas de versión. El paquete de la tienda se distribuye por separado.
+
 ## 1.6.1 · Dos cascos a medida
 
 Nube y Ponyo ya pueden llevar las orejas dentro de sus escafandras. El cristal se adapta a la forma de cada oreja en el retrato y en la escena del cuarto paso. Se actualizan también las láminas de la colección. Se conservan las partidas, los desbloqueos y las reglas de las estrellas.

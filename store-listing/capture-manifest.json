@@ -1,34 +1,31 @@
 {
   "app": "Miautemáticas",
-  "version": "1.4.1",
+  "version": "1.6.2",
   "locale": "es-ES",
-  "sourceCommit": "2119f0846e38fc91795f0f6346f3ffcf81a3345d",
-  "browser": "151.0.7922.34",
+  "sourceCommit": "97b1832cb61a3c30f3ac81a50e5256f6f72b4cad",
+  "browser": "131.0.6778.0",
   "sourceSha256": {
-    "web/app.js": "43d9e45cec02a26e6297e3bbb54c2ef38bcda47e3d3867abe1f29d4395bbbd6b",
+    "web/app.js": "5b2195fd9209b7c7818c336b183d5fe75df6e8711bb15f5651cbbbe6de853c47",
     "web/styles.css": "74ccb41d341f8669efeca1fa488e69cc99729d0d58e200cc0fd297994d9007bc",
-    "web/index.html": "70dcf5aff53ce7b8602d76c841f8391df6788be57c6a6bc99ae52ef500296125",
-    "web/cats.js": "011b9448bdf28134cddd65b99b11c42f9ab5d5661ef6dcf08d956d08256d1226",
-    "web/cat-assets.css": "07a9a30e768585542ebbc8fb6687212d8976f445fc54d7d47c27c214c32b14a4"
+    "web/index.html": "929878d64359e20e49b60a35cd6b045061a29f3683e73c402fa7b8ad04f46a03",
+    "web/cats.js": "cf07c1197148008cc918dbd60d5aa914f1d7766ae0b1060ed2bfdbb1399c1544",
+    "web/cat-assets.css": "07a9a30e768585542ebbc8fb6687212d8976f445fc54d7d47c27c214c32b14a4",
+    "web/dreams.js": "e6b097801075b00b0df42f5d3c2f7cf9546dec223e9b49d49ae27df4cfbba421",
+    "web/dream-catalog.js": "4e6c00b70579080accc9ab91d8c47c449ae50c380cd15842eaf49c3f6c492ef3",
+    "web/dreams.css": "37730d0a86bf9cca75b91d0033698e5c72f53c53bc4f177ff44ce91af5c94c81",
+    "web/art/cats-duo.png": "8d29a83f9eceec2454c0d2dd3eb1e198d0a64db4ca58287d922da45710015be8"
   },
   "scope": "Capturas auténticas de la interfaz web incluida en el WebView, renderizada con Chromium mediante navegación real. No se usó hardware Android ni un emulador Android. No se añadieron marcos, barras de sistema, textos comerciales ni elementos ajenos a la aplicación.",
-  "fixtures": "Progreso de demostración fijado explícitamente en localStorage: 25 estrellas en Inicio/juegos y 60 en galería; cada archivo registra todos sus valores. Movimiento reducido usa el ajuste real de la app; la semilla solo fija el orden de las preguntas. Audio activado en la interfaz y salida del navegador silenciada durante la captura.",
-  "captureMethod": "PNG directo del viewport a la escala indicada, sin recortar ni editar píxeles. Lectura manual de Aprender hasta mostrar 4 × 3. Juegos con opciones en espera de respuesta. En galería se usa el desplazamiento real para encuadrar siluetas completas.",
-  "screenshotCount": 18,
+  "fixtures": "Partidas de demostración locales con el movimiento reducido y los sonidos activados. El navegador silencia la salida de audio. La semilla fija el orden de las preguntas y opciones. Cada captura conserva los datos y la navegación empleados.",
+  "captureMethod": "PNG directo del viewport a la escala indicada, sin recortar ni editar píxeles. En Aprender se avanza hasta revelar el resultado. En la galería se desplaza la cuadrícula para mostrar al compañero elegido. La app recupera las felicitaciones pendientes al abrir una partida.",
+  "screenshotCount": 20,
   "categoryCounts": {
-    "phone": 6,
+    "phone": 8,
     "tablet-7": 4,
     "tablet-10": 4,
     "foldable": 4
   },
-  "warnings": [
-    {
-      "file": "es-ES/graphics/tablet-10/03-dividir.png",
-      "warning": "Document exceeds the requested viewport",
-      "reviewStatus": "accepted-empty-space-only",
-      "explanation": "Los 40,20 px de desbordamiento de la caja principal contienen únicamente 15,20 px vacíos de la reserva de .quiz-next y 25 px de relleno inferior. Todos los rangos de texto, botones y el gato están dentro del viewport. Se conserva la captura y el scrollHeight medido; no se modificó la aplicación."
-    }
-  ],
+  "warnings": [],
   "errors": [],
   "badResponses": [],
   "externalRequests": [],
@@ -47,16 +44,18 @@
         "height": 1920,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 474646,
-        "sha256": "d9d5d5da733bfbbe4f1ab712c935429900944c6d9fd495cdb86427ce2a2a86f0"
+        "bytes": 465348,
+        "sha256": "3771873ad648649d6e368012f1c3170344ad888e3739d7f5fbd8cc76680b502a"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
+        "unlockedCats": [
+          "ginger"
+        ],
         "selectedCat": "ginger",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -68,7 +67,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260622,
       "navigation": [],
@@ -193,16 +193,18 @@
         "height": 1920,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 388677,
-        "sha256": "3dae7f8c10bf0dc69f3f40a1a3bbc8a77ad6f4e5c447ec08c0bf7851fb5f1920"
+        "bytes": 367054,
+        "sha256": "05fb396a55e2210be8de560cb696899091b74aaf78f26527caf3b0f3df8d8a83"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
-        "selectedCat": "ginger",
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "calico",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -214,7 +216,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260622,
       "navigation": [
@@ -288,7 +291,7 @@
         ],
         "cats": [
           {
-            "className": "cat-art cat-art--ginger cat-art--happy",
+            "className": "cat-art cat-art--calico cat-art--happy",
             "x": 88.5,
             "y": 278.625,
             "width": 183,
@@ -318,16 +321,18 @@
         "height": 1920,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 274600,
-        "sha256": "f7838908c7bec38a2201ee1fa3f0649ce857413b5e29ba96db85f5bb4afb7e36"
+        "bytes": 273259,
+        "sha256": "c1eab68954b9fdd63ca3ca5af0a3b9411a033730128541526d8f2a22eb211c5f"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
+        "unlockedCats": [
+          "ginger"
+        ],
         "selectedCat": "tuxedo",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -339,12 +344,13 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
-      "randomSeed": 260623,
+      "randomSeed": 260604,
       "navigation": [
         "Inicio → single",
-        "Tabla 6"
+        "Tabla 7"
       ],
       "layout": {
         "viewport": [
@@ -360,7 +366,7 @@
           0
         ],
         "screen": "quiz",
-        "equation": "6×6=?",
+        "equation": "7×8=?",
         "controls": [
           {
             "action": "back",
@@ -422,8 +428,8 @@
         "galleryHeader": null,
         "galleryFooter": null,
         "options": [
-          "24",
-          "36",
+          "56",
+          "49",
           "42"
         ]
       },
@@ -431,132 +437,7 @@
       "authenticUi": true
     },
     {
-      "file": "es-ES/graphics/phone/04-revueltas.png",
-      "category": "phone",
-      "screen": "mixed",
-      "cssViewport": [
-        360,
-        640
-      ],
-      "deviceScaleFactor": 3,
-      "png": {
-        "width": 1080,
-        "height": 1920,
-        "bitDepth": 8,
-        "colorType": 2,
-        "bytes": 270044,
-        "sha256": "4f3824c6b52e38b4a7535fdf519096a4df203bea3c64a8e4fb4c92cfb2a15d27"
-      },
-      "fixture": {
-        "version": 1,
-        "stars": 25,
-        "selectedCat": "calico",
-        "sound": true,
-        "reduceMotion": true,
-        "rounds": 12,
-        "tables": {
-          "2": {
-            "learned": true,
-            "rounds": 3,
-            "best": 9
-          },
-          "5": {
-            "learned": true,
-            "rounds": 2,
-            "best": 8
-          }
-        }
-      },
-      "randomSeed": 260624,
-      "navigation": [
-        "Inicio → mixed"
-      ],
-      "layout": {
-        "viewport": [
-          360,
-          640
-        ],
-        "document": [
-          360,
-          640
-        ],
-        "scroll": [
-          0,
-          0
-        ],
-        "screen": "quiz",
-        "equation": "2×6=?",
-        "controls": [
-          {
-            "action": "back",
-            "x": 18,
-            "y": 10,
-            "width": 44,
-            "height": 44,
-            "right": 62,
-            "bottom": 54
-          },
-          {
-            "action": "mute",
-            "x": 298,
-            "y": 10,
-            "width": 44,
-            "height": 44,
-            "right": 342,
-            "bottom": 54
-          },
-          {
-            "action": "answer",
-            "x": 18,
-            "y": 431,
-            "width": 100,
-            "height": 67,
-            "right": 118,
-            "bottom": 498
-          },
-          {
-            "action": "answer",
-            "x": 130,
-            "y": 431,
-            "width": 100,
-            "height": 67,
-            "right": 230,
-            "bottom": 498
-          },
-          {
-            "action": "answer",
-            "x": 242,
-            "y": 431,
-            "width": 100,
-            "height": 67,
-            "right": 342,
-            "bottom": 498
-          }
-        ],
-        "cats": [
-          {
-            "className": "cat-art cat-art--calico cat-art--think",
-            "x": 111,
-            "y": 256.625,
-            "width": 138,
-            "height": 138,
-            "right": 249,
-            "bottom": 394.625
-          }
-        ],
-        "galleryHeader": null,
-        "galleryFooter": null,
-        "options": [
-          "14",
-          "10",
-          "12"
-        ]
-      },
-      "warnings": [],
-      "authenticUi": true
-    },
-    {
-      "file": "es-ES/graphics/phone/05-dividir.png",
+      "file": "es-ES/graphics/phone/04-dividir.png",
       "category": "phone",
       "screen": "divide",
       "cssViewport": [
@@ -569,16 +450,18 @@
         "height": 1920,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 272665,
-        "sha256": "6f5fb7deecd51d05bb6484666010aadd0d5b79d5a1ee27a8d11902b64f3c1e25"
+        "bytes": 262981,
+        "sha256": "23525109509bfd25f76e796c36d2906d524bcf15b15bbc0ed0a96e7e63f07a40"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
+        "unlockedCats": [
+          "ginger"
+        ],
         "selectedCat": "cream",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -590,7 +473,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260625,
       "navigation": [
@@ -681,6 +565,134 @@
       "authenticUi": true
     },
     {
+      "file": "es-ES/graphics/phone/05-revueltas.png",
+      "category": "phone",
+      "screen": "mixed",
+      "cssViewport": [
+        360,
+        640
+      ],
+      "deviceScaleFactor": 3,
+      "png": {
+        "width": 1080,
+        "height": 1920,
+        "bitDepth": 8,
+        "colorType": 2,
+        "bytes": 278583,
+        "sha256": "3fc5cfdb90f179a8430dbdce01b597d3b059b1d756cea0d9477b03a22fba3e85"
+      },
+      "fixture": {
+        "version": 1,
+        "stars": 94,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "shamsa",
+        "sound": true,
+        "reduceMotion": true,
+        "tables": {
+          "2": {
+            "learned": true,
+            "rounds": 3,
+            "best": 9
+          },
+          "5": {
+            "learned": true,
+            "rounds": 2,
+            "best": 8
+          }
+        },
+        "rounds": 43
+      },
+      "randomSeed": 260624,
+      "navigation": [
+        "Inicio → mixed"
+      ],
+      "layout": {
+        "viewport": [
+          360,
+          640
+        ],
+        "document": [
+          360,
+          640
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "screen": "quiz",
+        "equation": "2×6=?",
+        "controls": [
+          {
+            "action": "back",
+            "x": 18,
+            "y": 10,
+            "width": 44,
+            "height": 44,
+            "right": 62,
+            "bottom": 54
+          },
+          {
+            "action": "mute",
+            "x": 298,
+            "y": 10,
+            "width": 44,
+            "height": 44,
+            "right": 342,
+            "bottom": 54
+          },
+          {
+            "action": "answer",
+            "x": 18,
+            "y": 431,
+            "width": 100,
+            "height": 67,
+            "right": 118,
+            "bottom": 498
+          },
+          {
+            "action": "answer",
+            "x": 130,
+            "y": 431,
+            "width": 100,
+            "height": 67,
+            "right": 230,
+            "bottom": 498
+          },
+          {
+            "action": "answer",
+            "x": 242,
+            "y": 431,
+            "width": 100,
+            "height": 67,
+            "right": 342,
+            "bottom": 498
+          }
+        ],
+        "cats": [
+          {
+            "className": "cat-art cat-art--shamsa cat-art--think",
+            "x": 111,
+            "y": 256.625,
+            "width": 138,
+            "height": 138,
+            "right": 249,
+            "bottom": 394.625
+          }
+        ],
+        "galleryHeader": null,
+        "galleryFooter": null,
+        "options": [
+          "14",
+          "10",
+          "12"
+        ]
+      },
+      "warnings": [],
+      "authenticUi": true
+    },
+    {
       "file": "es-ES/graphics/phone/06-galeria.png",
       "category": "phone",
       "screen": "gallery",
@@ -694,16 +706,18 @@
         "height": 1920,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 738394,
-        "sha256": "068fd7d02fd264f0e693f8d1ea43f5edfc263076e7cf9bdcce999bcb400ca622"
+        "bytes": 705622,
+        "sha256": "da67d9d6aec81579fef4ca934d6a6347816027bdd37ec3cafd05ebf9006bc399"
       },
       "fixture": {
         "version": 1,
-        "stars": 60,
-        "selectedCat": "tabby",
+        "stars": 97,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "shamsa",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 24,
         "tables": {
           "2": {
             "learned": true,
@@ -715,7 +729,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 45
       },
       "randomSeed": 260622,
       "navigation": [
@@ -769,9 +784,10 @@
       "gallery": {
         "preference": "bottom",
         "choice": {
-          "scroll": 662,
+          "scroll": 881,
           "full": 4,
           "partial": 0,
+          "cards": 4,
           "distance": 0
         },
         "clip": {
@@ -780,80 +796,463 @@
           "right": 340,
           "bottom": 567.421875
         },
-        "scrollTop": 662,
-        "maxScroll": 662,
+        "scrollTop": 881,
+        "maxScroll": 881,
         "figures": [
           {
             "id": "ginger",
+            "cardTop": -743.015625,
+            "cardBottom": -538.03125,
             "left": 49.710791015625,
-            "top": -507.270361328125,
+            "top": -726.270361328125,
             "right": 152.27197265625,
-            "bottom": -396.678662109375
+            "bottom": -615.678662109375
           },
           {
             "id": "tuxedo",
+            "cardTop": -743.015625,
+            "cardBottom": -538.03125,
             "left": 209.793017578125,
-            "top": -507.04091796875,
+            "top": -726.04091796875,
             "right": 312.583642578125,
-            "bottom": -396.678662109375
+            "bottom": -615.678662109375
           },
           {
             "id": "gray",
+            "cardTop": -524.03125,
+            "cardBottom": -319.046875,
             "left": 48.1046875,
-            "top": -288.285986328125,
+            "top": -507.285986328125,
             "right": 151.35419921875,
-            "bottom": -177.694287109375
+            "bottom": -396.694287109375
           },
           {
             "id": "cream",
+            "cardTop": -524.03125,
+            "cardBottom": -319.046875,
             "left": 206.121923828125,
-            "top": -288.05654296875,
+            "top": -507.05654296875,
             "right": 315.56640625,
-            "bottom": -177.235400390625
+            "bottom": -396.235400390625
           },
           {
             "id": "calico",
+            "cardTop": -305.046875,
+            "cardBottom": -100.0625,
             "left": 47.875244140625,
-            "top": -68.61328125,
+            "top": -287.61328125,
             "right": 152.96030273437498,
-            "bottom": 41.748974609375
+            "bottom": -177.251025390625
           },
           {
             "id": "brown",
+            "cardTop": -305.046875,
+            "cardBottom": -100.0625,
             "left": 208.875244140625,
-            "top": -68.842724609375,
+            "top": -287.842724609375,
             "right": 313.730859375,
-            "bottom": 41.748974609375
+            "bottom": -177.251025390625
           },
           {
             "id": "black",
+            "cardTop": -86.0625,
+            "cardBottom": 118.921875,
             "left": 55.563975279106856,
-            "top": 148.7609649122807,
-            "right": 155.98917464114834,
-            "bottom": 261.5519537480064
+            "top": -70.2390350877193,
+            "right": 155.98917464114828,
+            "bottom": 42.55195374800637
           },
           {
             "id": "white",
+            "cardTop": -86.0625,
+            "cardBottom": 118.921875,
             "left": 215.81453349282296,
-            "top": 148.7609649122807,
+            "top": -70.2390350877193,
             "right": 315.8650119617225,
-            "bottom": 260.8025119617225
+            "bottom": 41.80251196172247
           },
           {
             "id": "siamese",
-            "left": 55.75133572567783,
-            "top": 368.49478169856457,
+            "cardTop": 132.921875,
+            "cardBottom": 337.90625,
+            "left": 55.751335725677826,
+            "top": 149.4947816985646,
             "right": 155.61445374800638,
-            "bottom": 480.72368919457733
+            "bottom": 261.72368919457733
           },
           {
             "id": "tabby",
+            "cardTop": 132.921875,
+            "cardBottom": 337.90625,
             "left": 216.00189393939394,
-            "top": 368.12006080542267,
+            "top": 149.12006080542264,
             "right": 316.2397328548644,
-            "bottom": 480.72368919457733
+            "bottom": 261.72368919457733
+          },
+          {
+            "id": "shamsa",
+            "cardTop": 351.90625,
+            "cardBottom": 556.890625,
+            "left": 48.793017578125,
+            "top": 368.4220703125,
+            "right": 154.795849609375,
+            "bottom": 480.84931640625
+          },
+          {
+            "id": "ponyo",
+            "cardTop": 351.90625,
+            "cardBottom": 556.890625,
+            "left": 210.20663511834917,
+            "top": 376.50867469484683,
+            "right": 318.45409167589133,
+            "bottom": 481.60047419849866
           }
         ]
+      },
+      "warnings": [],
+      "authenticUi": true
+    },
+    {
+      "file": "es-ES/graphics/phone/07-suenos.png",
+      "category": "phone",
+      "screen": "dreams",
+      "cssViewport": [
+        405,
+        720
+      ],
+      "deviceScaleFactor": 2.6666666666666665,
+      "png": {
+        "width": 1080,
+        "height": 1920,
+        "bitDepth": 8,
+        "colorType": 2,
+        "bytes": 526461,
+        "sha256": "a3c824e8c5b3d82ef25f4992e3adeb785e6b13a0cd63b4af4bd4f6e3079e61db"
+      },
+      "fixture": {
+        "version": 1,
+        "stars": 261,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "gray",
+        "sound": true,
+        "reduceMotion": true,
+        "tables": {
+          "2": {
+            "learned": true,
+            "rounds": 3,
+            "best": 9
+          },
+          "5": {
+            "learned": true,
+            "rounds": 2,
+            "best": 8
+          }
+        },
+        "dreams": {
+          "started": true,
+          "stars": {
+            "ginger": 24,
+            "tuxedo": 10,
+            "gray": 20,
+            "cream": 5,
+            "calico": 14,
+            "brown": 2,
+            "black": 9,
+            "white": 24,
+            "siamese": 2,
+            "tabby": 6,
+            "shamsa": 12,
+            "ponyo": 21
+          }
+        },
+        "rounds": 119
+      },
+      "randomSeed": 260622,
+      "navigation": [
+        "Inicio → Sueños cumplidos"
+      ],
+      "layout": {
+        "viewport": [
+          405,
+          720
+        ],
+        "document": [
+          405,
+          720
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "screen": "cats",
+        "equation": null,
+        "controls": [
+          {
+            "action": "back",
+            "x": 20,
+            "y": 14,
+            "width": 44,
+            "height": 44,
+            "right": 64,
+            "bottom": 58
+          },
+          {
+            "action": "home",
+            "x": 301,
+            "y": 664,
+            "width": 83,
+            "height": 44,
+            "right": 384,
+            "bottom": 708
+          }
+        ],
+        "cats": [],
+        "galleryHeader": {
+          "x": 20,
+          "y": 14,
+          "width": 365,
+          "height": 108.984375,
+          "right": 385,
+          "bottom": 122.984375
+        },
+        "galleryFooter": {
+          "x": 20,
+          "y": 653,
+          "width": 365,
+          "height": 61,
+          "right": 385,
+          "bottom": 714
+        },
+        "options": []
+      },
+      "gallery": {
+        "preference": "top",
+        "choice": {
+          "scroll": 0,
+          "full": 4,
+          "partial": 0,
+          "cards": 4,
+          "distance": 0
+        },
+        "clip": {
+          "left": 20,
+          "top": 132.984375,
+          "right": 385,
+          "bottom": 643
+        },
+        "scrollTop": 0,
+        "maxScroll": 1031,
+        "figures": [
+          {
+            "id": "ginger",
+            "cardTop": 137.984375,
+            "cardBottom": 380.59375,
+            "left": 77.20648803710938,
+            "top": 155.70833435058594,
+            "right": 144.08645324707032,
+            "bottom": 253.85416564941409
+          },
+          {
+            "id": "tuxedo",
+            "cardTop": 137.984375,
+            "cardBottom": 380.59375,
+            "left": 253.25237426757812,
+            "top": 155.70833435058594,
+            "right": 335.24762573242185,
+            "bottom": 253.85416564941409
+          },
+          {
+            "id": "gray",
+            "cardTop": 394.59375,
+            "cardBottom": 637.203125,
+            "left": 67.26766967773438,
+            "top": 412.3177093505859,
+            "right": 154.23233032226562,
+            "bottom": 510.8776580810547
+          },
+          {
+            "id": "cream",
+            "cardTop": 394.59375,
+            "cardBottom": 637.203125,
+            "left": 251.5959045410156,
+            "top": 412.3177093505859,
+            "right": 336.9040954589844,
+            "bottom": 510.4635406494141
+          },
+          {
+            "id": "calico",
+            "cardTop": 651.203125,
+            "cardBottom": 893.8125,
+            "left": 73.27237243652344,
+            "top": 668.9270843505859,
+            "right": 148.02056884765625,
+            "bottom": 767.0729156494141
+          },
+          {
+            "id": "brown",
+            "cardTop": 651.203125,
+            "cardBottom": 893.8125,
+            "left": 255.53002014160157,
+            "top": 668.9270843505859,
+            "right": 332.76292114257814,
+            "bottom": 767.0729156494141
+          },
+          {
+            "id": "black",
+            "cardTop": 907.8125,
+            "cardBottom": 1150.421875,
+            "left": 74.51472473144531,
+            "top": 925.5364593505859,
+            "right": 146.9852752685547,
+            "bottom": 1023.6822906494141
+          },
+          {
+            "id": "white",
+            "cardTop": 907.8125,
+            "cardBottom": 1150.421875,
+            "left": 253.04531555175782,
+            "top": 925.5364593505859,
+            "right": 335.4546844482422,
+            "bottom": 1023.4752319335937
+          },
+          {
+            "id": "siamese",
+            "cardTop": 1164.421875,
+            "cardBottom": 1407.03125,
+            "left": 73.06531372070313,
+            "top": 1182.145834350586,
+            "right": 148.4346862792969,
+            "bottom": 1280.0846069335937
+          },
+          {
+            "id": "tabby",
+            "cardTop": 1164.421875,
+            "cardBottom": 1407.03125,
+            "left": 255.73707885742186,
+            "top": 1182.145834350586,
+            "right": 332.5558624267578,
+            "bottom": 1280.0846069335937
+          },
+          {
+            "id": "shamsa",
+            "cardTop": 1421.03125,
+            "cardBottom": 1663.640625,
+            "left": 70.9947265625,
+            "top": 1438.755209350586,
+            "right": 150.50527343750002,
+            "bottom": 1536.901040649414
+          },
+          {
+            "id": "ponyo",
+            "cardTop": 1421.03125,
+            "cardBottom": 1663.640625,
+            "left": 253.45943298339844,
+            "top": 1439.3763854980468,
+            "right": 336.69703674316406,
+            "bottom": 1537.3151580810547
+          }
+        ]
+      },
+      "warnings": [],
+      "authenticUi": true
+    },
+    {
+      "file": "es-ES/graphics/phone/08-el-oceano-de-ponyo.png",
+      "category": "phone",
+      "screen": "achievement",
+      "cssViewport": [
+        360,
+        640
+      ],
+      "deviceScaleFactor": 3,
+      "png": {
+        "width": 1080,
+        "height": 1920,
+        "bitDepth": 8,
+        "colorType": 2,
+        "bytes": 1039528,
+        "sha256": "c963bf25e4ebb596f3967ffbac53304b7d58aecb8f3e29abc4d5d2b6fe0fb773"
+      },
+      "fixture": {
+        "version": 1,
+        "stars": 264,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "ponyo",
+        "sound": true,
+        "reduceMotion": true,
+        "tables": {
+          "2": {
+            "learned": true,
+            "rounds": 3,
+            "best": 9
+          },
+          "5": {
+            "learned": true,
+            "rounds": 2,
+            "best": 8
+          }
+        },
+        "dreams": {
+          "started": true,
+          "stars": {
+            "ginger": 24,
+            "tuxedo": 10,
+            "gray": 20,
+            "cream": 5,
+            "calico": 14,
+            "brown": 2,
+            "black": 9,
+            "white": 24,
+            "siamese": 2,
+            "tabby": 6,
+            "shamsa": 12,
+            "ponyo": 24
+          },
+          "pending": {
+            "id": "ponyo",
+            "level": 4
+          }
+        },
+        "rounds": 120
+      },
+      "randomSeed": 260622,
+      "navigation": [
+        "Retomar la felicitación del cuarto paso"
+      ],
+      "layout": {
+        "viewport": [
+          360,
+          640
+        ],
+        "document": [
+          360,
+          640
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "screen": "achievement",
+        "equation": null,
+        "controls": [
+          {
+            "action": "continue-dream",
+            "x": 23.390625,
+            "y": 579.96875,
+            "width": 313.21875,
+            "height": 46,
+            "right": 336.609375,
+            "bottom": 625.96875
+          }
+        ],
+        "cats": [],
+        "galleryHeader": null,
+        "galleryFooter": null,
+        "options": []
       },
       "warnings": [],
       "authenticUi": true
@@ -872,16 +1271,18 @@
         "height": 2560,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 605211,
-        "sha256": "a4217cc180bd0166e3632573422d019e33a6227985586dec4284b69aa5467a76"
+        "bytes": 609730,
+        "sha256": "14399d34c03e59e726f07d300fee54f726fe484c937aa9348c62e5b7d09ab76c"
       },
       "fixture": {
         "version": 1,
-        "stars": 25,
-        "selectedCat": "ginger",
+        "stars": 94,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "shamsa",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -893,7 +1294,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 43
       },
       "randomSeed": 260622,
       "navigation": [],
@@ -979,7 +1381,7 @@
         ],
         "cats": [
           {
-            "className": "cat-art cat-art--ginger cat-art--wave",
+            "className": "cat-art cat-art--shamsa cat-art--wave",
             "x": 369.203125,
             "y": 141.515625,
             "width": 309.59375,
@@ -988,7 +1390,7 @@
             "bottom": 451.109375
           },
           {
-            "className": "cat-art cat-art--black cat-art--idle",
+            "className": "cat-art cat-art--ponyo cat-art--idle",
             "x": 52,
             "y": 1139,
             "width": 80,
@@ -1018,16 +1420,18 @@
         "height": 2560,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 355129,
-        "sha256": "36275c07f738502306a0280d95af77a9dfb8152cf8a3f5e99a118eeba0324a40"
+        "bytes": 337101,
+        "sha256": "3f606442bfa62812f757f22edb79e8ecf029385c4653551509d4b7c4ad869449"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
+        "unlockedCats": [
+          "ginger"
+        ],
         "selectedCat": "ginger",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -1039,15 +1443,19 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260622,
       "navigation": [
         "Inicio → learn",
-        "Tabla 4",
-        "Revelar 4 × 1",
-        "Revelar 4 × 2",
-        "Revelar 4 × 3"
+        "Tabla 5",
+        "Revelar 5 × 1",
+        "Revelar 5 × 2",
+        "Revelar 5 × 3",
+        "Revelar 5 × 4",
+        "Revelar 5 × 5",
+        "Revelar 5 × 6"
       ],
       "layout": {
         "viewport": [
@@ -1063,7 +1471,7 @@
           0
         ],
         "screen": "learn",
-        "equation": "4×3=12",
+        "equation": "5×6=30",
         "controls": [
           {
             "action": "back",
@@ -1143,16 +1551,18 @@
         "height": 2560,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 278443,
-        "sha256": "d0e2ca0bcaac09f1886ee3c76bd7d57e548d37abe79c9c44f4a5c7d09358ce8b"
+        "bytes": 265955,
+        "sha256": "2a244e30ff084d02e07211e4f4a566fc054fb4002a6db067b55da161e6b9e42c"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
+        "unlockedCats": [
+          "ginger"
+        ],
         "selectedCat": "calico",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -1164,7 +1574,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260624,
       "navigation": [
@@ -1255,29 +1666,31 @@
       "authenticUi": true
     },
     {
-      "file": "es-ES/graphics/tablet-7/04-galeria.png",
+      "file": "es-ES/graphics/tablet-7/04-suenos.png",
       "category": "tablet-7",
-      "screen": "gallery",
+      "screen": "dreams",
       "cssViewport": [
-        720,
-        1280
+        864,
+        1536
       ],
-      "deviceScaleFactor": 2,
+      "deviceScaleFactor": 1.6666666666666667,
       "png": {
         "width": 1440,
         "height": 2560,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 1378420,
-        "sha256": "018a044cc575fccf49ff1846287c8d8acaa63762a89fe2e36dee235b0d7f9c52"
+        "bytes": 1027394,
+        "sha256": "f13160057ed82f875bf4ef533cc103c6fa3594d4061c5f107c935f972e823ee0"
       },
       "fixture": {
         "version": 1,
-        "stars": 60,
-        "selectedCat": "tabby",
+        "stars": 261,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "ponyo",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 24,
         "tables": {
           "2": {
             "learned": true,
@@ -1289,20 +1702,38 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "dreams": {
+          "started": true,
+          "stars": {
+            "ginger": 24,
+            "tuxedo": 10,
+            "gray": 20,
+            "cream": 5,
+            "calico": 14,
+            "brown": 2,
+            "black": 9,
+            "white": 24,
+            "siamese": 2,
+            "tabby": 6,
+            "shamsa": 12,
+            "ponyo": 21
+          }
+        },
+        "rounds": 119
       },
       "randomSeed": 260622,
       "navigation": [
-        "Inicio → Tu pandilla de gatitos"
+        "Inicio → Sueños cumplidos"
       ],
       "layout": {
         "viewport": [
-          720,
-          1280
+          864,
+          1536
         ],
         "document": [
-          720,
-          1280
+          864,
+          1536
         ],
         "scroll": [
           0,
@@ -1313,119 +1744,167 @@
         "controls": [
           {
             "action": "back",
-            "x": 30,
+            "x": 82,
             "y": 20,
             "width": 44,
             "height": 44,
-            "right": 74,
+            "right": 126,
             "bottom": 64
+          },
+          {
+            "action": "home",
+            "x": 698,
+            "y": 1478,
+            "width": 83,
+            "height": 44,
+            "right": 781,
+            "bottom": 1522
           }
         ],
         "cats": [],
         "galleryHeader": {
-          "x": 30,
+          "x": 82,
           "y": 20,
-          "width": 660,
-          "height": 117.484375,
-          "right": 690,
-          "bottom": 137.484375
+          "width": 700,
+          "height": 116.34375,
+          "right": 782,
+          "bottom": 136.34375
         },
         "galleryFooter": {
-          "x": 30,
-          "y": 1211.21875,
-          "width": 660,
-          "height": 60.78125,
-          "right": 690,
-          "bottom": 1272
+          "x": 82,
+          "y": 1467,
+          "width": 700,
+          "height": 61,
+          "right": 782,
+          "bottom": 1528
         },
         "options": []
       },
       "gallery": {
-        "preference": "top",
+        "preference": "bottom",
         "choice": {
           "scroll": 0,
-          "full": 10,
+          "full": 12,
           "partial": 0,
+          "cards": 12,
           "distance": 0
         },
         "clip": {
-          "left": 30,
-          "top": 149.484375,
-          "right": 690,
-          "bottom": 1199.21875
+          "left": 82,
+          "top": 148.34375,
+          "right": 782,
+          "bottom": 1455
         },
         "scrollTop": 0,
-        "maxScroll": 8,
+        "maxScroll": 0,
         "figures": [
           {
             "id": "ginger",
-            "left": 71.68115234375,
-            "top": 173.85205078125,
-            "right": 208.9677734375,
-            "bottom": 321.88818359375
+            "cardTop": 153.34375,
+            "cardBottom": 447.03125,
+            "left": 148.90625,
+            "top": 173.984375,
+            "right": 244.796875,
+            "bottom": 314.703125
           },
           {
             "id": "tuxedo",
-            "left": 292.10888671875,
-            "top": 174.1591796875,
-            "right": 429.70263671875,
-            "bottom": 321.88818359375
+            "cardTop": 153.34375,
+            "cardBottom": 447.03125,
+            "left": 373.21875,
+            "top": 173.984375,
+            "right": 490.78125,
+            "bottom": 314.703125
           },
           {
             "id": "gray",
-            "left": 512.859375,
-            "top": 173.85205078125,
-            "right": 651.0673828125,
-            "bottom": 321.88818359375
+            "cardTop": 153.34375,
+            "cardBottom": 447.03125,
+            "left": 604.65625,
+            "top": 173.984375,
+            "right": 729.34375,
+            "bottom": 315.296875
           },
           {
             "id": "cream",
-            "left": 65.53857421875,
-            "top": 439.1435546875,
-            "right": 212.0390625,
-            "bottom": 587.48681640625
+            "cardTop": 464.03125,
+            "cardBottom": 757.71875,
+            "left": 135.84375,
+            "top": 484.671875,
+            "right": 258.15625,
+            "bottom": 625.390625
           },
           {
             "id": "calico",
-            "left": 290.88037109375,
-            "top": 439.7578125,
-            "right": 431.54541015625,
-            "bottom": 587.48681640625
+            "cardTop": 464.03125,
+            "cardBottom": 757.71875,
+            "left": 378.265625,
+            "top": 484.671875,
+            "right": 485.4375,
+            "bottom": 625.390625
           },
           {
             "id": "brown",
-            "left": 512.55224609375,
-            "top": 439.45068359375,
-            "right": 652.91015625,
-            "bottom": 587.48681640625
+            "cardTop": 464.03125,
+            "cardBottom": 757.71875,
+            "left": 611.484375,
+            "top": 484.671875,
+            "right": 722.21875,
+            "bottom": 625.390625
           },
           {
             "id": "black",
-            "left": 79.51612340510367,
-            "top": 702.5868969298245,
-            "right": 213.94355562200957,
-            "bottom": 853.5669607256779
+            "cardTop": 774.71875,
+            "cardBottom": 1068.40625,
+            "left": 145.046875,
+            "top": 795.359375,
+            "right": 248.953125,
+            "bottom": 936.078125
           },
           {
             "id": "white",
-            "left": 300.1691836124402,
-            "top": 702.5868969298245,
-            "right": 434.0950209330143,
-            "bottom": 852.5637709330143
+            "cardTop": 774.71875,
+            "cardBottom": 1068.40625,
+            "left": 372.921875,
+            "top": 795.359375,
+            "right": 491.078125,
+            "bottom": 935.78125
           },
           {
             "id": "siamese",
-            "left": 523.0950458532695,
-            "top": 703.5900867224881,
-            "right": 656.7700857256779,
-            "bottom": 853.8177581738437
+            "cardTop": 774.71875,
+            "cardBottom": 1068.40625,
+            "left": 612.96875,
+            "top": 795.359375,
+            "right": 721.03125,
+            "bottom": 935.78125
           },
           {
             "id": "tabby",
-            "left": 78.76373106060606,
-            "top": 968.0728668261563,
-            "right": 212.9403658293461,
-            "bottom": 1118.8021331738437
+            "cardTop": 1085.40625,
+            "cardBottom": 1379.09375,
+            "left": 141.78125,
+            "top": 1106.046875,
+            "right": 251.921875,
+            "bottom": 1246.46875
+          },
+          {
+            "id": "shamsa",
+            "cardTop": 1085.40625,
+            "cardBottom": 1379.09375,
+            "left": 375,
+            "top": 1106.046875,
+            "right": 489,
+            "bottom": 1246.765625
+          },
+          {
+            "id": "ponyo",
+            "cardTop": 1085.40625,
+            "cardBottom": 1379.09375,
+            "left": 608.515625,
+            "top": 1106.9375,
+            "right": 727.859375,
+            "bottom": 1247.359375
           }
         ]
       },
@@ -1437,25 +1916,27 @@
       "category": "tablet-10",
       "screen": "home",
       "cssViewport": [
-        1280,
-        720
+        1024,
+        576
       ],
-      "deviceScaleFactor": 2,
+      "deviceScaleFactor": 2.5,
       "png": {
         "width": 2560,
         "height": 1440,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 401346,
-        "sha256": "c7ce1d7e70457a9a649bf71f9dc786c3f1547ff305da4b4d39935f5283f1e4bc"
+        "bytes": 476842,
+        "sha256": "98419dbcffef8ae7b766ac2a672a31ec56ddfc62812d8fc98f1959a67a68e7f0"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
-        "selectedCat": "ginger",
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "gray",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -1467,18 +1948,19 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260622,
       "navigation": [],
       "layout": {
         "viewport": [
-          1280,
-          720
+          1024,
+          576
         ],
         "document": [
-          1280,
-          720
+          1024,
+          576
         ],
         "scroll": [
           0,
@@ -1489,86 +1971,86 @@
         "controls": [
           {
             "action": "cats",
-            "x": 877,
-            "y": 15.390625,
+            "x": 866,
+            "y": 11,
             "width": 58,
             "height": 42,
-            "right": 935,
-            "bottom": 57.390625
+            "right": 924,
+            "bottom": 53
           },
           {
             "action": "settings",
-            "x": 941,
-            "y": 14.390625,
+            "x": 930,
+            "y": 10,
             "width": 44,
             "height": 44,
-            "right": 985,
-            "bottom": 58.390625
+            "right": 974,
+            "bottom": 54
           },
           {
             "action": "mode",
-            "x": 295,
-            "y": 318.328125,
-            "width": 339.953125,
-            "height": 115.390625,
-            "right": 634.953125,
-            "bottom": 433.71875
+            "x": 475.6875,
+            "y": 88,
+            "width": 245.15625,
+            "height": 193,
+            "right": 720.84375,
+            "bottom": 281
           },
           {
             "action": "mode",
-            "x": 645.03125,
-            "y": 318.328125,
-            "width": 339.96875,
-            "height": 115.390625,
-            "right": 985,
-            "bottom": 433.71875
+            "x": 728.84375,
+            "y": 88,
+            "width": 245.15625,
+            "height": 193,
+            "right": 974,
+            "bottom": 281
           },
           {
             "action": "mode",
-            "x": 295,
-            "y": 443.796875,
-            "width": 339.953125,
-            "height": 115.40625,
-            "right": 634.953125,
-            "bottom": 559.203125
+            "x": 475.6875,
+            "y": 289,
+            "width": 245.15625,
+            "height": 193,
+            "right": 720.84375,
+            "bottom": 482
           },
           {
             "action": "mode",
-            "x": 645.03125,
-            "y": 443.796875,
-            "width": 339.96875,
-            "height": 115.40625,
-            "right": 985,
-            "bottom": 559.203125
+            "x": 728.84375,
+            "y": 289,
+            "width": 245.15625,
+            "height": 193,
+            "right": 974,
+            "bottom": 482
           },
           {
             "action": "cats",
-            "x": 295,
-            "y": 573.203125,
-            "width": 690,
-            "height": 106,
-            "right": 985,
-            "bottom": 679.203125
+            "x": 50,
+            "y": 490,
+            "width": 407.6875,
+            "height": 76,
+            "right": 457.6875,
+            "bottom": 566
           }
         ],
         "cats": [
           {
-            "className": "cat-art cat-art--ginger cat-art--wave",
-            "x": 692,
-            "y": 69.390625,
-            "width": 244.796875,
-            "height": 206.9375,
-            "right": 936.796875,
-            "bottom": 276.328125
+            "className": "cat-art cat-art--gray cat-art--wave",
+            "x": 258.84375,
+            "y": 170.078125,
+            "width": 203.84375,
+            "height": 203.84375,
+            "right": 462.6875,
+            "bottom": 373.921875
           },
           {
             "className": "cat-art cat-art--black cat-art--idle",
-            "x": 312,
-            "y": 586.203125,
-            "width": 80,
-            "height": 80,
-            "right": 392,
-            "bottom": 666.203125
+            "x": 60,
+            "y": 499,
+            "width": 58,
+            "height": 58,
+            "right": 118,
+            "bottom": 557
           }
         ],
         "galleryHeader": null,
@@ -1583,25 +2065,27 @@
       "category": "tablet-10",
       "screen": "learn",
       "cssViewport": [
-        1280,
-        720
+        1024,
+        576
       ],
-      "deviceScaleFactor": 2,
+      "deviceScaleFactor": 2.5,
       "png": {
         "width": 2560,
         "height": 1440,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 354256,
-        "sha256": "ec999e7c2e5769d172b8aabd921a01a49f6c276a580bbcf952bd053656e57fd6"
+        "bytes": 310435,
+        "sha256": "148dd1f52a7e1000be1775d5cf27b2ae9e1b4a332473fa704f5b42010effd56c"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
-        "selectedCat": "ginger",
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "cream",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -1613,87 +2097,91 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260622,
       "navigation": [
         "Inicio → learn",
-        "Tabla 4",
-        "Revelar 4 × 1",
-        "Revelar 4 × 2",
-        "Revelar 4 × 3"
+        "Tabla 3",
+        "Revelar 3 × 1",
+        "Revelar 3 × 2",
+        "Revelar 3 × 3",
+        "Revelar 3 × 4",
+        "Revelar 3 × 5",
+        "Revelar 3 × 6"
       ],
       "layout": {
         "viewport": [
-          1280,
-          720
+          1024,
+          576
         ],
         "document": [
-          1280,
-          720
+          1024,
+          576
         ],
         "scroll": [
           0,
           0
         ],
         "screen": "learn",
-        "equation": "4×3=12",
+        "equation": "3×6=18",
         "controls": [
           {
             "action": "back",
-            "x": 335,
-            "y": 22,
+            "x": 86,
+            "y": 10,
             "width": 44,
             "height": 44,
-            "right": 379,
-            "bottom": 66
+            "right": 130,
+            "bottom": 54
           },
           {
             "action": "mute",
-            "x": 901,
-            "y": 22,
+            "x": 894,
+            "y": 10,
             "width": 44,
             "height": 44,
-            "right": 945,
-            "bottom": 66
+            "right": 938,
+            "bottom": 54
           },
           {
             "action": "reveal",
-            "x": 510,
-            "y": 303.09375,
-            "width": 260,
-            "height": 260,
-            "right": 770,
-            "bottom": 563.09375
+            "x": 596,
+            "y": 215.90625,
+            "width": 200,
+            "height": 190,
+            "right": 796,
+            "bottom": 405.90625
           },
           {
             "action": "previous",
-            "x": 335,
-            "y": 641,
+            "x": 86,
+            "y": 467.5625,
             "width": 52,
-            "height": 54,
-            "right": 387,
-            "bottom": 695
+            "height": 92.4375,
+            "right": 138,
+            "bottom": 560
           },
           {
             "action": "learn-next",
-            "x": 397,
-            "y": 641,
-            "width": 548,
-            "height": 54,
-            "right": 945,
-            "bottom": 695
+            "x": 148,
+            "y": 467.5625,
+            "width": 790,
+            "height": 92.4375,
+            "right": 938,
+            "bottom": 560
           }
         ],
         "cats": [
           {
-            "className": "cat-art cat-art--ginger cat-art--happy",
-            "x": 510,
-            "y": 303.09375,
-            "width": 260,
-            "height": 260,
-            "right": 770,
-            "bottom": 563.09375
+            "className": "cat-art cat-art--cream cat-art--happy",
+            "x": 601,
+            "y": 215.90625,
+            "width": 190,
+            "height": 190,
+            "right": 791,
+            "bottom": 405.90625
           }
         ],
         "galleryHeader": null,
@@ -1708,25 +2196,27 @@
       "category": "tablet-10",
       "screen": "divide",
       "cssViewport": [
-        1280,
-        720
+        1024,
+        576
       ],
-      "deviceScaleFactor": 2,
+      "deviceScaleFactor": 2.5,
       "png": {
         "width": 2560,
         "height": 1440,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 283529,
-        "sha256": "d39a749ae202c9141e8488912d18db1fd1a13e670f30a1f8f25658ca85a5b891"
+        "bytes": 323437,
+        "sha256": "efeaa1c45ecd721ec29a5adb23278033e3218b82f1ab167090c115a5b5136683"
       },
       "fixture": {
         "version": 1,
-        "stars": 25,
-        "selectedCat": "cream",
+        "stars": 94,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "shamsa",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -1738,7 +2228,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 43
       },
       "randomSeed": 260625,
       "navigation": [
@@ -1746,12 +2237,12 @@
       ],
       "layout": {
         "viewport": [
-          1280,
-          720
+          1024,
+          576
         ],
         "document": [
-          1280,
-          760
+          1024,
+          576
         ],
         "scroll": [
           0,
@@ -1762,59 +2253,59 @@
         "controls": [
           {
             "action": "back",
-            "x": 335,
-            "y": 22,
+            "x": 86,
+            "y": 10,
             "width": 44,
             "height": 44,
-            "right": 379,
-            "bottom": 66
+            "right": 130,
+            "bottom": 54
           },
           {
             "action": "mute",
-            "x": 901,
-            "y": 22,
+            "x": 894,
+            "y": 10,
             "width": 44,
             "height": 44,
-            "right": 945,
-            "bottom": 66
+            "right": 938,
+            "bottom": 54
           },
           {
             "action": "answer",
-            "x": 335,
-            "y": 507.203125,
-            "width": 195.328125,
-            "height": 91,
-            "right": 530.328125,
-            "bottom": 598.203125
+            "x": 86,
+            "y": 363.6875,
+            "width": 132,
+            "height": 97.375,
+            "right": 218,
+            "bottom": 461.0625
           },
           {
             "action": "answer",
-            "x": 542.328125,
-            "y": 507.203125,
-            "width": 195.328125,
-            "height": 91,
-            "right": 737.65625,
-            "bottom": 598.203125
+            "x": 226,
+            "y": 363.6875,
+            "width": 132,
+            "height": 97.375,
+            "right": 358,
+            "bottom": 461.0625
           },
           {
             "action": "answer",
-            "x": 749.65625,
-            "y": 507.203125,
-            "width": 195.328125,
-            "height": 91,
-            "right": 944.984375,
-            "bottom": 598.203125
+            "x": 366,
+            "y": 363.6875,
+            "width": 132,
+            "height": 97.375,
+            "right": 498,
+            "bottom": 461.0625
           }
         ],
         "cats": [
           {
-            "className": "cat-art cat-art--cream cat-art--think",
-            "x": 530,
-            "y": 287.203125,
-            "width": 220,
-            "height": 220,
-            "right": 750,
-            "bottom": 507.203125
+            "className": "cat-art cat-art--shamsa cat-art--think",
+            "x": 601,
+            "y": 214.15625,
+            "width": 190,
+            "height": 190,
+            "right": 791,
+            "bottom": 404.15625
           }
         ],
         "galleryHeader": null,
@@ -1825,49 +2316,35 @@
           "8"
         ]
       },
-      "warnings": [
-        "Document exceeds the requested viewport"
-      ],
-      "authenticUi": true,
-      "warningReview": {
-        "status": "accepted-empty-space-only",
-        "viewportCssHeight": 720,
-        "documentScrollHeight": 760,
-        "screenBottomCss": 760.203125,
-        "lastTextBottomCss": 711.203125,
-        "answerControlsBottomCss": 598.203125,
-        "catSvgBottomCss": 507.203125,
-        "quizNextTopCss": 678.203125,
-        "quizNextBottomCss": 735.203125,
-        "screenPaddingBottomCss": 25,
-        "textRangesOutsideViewport": [],
-        "explanation": "Los 40,20 px de desbordamiento de la caja principal contienen únicamente 15,20 px vacíos de la reserva de .quiz-next y 25 px de relleno inferior. Todos los rangos de texto, botones y el gato están dentro del viewport. Se conserva la captura y el scrollHeight medido; no se modificó la aplicación."
-      }
+      "warnings": [],
+      "authenticUi": true
     },
     {
-      "file": "es-ES/graphics/tablet-10/04-galeria.png",
+      "file": "es-ES/graphics/tablet-10/04-nube-astronauta.png",
       "category": "tablet-10",
-      "screen": "gallery",
+      "screen": "achievement",
       "cssViewport": [
-        1280,
-        720
+        1024,
+        576
       ],
-      "deviceScaleFactor": 2,
+      "deviceScaleFactor": 2.5,
       "png": {
         "width": 2560,
         "height": 1440,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 849093,
-        "sha256": "45625be591e2395e1b2745f902c3812559a75986294dddd40a49f3fa75162823"
+        "bytes": 1530010,
+        "sha256": "dc5937950d3303be9f26af7230026ec745741020a4db9ecc46825934cfe32e8b"
       },
       "fixture": {
         "version": 1,
-        "stars": 60,
-        "selectedCat": "tabby",
+        "stars": 265,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "gray",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 24,
         "tables": {
           "2": {
             "learned": true,
@@ -1879,145 +2356,64 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "dreams": {
+          "started": true,
+          "stars": {
+            "ginger": 24,
+            "tuxedo": 10,
+            "gray": 24,
+            "cream": 5,
+            "calico": 14,
+            "brown": 2,
+            "black": 9,
+            "white": 24,
+            "siamese": 2,
+            "tabby": 6,
+            "shamsa": 12,
+            "ponyo": 21
+          },
+          "pending": {
+            "id": "gray",
+            "level": 4
+          }
+        },
+        "rounds": 121
       },
       "randomSeed": 260622,
       "navigation": [
-        "Inicio → Tu pandilla de gatitos"
+        "Retomar la felicitación del cuarto paso"
       ],
       "layout": {
         "viewport": [
-          1280,
-          720
+          1024,
+          576
         ],
         "document": [
-          1280,
-          720
+          1024,
+          576
         ],
         "scroll": [
           0,
           0
         ],
-        "screen": "cats",
+        "screen": "achievement",
         "equation": null,
         "controls": [
           {
-            "action": "back",
-            "x": 290,
-            "y": 20,
-            "width": 44,
+            "action": "continue-dream",
+            "x": 536.234375,
+            "y": 467.703125,
+            "width": 430,
             "height": 44,
-            "right": 334,
-            "bottom": 64
+            "right": 966.234375,
+            "bottom": 511.703125
           }
         ],
         "cats": [],
-        "galleryHeader": {
-          "x": 290,
-          "y": 20,
-          "width": 700,
-          "height": 117.484375,
-          "right": 990,
-          "bottom": 137.484375
-        },
-        "galleryFooter": {
-          "x": 290,
-          "y": 651.21875,
-          "width": 700,
-          "height": 60.78125,
-          "right": 990,
-          "bottom": 712
-        },
+        "galleryHeader": null,
+        "galleryFooter": null,
         "options": []
-      },
-      "gallery": {
-        "preference": "bottom",
-        "choice": {
-          "scroll": 289,
-          "full": 6,
-          "partial": 0,
-          "distance": 279
-        },
-        "clip": {
-          "left": 290,
-          "top": 149.484375,
-          "right": 990,
-          "bottom": 639.21875
-        },
-        "scrollTop": 289,
-        "maxScroll": 568,
-        "figures": [
-          {
-            "id": "ginger",
-            "left": 338.35302734375,
-            "top": -115.14794921875,
-            "right": 475.6396484375,
-            "bottom": 32.88818359375
-          },
-          {
-            "id": "tuxedo",
-            "left": 572.12451171875,
-            "top": -114.8408203125,
-            "right": 709.71826171875,
-            "bottom": 32.88818359375
-          },
-          {
-            "id": "gray",
-            "left": 806.203125,
-            "top": -115.14794921875,
-            "right": 944.4111328125,
-            "bottom": 32.88818359375
-          },
-          {
-            "id": "cream",
-            "left": 332.21044921875,
-            "top": 150.1435546875,
-            "right": 478.7109375,
-            "bottom": 298.48681640625
-          },
-          {
-            "id": "calico",
-            "left": 570.89599609375,
-            "top": 150.7578125,
-            "right": 711.56103515625,
-            "bottom": 298.48681640625
-          },
-          {
-            "id": "brown",
-            "left": 805.89599609375,
-            "top": 150.45068359375,
-            "right": 946.25390625,
-            "bottom": 298.48681640625
-          },
-          {
-            "id": "black",
-            "left": 346.18799840510366,
-            "top": 413.58689692982455,
-            "right": 480.61543062200957,
-            "bottom": 564.5669607256779
-          },
-          {
-            "id": "white",
-            "left": 580.1848086124402,
-            "top": 413.58689692982455,
-            "right": 714.1106459330143,
-            "bottom": 563.5637709330143
-          },
-          {
-            "id": "siamese",
-            "left": 816.4387958532695,
-            "top": 414.590086722488,
-            "right": 950.1138357256779,
-            "bottom": 564.8177581738437
-          },
-          {
-            "id": "tabby",
-            "left": 345.43560606060606,
-            "top": 679.0728668261563,
-            "right": 479.6122408293461,
-            "bottom": 829.8021331738437
-          }
-        ]
       },
       "warnings": [],
       "authenticUi": true
@@ -2036,16 +2432,18 @@
         "height": 1440,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 390973,
-        "sha256": "35b9850f261f55aff97f101551e7d97d2cd9078f1b436824d483572ca0347686"
+        "bytes": 381652,
+        "sha256": "8743ca1ec4d79a97e9d9188132467ec331a25df50486811eb1f04c70670d69a7"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
+        "unlockedCats": [
+          "ginger"
+        ],
         "selectedCat": "ginger",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -2057,7 +2455,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260622,
       "navigation": [],
@@ -2169,185 +2568,7 @@
       "authenticUi": true
     },
     {
-      "file": "es-ES/graphics/foldable/02-galeria-abierta.png",
-      "category": "foldable",
-      "screen": "gallery",
-      "cssViewport": [
-        960,
-        720
-      ],
-      "deviceScaleFactor": 2,
-      "png": {
-        "width": 1920,
-        "height": 1440,
-        "bitDepth": 8,
-        "colorType": 2,
-        "bytes": 836797,
-        "sha256": "07e465a52da30fad7007ef6de6dd7bb61834577735d36fd90abd49db3e218d5b"
-      },
-      "fixture": {
-        "version": 1,
-        "stars": 60,
-        "selectedCat": "tabby",
-        "sound": true,
-        "reduceMotion": true,
-        "rounds": 24,
-        "tables": {
-          "2": {
-            "learned": true,
-            "rounds": 3,
-            "best": 9
-          },
-          "5": {
-            "learned": true,
-            "rounds": 2,
-            "best": 8
-          }
-        }
-      },
-      "randomSeed": 260622,
-      "navigation": [
-        "Inicio → Tu pandilla de gatitos"
-      ],
-      "layout": {
-        "viewport": [
-          960,
-          720
-        ],
-        "document": [
-          960,
-          720
-        ],
-        "scroll": [
-          0,
-          0
-        ],
-        "screen": "cats",
-        "equation": null,
-        "controls": [
-          {
-            "action": "back",
-            "x": 130,
-            "y": 20,
-            "width": 44,
-            "height": 44,
-            "right": 174,
-            "bottom": 64
-          }
-        ],
-        "cats": [],
-        "galleryHeader": {
-          "x": 130,
-          "y": 20,
-          "width": 700,
-          "height": 117.484375,
-          "right": 830,
-          "bottom": 137.484375
-        },
-        "galleryFooter": {
-          "x": 130,
-          "y": 651.21875,
-          "width": 700,
-          "height": 60.78125,
-          "right": 830,
-          "bottom": 712
-        },
-        "options": []
-      },
-      "gallery": {
-        "preference": "bottom",
-        "choice": {
-          "scroll": 289,
-          "full": 6,
-          "partial": 0,
-          "distance": 279
-        },
-        "clip": {
-          "left": 130,
-          "top": 149.484375,
-          "right": 830,
-          "bottom": 639.21875
-        },
-        "scrollTop": 289,
-        "maxScroll": 568,
-        "figures": [
-          {
-            "id": "ginger",
-            "left": 178.35302734375,
-            "top": -115.14794921875,
-            "right": 315.6396484375,
-            "bottom": 32.88818359375
-          },
-          {
-            "id": "tuxedo",
-            "left": 412.12451171875,
-            "top": -114.8408203125,
-            "right": 549.71826171875,
-            "bottom": 32.88818359375
-          },
-          {
-            "id": "gray",
-            "left": 646.203125,
-            "top": -115.14794921875,
-            "right": 784.4111328125,
-            "bottom": 32.88818359375
-          },
-          {
-            "id": "cream",
-            "left": 172.21044921875,
-            "top": 150.1435546875,
-            "right": 318.7109375,
-            "bottom": 298.48681640625
-          },
-          {
-            "id": "calico",
-            "left": 410.89599609375,
-            "top": 150.7578125,
-            "right": 551.56103515625,
-            "bottom": 298.48681640625
-          },
-          {
-            "id": "brown",
-            "left": 645.89599609375,
-            "top": 150.45068359375,
-            "right": 786.25390625,
-            "bottom": 298.48681640625
-          },
-          {
-            "id": "black",
-            "left": 186.18799840510366,
-            "top": 413.58689692982455,
-            "right": 320.61543062200957,
-            "bottom": 564.5669607256779
-          },
-          {
-            "id": "white",
-            "left": 420.1848086124402,
-            "top": 413.58689692982455,
-            "right": 554.1106459330143,
-            "bottom": 563.5637709330143
-          },
-          {
-            "id": "siamese",
-            "left": 656.4387958532695,
-            "top": 414.590086722488,
-            "right": 790.1138357256779,
-            "bottom": 564.8177581738437
-          },
-          {
-            "id": "tabby",
-            "left": 185.43560606060606,
-            "top": 679.0728668261563,
-            "right": 319.6122408293461,
-            "bottom": 829.8021331738437
-          }
-        ]
-      },
-      "warnings": [],
-      "authenticUi": true
-    },
-    {
-      "file": "es-ES/graphics/foldable/03-revueltas-abierto.png",
+      "file": "es-ES/graphics/foldable/02-revueltas-abierto.png",
       "category": "foldable",
       "screen": "mixed",
       "cssViewport": [
@@ -2360,16 +2581,18 @@
         "height": 1920,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 275702,
-        "sha256": "3497590995ff183cb68f487ba8e6f135c57596eca8edb313c429b2d24c8b4f8e"
+        "bytes": 280356,
+        "sha256": "ba747fc03b3957afb18d7268fcf38c2c9bfff4ef45746056a9fb648680ef3279"
       },
       "fixture": {
         "version": 1,
-        "stars": 25,
-        "selectedCat": "calico",
+        "stars": 94,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "shamsa",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -2381,7 +2604,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 43
       },
       "randomSeed": 260624,
       "navigation": [
@@ -2451,7 +2675,7 @@
         ],
         "cats": [
           {
-            "className": "cat-art cat-art--calico cat-art--think",
+            "className": "cat-art cat-art--shamsa cat-art--think",
             "x": 250,
             "y": 387.09375,
             "width": 220,
@@ -2472,7 +2696,7 @@
       "authenticUi": true
     },
     {
-      "file": "es-ES/graphics/foldable/04-aprender-plegado.png",
+      "file": "es-ES/graphics/foldable/03-aprender-plegado.png",
       "category": "foldable",
       "screen": "learn",
       "cssViewport": [
@@ -2485,16 +2709,18 @@
         "height": 1920,
         "bitDepth": 8,
         "colorType": 2,
-        "bytes": 390158,
-        "sha256": "de1e08ea0cca61ce296f0213f4d751a6f4161e655aa3982b2c5ece73bb851ce4"
+        "bytes": 375537,
+        "sha256": "85b5e7b603e259bcb9eb0669bfcee4ff7f8b6b1d0fabe9c938f37119cc99d0f3"
       },
       "fixture": {
         "version": 1,
         "stars": 25,
+        "unlockedCats": [
+          "ginger"
+        ],
         "selectedCat": "ginger",
         "sound": true,
         "reduceMotion": true,
-        "rounds": 12,
         "tables": {
           "2": {
             "learned": true,
@@ -2506,7 +2732,8 @@
             "rounds": 2,
             "best": 8
           }
-        }
+        },
+        "rounds": 12
       },
       "randomSeed": 260622,
       "navigation": [
@@ -2595,13 +2822,105 @@
       },
       "warnings": [],
       "authenticUi": true
+    },
+    {
+      "file": "es-ES/graphics/foldable/04-chispa-bombera.png",
+      "category": "foldable",
+      "screen": "achievement",
+      "cssViewport": [
+        960,
+        720
+      ],
+      "deviceScaleFactor": 2,
+      "png": {
+        "width": 1920,
+        "height": 1440,
+        "bitDepth": 8,
+        "colorType": 2,
+        "bytes": 1103955,
+        "sha256": "70b9dd5957cec91f68e04842535da7c581a3b063e3de9c6a52c2c2cbddf3b389"
+      },
+      "fixture": {
+        "version": 1,
+        "stars": 271,
+        "unlockedCats": [
+          "ginger"
+        ],
+        "selectedCat": "calico",
+        "sound": true,
+        "reduceMotion": true,
+        "tables": {
+          "2": {
+            "learned": true,
+            "rounds": 3,
+            "best": 9
+          },
+          "5": {
+            "learned": true,
+            "rounds": 2,
+            "best": 8
+          }
+        },
+        "dreams": {
+          "started": true,
+          "stars": {
+            "ginger": 24,
+            "tuxedo": 10,
+            "gray": 20,
+            "cream": 5,
+            "calico": 24,
+            "brown": 2,
+            "black": 9,
+            "white": 24,
+            "siamese": 2,
+            "tabby": 6,
+            "shamsa": 12,
+            "ponyo": 21
+          },
+          "pending": {
+            "id": "calico",
+            "level": 4
+          }
+        },
+        "rounds": 124
+      },
+      "randomSeed": 260622,
+      "navigation": [
+        "Retomar la felicitación del cuarto paso"
+      ],
+      "layout": {
+        "viewport": [
+          960,
+          720
+        ],
+        "document": [
+          960,
+          720
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "screen": "achievement",
+        "equation": null,
+        "controls": [
+          {
+            "action": "continue-dream",
+            "x": 499.1875,
+            "y": 580.734375,
+            "width": 418.8125,
+            "height": 44,
+            "right": 918,
+            "bottom": 624.734375
+          }
+        ],
+        "cats": [],
+        "galleryHeader": null,
+        "galleryFooter": null,
+        "options": []
+      },
+      "warnings": [],
+      "authenticUi": true
     }
-  ],
-  "visualReview": {
-    "status": "accepted",
-    "screenshotsInspected": 18,
-    "method": "Inspección visual individual de los 18 PNG originales, además de medidas DOM y verificación de sus cabeceras PNG.",
-    "result": "Textos, ecuaciones, controles y siluetas de los gatitos completos, sin avisos superpuestos ni transiciones a medio dibujar. Se conservan el encuadre y los márgenes de la interfaz real.",
-    "galleryNote": "La galería horizontal muestra seis gatitos completos mediante su desplazamiento real. Algunos bordes de tarjetas quedan en el límite del área de scroll; sus siluetas y nombres no se recortan. La galería de tableta de 7 pulgadas muestra los diez gatitos."
-  }
+  ]
 }

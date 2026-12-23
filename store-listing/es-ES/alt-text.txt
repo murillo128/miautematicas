@@ -1,0 +1,65 @@
+app-icon-512.png
+Una gatita tricolor sobre fondo verde menta junto a la multiplicación 2 × 3.
+
+feature-graphic-1024x500.png
+Miautemáticas. Multiplica la diversión. Tres gatitos junto a un ovillo y fichas de colores que forman 2 × 3 = 6.
+
+phone/01-inicio.png
+Miso presenta los cuatro modos de juego. Debajo se ve cuántas estrellas faltan para conocer al siguiente gatito.
+
+phone/02-aprender.png
+Chispa levanta la patita. En la tabla del 4 aparece el resultado de 4 × 3, que es 12.
+
+phone/03-una-tabla.png
+Pixel acompaña una pregunta de la tabla del 7. ¿Cuánto es 7 × 8? Se puede elegir entre 56, 49 y 42.
+
+phone/04-dividir.png
+Mochi propone la operación inversa. ¿Cuánto es 56 ÷ 7? Las opciones son 7, 9 y 8.
+
+phone/05-revueltas.png
+Shamsa acompaña una ronda de Todas revueltas. Hay tres respuestas para 2 × 6.
+
+phone/06-galeria.png
+En la galería se ven Canela, Pipa, Shamsa y Ponyo. Shamsa está seleccionado y Ponyo sigue dormida.
+
+phone/07-suenos.png
+La galería muestra los avances de Miso, Pixel, Nube y Mochi y las estrellas que les faltan para el siguiente paso.
+
+phone/08-el-oceano-de-ponyo.png
+Ponyo, con su escafandra, descubre una medusa que brilla en el fondo del mar. Los cuatro pasos de su sueño están completos.
+
+tablet-7/01-inicio.png
+Shamsa saluda desde el menú de la tableta. Se puede aprender una tabla, practicarla, mezclarlas todas o dividir.
+
+tablet-7/02-aprender.png
+Miso sonríe al mostrar que 5 × 6 son 30. El botón Siguiente permite continuar con la tabla del 5.
+
+tablet-7/03-revueltas.png
+Chispa acompaña una pregunta de Todas revueltas. Para 2 × 6 hay tres opciones, 14, 10 y 12.
+
+tablet-7/04-suenos.png
+La galería completa muestra la profesión de cada gatito y su progreso. Ponyo está seleccionada como compañera.
+
+tablet-10/01-inicio.png
+En horizontal, Nube aparece a la izquierda y los botones de los cuatro modos de juego a la derecha.
+
+tablet-10/02-aprender.png
+Mochi celebra el resultado de 3 × 6. El 18 aparece resaltado en amarillo y debajo está el botón Siguiente.
+
+tablet-10/03-dividir.png
+En una tableta en horizontal, Shamsa acompaña la división 56 ÷ 7. Las posibles respuestas son 7, 9 y 8.
+
+tablet-10/04-nube-astronauta.png
+Nube, con su traje de astronauta, deja huellas en la Luna. Ya ha completado los cuatro pasos de su sueño.
+
+foldable/01-inicio-abierto.png
+En la pantalla interior cuadrada, Miso aparece encima de los cuatro modos de juego y del acceso a la galería.
+
+foldable/02-revueltas-abierto.png
+En el móvil desplegado, Shamsa acompaña una ronda de tablas mezcladas. Hay que elegir el resultado de 2 × 6.
+
+foldable/03-aprender-plegado.png
+En la pantalla exterior, Miso enseña el resultado de 4 × 3. Tocar el gatito o pulsar Siguiente permite continuar.
+
+foldable/04-chispa-bombera.png
+Chispa, capitana del equipo de bomberos, lleva un casco dorado y va en el camión rojo. Ha cumplido su sueño.

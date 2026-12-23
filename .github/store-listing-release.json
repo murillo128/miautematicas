@@ -1,19 +1,19 @@
 {
-  "version": "1.4.1",
-  "tag": "v1.4.1",
-  "filename": "Miautematicas-1.4.1-Google-Play-es-ES.zip",
-  "size_bytes": 9598974,
-  "sha256": "53591082712927b9f259c4632227f8115eef2d93f430961f4d401a503567f077",
+  "version": "1.6.2",
+  "tag": "v1.6.2",
+  "filename": "Miautematicas-1.6.2-Google-Play-es-ES.zip",
+  "size_bytes": 11716631,
+  "sha256": "dede18e5526bb9de0b6945cc4a6647a3885cc1debbaf3477482e5958a61c63d1",
   "parts": [
     {
-      "blob_sha": "48a7993edcb465814b99fb88a9e3d1b98482c6ae",
+      "blob_sha": "a03daffb672dd971983f337dc255f3404a0aba5b",
       "size_bytes": 6000000,
-      "sha256": "5851bc70cf8a6d3fee889fd29941f3ec09c53df48aa825c746c4981134cd04d0"
+      "sha256": "383d82eb45310834e722aff22e2a505181b670fdf7a1fb917dde700593545ea8"
     },
     {
-      "blob_sha": "a775e9bc2946a87a97b9d4d1d0c4e6c956205439",
-      "size_bytes": 3598974,
-      "sha256": "4b41076f5986d54519bfb8dffe281de1f26a5413d61854116fbe33bff6c5f5d5"
+      "blob_sha": "db3fca641037b991e6ff1e9ff4697da9e2711192",
+      "size_bytes": 5716631,
+      "sha256": "8ab9655c843753cb0fcc6a796e85d45cef40b4435695503b6b9cd43813c2d29c"
     }
   ]
 }

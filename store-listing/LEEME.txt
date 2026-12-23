@@ -1,0 +1,29 @@
+Miautemáticas 1.6.2 · Google Play · Español de España (es-ES)
+com.murillo.miautematicas
+
+1. Ficha de Play Store
+
+Descomprime el ZIP y abre la ficha principal de Miautemáticas en Play Console (Default store listing). Selecciona español de España. Entra en es-ES y copia el contenido de cada archivo en su campo.
+
+App name             app-name.txt
+Short description    short-description.txt
+Full description     full-description.txt
+
+2. Imágenes
+
+Entra en es-ES/graphics. El icono y la portada «Multiplica la diversión» son los originales. Si ya están en la ficha puedes dejarlos como están. Sustituye las capturas anteriores de cada dispositivo y conserva el orden numérico de los archivos.
+
+App icon                    app-icon-512.png
+Feature graphic             feature-graphic-1024x500.png
+Phone screenshots           phone/       (8)
+Foldable screenshots        foldable/    (4)
+7-inch tablet screenshots   tablet-7/    (4)
+10-inch tablet screenshots  tablet-10/   (4)
+
+En es-ES/alt-text.txt encontrarás el texto alternativo de cada imagen debajo de su nombre. Copia solo la descripción donde Play Console permita añadirla. Revisa la vista previa y guarda los cambios.
+
+3. Novedades de la versión
+
+El contenido de es-ES/release-notes.txt corresponde a las novedades de la versión 1.6.2. Pégalo en Release notes, en el canal de distribución que estés actualizando. Si el campo ya lleva las etiquetas <es-ES> y </es-ES>, copia solo el texto de dentro.
+
+En Publishing overview revisa los cambios pendientes antes de enviarlos a revisión. Para actualizar solo la ficha puedes omitir el paso 3 y conservar el mismo Android App Bundle.
