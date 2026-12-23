@@ -1,5 +1,13 @@
 # Pruebas de Miautemáticas
 
+## Expresiones de Ponyo en 1.6.2
+
+Ejecuta `node tests/art-check.cjs` con Playwright y Chromium. La prueba pausa el saludo de Inicio en tres momentos para ver a Ponyo y a Shamsa en reposo, con los ojos cerrados y con la patita levantada. Después comprueba la foto de bienvenida, los cuatro retratos de Ponyo en Inicio y en la galería, sus cuatro felicitaciones y la escafandra de Nube. Guarda las capturas en `tests/screenshots/` y las medidas en `art-report-1.6.2.json`. Revisa en las capturas la expresión de Ponyo, el ajuste del parpadeo y el contorno de las dos escafandras.
+
+Para esta versión, `ponyo-art.cjs` compara los dibujos con la revisión `44e3c86` de 1.6.1. Busca cambios en los ojos y el hocico de Ponyo en las doce imágenes. En la hoja compartida exige que los píxeles de Shamsa coincidan y compara sus doce archivos de profesión byte a byte. En la foto de grupo comprueba que todos los píxeles fuera de la cara de Ponyo son idénticos. Si falta esa revisión en el historial local, la consola y el campo `comparison.skipped` indican que se omitió la comparación.
+
+El [informe de arte](art-report-1.6.2.json) de 1.6.2 registra cero píxeles modificados fuera de la cara de Ponyo en la foto y cero en la mitad de la hoja de Shamsa. El [informe de los sueños](report-dreams-1.6.2.json) recoge 48 hitos y 294 comprobaciones de pantalla. El [informe de la galería](report-gallery-1.6.2.json) incluye los desbloqueos, el desplazamiento de la lista y seis respuestas de práctica. Las tres pruebas se ejecutaron en Chromium con partidas simuladas.
+
 ## Escafandras de Nube y Ponyo en 1.6.1
 
 Ejecuta `node tests/art-check.cjs` para comprobar los dos retratos finales en Inicio y en la galería y las dos escenas de felicitación. La prueba restaura el cuarto logro de cada michi, comprueba los archivos WebP de 608 × 608 y verifica que el dibujo de 512 × 512 queda dentro del retrato, con margen transparente al aplicar un umbral de alfa de 128. El [informe de arte](art-report-1.6.1.json) registra estas medidas. En `tests/screenshots/` quedan las seis capturas para revisar visualmente que el cristal rodea ambas orejas.

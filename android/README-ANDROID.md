@@ -1,14 +1,14 @@
-# Miautemáticas 1.6.1 para Android
+# Miautemáticas 1.6.2 para Android
 
-La entrega para Play Console es el Android App Bundle firmado `Miautematicas-1.6.1.aab`. El APK universal derivado sirve para instalar y probar el juego en Android. La aplicación conserva `com.murillo.miautematicas` y usa `versionName="1.6.1"`, `versionCode="12"`, SDK mínimo 24 y SDK de destino y compilación 36. Requiere Android 7.0 o posterior con Android System WebView actualizado.
+La entrega para Play Console es el Android App Bundle firmado `Miautematicas-1.6.2.aab`. El APK universal derivado sirve para instalar y probar el juego en Android. La aplicación conserva `com.murillo.miautematicas` y usa `versionName="1.6.2"`, `versionCode="13"`, SDK mínimo 24 y SDK de destino y compilación 36. Requiere Android 7.0 o posterior con Android System WebView actualizado.
 
 ## Los sueños de la pandilla
 
-En el último paso de sus profesiones, las escafandras de Nube y Ponyo tienen espacio para cubrir las orejas. El cambio se ve tanto en el retrato de cada michi como en la ilustración de su logro.
+La versión 1.6.2 actualiza el aspecto de Ponyo en la colección, en la foto de la pandilla y en los cuatro pasos de su sueño de ser oceanógrafa. Cada paso incluye su propio retrato y una escena de felicitación. Se mantienen los requisitos de desbloqueo y las recompensas.
 
 Después de conocer a los doce gatitos se abren las profesiones. Las nuevas estrellas ayudan al compañero elegido. Cada michi tiene cuatro hitos y conserva su avance cuando se elige a otro. La aplicación incluye las ilustraciones y los sonidos para jugar sin conexión, sin permisos de red ni herramientas de seguimiento.
 
-La versión 1.6.1 conserva el certificado, el origen local del WebView y la clave `miautematicas.progress.v1`. Al actualizar desde 1.4.x, 1.5.0 o 1.6.0 por el mismo canal de instalación se conservan los gatos, las estrellas, el compañero, los ajustes y los avances de cada profesión. Las partidas de la antigua aplicación `com.miaumaticas.app`, usada hasta 1.3.3, siguen separadas.
+La versión 1.6.2 conserva el certificado, el origen local del WebView y la clave `miautematicas.progress.v1`. Al actualizar desde 1.4.x, 1.5.0, 1.6.0 o 1.6.1 por el mismo canal de instalación se conservan los gatos, las estrellas, el compañero, los ajustes y los avances de cada profesión. Las partidas de la antigua aplicación `com.miaumaticas.app`, usada hasta 1.3.3, siguen separadas.
 
 ## Compilar
 
@@ -21,13 +21,19 @@ chmod +x build-android.sh build-bundle.sh
 ./build-bundle.sh
 ```
 
-Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.6.1.aab`, junto con el APK universal derivado `dist/Miautematicas-1.6.1.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
+Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.6.2.aab`, junto con el APK universal derivado `dist/Miautematicas-1.6.2.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
 
-El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. Se reutiliza la clave de subida original recuperada en 1.4.0. El [recibo de 1.6.1](release-1.6.1.json) registra las comprobaciones y las huellas de ambos archivos. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
+El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. Se reutiliza la clave de subida original recuperada en 1.4.0. El [recibo de 1.6.2](release-1.6.2.json) registra las comprobaciones y las huellas de ambos archivos. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
 
 Antes de empaquetar, `python3 scripts/prepare-dreams.py --check` comprueba que el catálogo y las ilustraciones de los 48 hitos coinciden con los originales y que está incluida la foto de la pandilla. Si cambias el catálogo o el arte de las profesiones, ejecuta `python3 scripts/prepare-dreams.py` desde la raíz para sincronizar los recursos del juego.
 
 Para el APK, `verify-android.py` comprueba la identidad vigente, versión y SDK, el certificado, las firmas, la alineación y los recursos web incluidos, y escribe `dist/build-info.json`. Puede invocarse con `python3 verify-android.py`. La verificación del AAB queda registrada por `verify-bundle.py` en `dist/bundle-info.json`. Ambos scripts comprueban los archivos sin ejecutar la aplicación en Android.
+
+## Verificación de la entrega 1.6.2
+
+El AAB firmado ocupa 30.379.888 bytes y el APK universal derivado, 30.365.613 bytes. Se comprobaron la estructura del AAB, el certificado de subida original, las firmas v2 y v3 del APK, la alineación del ZIP y la actividad de arranque en DEX. Ambos paquetes contienen los mismos 166 recursos que la carpeta de origen y carecen de permisos. Respecto a 1.6.1 cambian el atlas compartido de Ponyo y Shamsa, la foto de la pandilla, los cuatro retratos y las cuatro escenas de Ponyo y el número de versión de la interfaz.
+
+En Chromium se cargaron los recursos extraídos de los APK 1.6.1 y 1.6.2 con el mismo origen local. Una partida de prueba conservó 160 estrellas, 59 rondas y los dos sueños completos. La felicitación pendiente de Ponyo se abrió tras actualizar la versión. También se comprobó la carga de la foto de la pandilla, del atlas de Ponyo y Shamsa, de los ocho dibujos de los hitos de Ponyo y de la última escena de Nube. La ejecución en un dispositivo Android y el envío a Play Console quedan fuera de esta prueba.
 
 ## Verificación de la entrega 1.6.1
 

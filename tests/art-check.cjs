@@ -5,6 +5,7 @@ const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const version=require('./version.cjs');
+const comparePonyo=require('./ponyo-art.cjs');
 const root=path.resolve(__dirname,'../web');
 const out=path.join(__dirname,'screenshots');
 fs.mkdirSync(out,{recursive:true});
@@ -18,7 +19,24 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
  const errors=[],badRequests=[];
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400)badRequests.push({url:r.url(),status:r.status()});});
- let fatal;let atlases;const layouts=[],helmets=[];
+ let fatal, atlases, family, comparison;
+ const layouts=[], milestones=[], expressions=[];
+ const capture = (element, name) => element.screenshot({path: path.join(out, `art-${name}-${version}.png`)});
+ async function restore(progress) {
+  await page.evaluate(progress => localStorage.setItem('miautematicas.progress.v1', JSON.stringify({
+   version: 1, sound: false, reduceMotion: true, ...progress
+  })), progress);
+  await page.reload();
+ }
+ async function checkPhoto(img, file, dimensions) {
+  assert.equal(await img.getAttribute('src'), file);
+  const actual = await img.evaluate(async img => {
+   await img.decode();
+   return [img.naturalWidth, img.naturalHeight];
+  });
+  assert.deepEqual(actual, dimensions);
+  return actual;
+ }
  async function fit(label){const bounds=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}));assert.ok(bounds.scrollWidth<=bounds.viewport+1,JSON.stringify(bounds));layouts.push({label,...bounds,ok:true});}
  async function home(){await page.locator('[data-action="back"]').click();if(await page.locator('[data-action="exit-confirm"]').count())await page.locator('[data-action="exit-confirm"]').click();}
  try{
@@ -54,29 +72,54 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   await home();await page.locator('[data-action="mode"][data-mode="mixed"]').click();await fit('Quiz 393x852');await page.screenshot({path:path.join(out,`art-quiz-393x852-${version}.png`),fullPage:true});
   for(const viewport of [{width:320,height:568},{width:740,height:360}]){await page.setViewportSize(viewport);await fit(`Quiz ${viewport.width}x${viewport.height}`);await page.screenshot({path:path.join(out,`art-quiz-${viewport.width}x${viewport.height}-${version}.png`),fullPage:true});await home();await page.locator('[data-action="mode"][data-mode="learn"]').click();await page.locator('[data-action="table"][data-table="10"]').click();await fit(`Learn ${viewport.width}x${viewport.height}`);await page.screenshot({path:path.join(out,`art-learn-${viewport.width}x${viewport.height}-${version}.png`),fullPage:true});await home();await page.locator('[data-action="mode"][data-mode="mixed"]').click();}
   await page.setViewportSize({width:393,height:852});
-  // An explicit fixture unlocks all twelve cats; the collection itself scrolls.
-  await page.evaluate(()=>localStorage.setItem('miautematicas.progress.v1',JSON.stringify({version:1,stars:112,rounds:30,selectedCat:'ponyo',sound:false,reduceMotion:true,tables:{}})));await page.reload();await page.locator('[data-action="start-dreams"]').click();
+  // Use real pre-dream states, including the legacy web save with Ponyo
+  // before Shamsa. Pause the actual greeting and blink at known frames.
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  for (const [id, stars] of [['ponyo', 70], ['shamsa', 88]]) {
+   await restore({stars, selectedCat: id, unlockedCats: [id], reduceMotion: false});
+   const hero = page.locator(`.hero-art .cat-art--${id}`);
+   await hero.waitFor({state: 'visible'});
+   const frames = await hero.locator('image').evaluateAll(nodes =>
+    nodes.map(img => [img.getAttribute('href'), img.x.baseVal.value, img.y.baseVal.value]));
+   assert.deepEqual(frames, [12, -284, -580].map(y => ['art/cats-duo.png', id === 'ponyo' ? 12 : -284, y]));
+   for (const pose of ['idle', 'blink', 'happy']) {
+    const opacity = await hero.evaluate((el, pose) => {
+     for (const animation of el.getAnimations({subtree: true})) {
+      animation.pause();
+      const blink = animation.animationName === 'plush-blink';
+      const progress = blink && pose === 'blink' ? .96 : pose === 'happy' ? .85 : 0;
+      animation.currentTime = animation.effect.getTiming().duration * progress;
+     }
+     return ['.cat-neutral', '.cat-eyelids', '.cat-greeting'].map(selector =>
+      Number(getComputedStyle(el.querySelector(selector)).opacity));
+    }, pose);
+    assert.deepEqual(opacity, {idle: [1,0,0], blink: [1,1,0], happy: [0,0,1]}[pose]);
+    await capture(hero, `${id}-${pose}`);
+    expressions.push({id, pose});
+   }
+  }
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await restore({stars: 112, selectedCat: 'ponyo'});
+  const photo = page.locator('.welcome-screen .family-portrait img');
+  family = await checkPhoto(photo, 'art/dreams/familia.webp', [1152, 768]);
+  await capture(photo, 'familia');
+  await page.locator('[data-action="start-dreams"]').click();
   assert.equal(await page.locator('[data-action="select-cat"]').count(),12);await page.locator('.cats-scroll').evaluate(el=>el.scrollTop=el.scrollHeight);await page.screenshot({path:path.join(out,`art-collection-fixture-${version}.png`),fullPage:true});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false);
-  for (const [id, folder] of [['gray', 'nube'], ['ponyo', 'ponyo']]) {
-   // Restoring a pending fourth milestone lets us inspect the scene, then
-   // its matching portrait on Home and in the scrolled collection.
-   await page.evaluate(id => {
-    const dreams = { started: true, stars: { [id]: 24 }, pending: { id, level: 4 } };
-    localStorage.setItem('miautematicas.progress.v1', JSON.stringify({
-     version: 1, stars: 136, selectedCat: id, sound: false, reduceMotion: true, dreams
-    }));
-   }, id);
-   await page.reload();
-   const base = `art/dreams/${folder}/4/`;
+  const goals = [0, 3, 8, 15, 24];
+  for (const [id, folder, level] of [['gray', 'nube', 4], ...[1,2,3,4].map(level => ['ponyo', 'ponyo', level])]) {
+   const name = level === 4 ? folder : `${folder}-${level}`;
+   const base = `art/dreams/${folder}/${level}/`;
+   const progress = n => ({stars: 112 + goals[n], selectedCat: id,
+    dreams: {started: true, stars: {[id]: goals[n]}, pending: n === level ? {id, level} : undefined}});
+   await restore(progress(level));
    const scene = page.locator('.achievement-screen .story-scene');
-   assert.equal(await scene.getAttribute('src'), base + 'escena.webp');
-   assert.deepEqual(await scene.evaluate(async img => {
-    await img.decode();
-    return [img.naturalWidth, img.naturalHeight];
-   }), [608, 608]);
-   await scene.screenshot({path: path.join(out, `art-${folder}-scene-${version}.png`)});
+   const dimensions = await checkPhoto(scene, base + 'escena.webp', [608, 608]);
+   await capture(scene, name + '-scene');
    await page.locator('[data-action="continue-dream"]').click();
+   // Each celebration except the last advances to the next portrait. Go
+   // back to the start of that step to capture the matching artwork.
+   if (level < 4) await restore(progress(level - 1));
    const portrait = page.locator('.hero-art .dream-cat');
    assert.equal(await portrait.locator('image').getAttribute('href'), base + 'michi.webp');
    const bounds = await portrait.evaluate(async el => {
@@ -98,15 +141,16 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
    });
    assert.deepEqual([bounds.width, bounds.height], [512, 512]);
    assert.ok(bounds.margin > 0 && bounds.visibleFraction > .15, JSON.stringify(bounds));
-   await portrait.screenshot({path: path.join(out, `art-${folder}-home-${version}.png`)});
+   await capture(portrait, name + '-home');
    await page.locator('.collection-banner').click();
    const card = page.locator(`.cat-card[data-cat="${id}"]`);
    assert.equal(await card.locator('image').getAttribute('href'), base + 'michi.webp');
-   await card.screenshot({path: path.join(out, `art-${folder}-card-${version}.png`)});
-   helmets.push({folder, portrait: bounds, scene: [608, 608]});
+   await capture(card, name + '-card');
+   milestones.push({folder, level, portrait: bounds, scene: dimensions});
   }
+  if (version === '1.6.2') comparison = await comparePonyo(page);
   assert.deepEqual(errors,[]);assert.deepEqual(badRequests,[]);
  }catch(e){fatal=String(e);}
- fs.writeFileSync(path.join(__dirname,`art-report-${version}.json`),JSON.stringify({date:new Date().toISOString(),appVersion:await page.evaluate(()=>window.MiauApp?.version),scope:'Chromium. Seven local PNG atlases and 36 cells. Fourth-stage WebP scenes, portraits and gallery cards for Nube and Ponyo. Portrait margins use an alpha threshold of 128.',atlases,helmets,layouts,errors,badRequests,ok:!fatal,fatal},null,2));
- await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal){console.error(fatal);process.exitCode=1;}else console.log('PASS: 7 local PNG atlases, 36 cells with visible artwork and transparency, portrait/compact/landscape screenshots, all 12 cats, no HTTP/runtime errors');
+ fs.writeFileSync(path.join(__dirname,`art-report-${version}.json`),JSON.stringify({date:new Date().toISOString(),appVersion:await page.evaluate(()=>window.MiauApp?.version),scope:'Chromium. Seven PNG atlases and 36 cells. Six expressions, group photo, four stages for Ponyo and Nube’s final helmet. Portrait margins use an alpha threshold of 128.',atlases,expressions,family,milestones,comparison,layouts,errors,badRequests,ok:!fatal,fatal},null,2));
+ await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal){console.error(fatal);process.exitCode=1;}else console.log('PASS: 7 atlases, 36 cells, 6 base expressions, family photo, 5 scenes and portraits, no HTTP/runtime errors');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

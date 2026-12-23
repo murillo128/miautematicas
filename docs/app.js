@@ -1,7 +1,7 @@
-/* Miautemáticas 1.6.1 — entirely local, with no external requests. */
+/* Miautemáticas 1.6.2 — entirely local, with no external requests. */
 (async () => {
   'use strict';
-  const VERSION = '1.6.1';
+  const VERSION = '1.6.2';
   // Included only in the web build, inside the game's private scope.
   // This is a hidden local test mode. It grants no server-side privileges.
   async function openDebugMode() {

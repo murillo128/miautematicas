@@ -1,38 +1,43 @@
 {
-  "version": "1.6.1",
-  "tag": "v1.6.1",
-  "filename": "Miautematicas-1.6.1.aab",
-  "size_bytes": 28138797,
-  "sha256": "65aade93e5cd07f9f49f480fef7641afaf0ef4ac9ccb2387ecb014056252bcb9",
+  "version": "1.6.2",
+  "tag": "v1.6.2",
+  "filename": "Miautematicas-1.6.2.aab",
+  "size_bytes": 30379888,
+  "sha256": "9e576db6322e83ee00f8e1e7c83846a4d66b702f35578093b50146992b1c65eb",
   "application_id": "com.murillo.miautematicas",
   "min_sdk_version": 24,
   "target_sdk_version": 36,
-  "release_notes": "Versión 1.6.1 · versionCode 12.\n\n¡Cascos a medida para Nube y Ponyo! Ahora el cristal deja sitio para sus orejas tanto en la Luna como bajo el mar. Verás el cambio en sus retratos y en las escenas «Huellas en la Luna» y «Una luz en el fondo».\n\nSe conservan tus estrellas, los michis que has descubierto y el progreso de cada sueño. Este Android App Bundle mantiene el identificador com.murillo.miautematicas y el certificado de subida original.",
+  "release_notes": "Versión 1.6.2 · versionCode 13.\n\n¡Ponyo estrena una mirada más dulce! Podrás verla en sus animaciones, en la foto de los doce gatitos y en las cuatro aventuras de su sueño de ser oceanógrafa.\n\nSe conservan tus estrellas, los michis que has descubierto y el progreso de cada sueño. Este Android App Bundle mantiene el identificador com.murillo.miautematicas y el certificado de subida original.",
   "parts": [
     {
       "size_bytes": 6000000,
-      "sha256": "43848c1cc2abea670ab3b0519a344e716fe6df7b7a3a76f51dd2179487a08929",
-      "blob_sha": "0c1377ad849d17825bf1602fbdbb77b9674a824c"
+      "sha256": "0af1b1dec120063f6ec02a2de73a33869cd1807874f1fa9bdf15fd82ef51c8cf",
+      "blob_sha": "e12fb5f8023df5a784b6fc008e18c3bb7f524098"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "7482383862eeed951e5b013e5f329713ae4df85b6f61a7ebe461c540d2968130",
-      "blob_sha": "f20321af4c106f780b4fa98737145ab44a45fa4e"
+      "sha256": "c090c0f118a694a8290a76beb767e065f2a08ad4af55845d987ff274fb2bd25a",
+      "blob_sha": "2085d0a72969da139a3ca58a9f6c2e4e8678e4c6"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "0b304791eb5c31713c86482838c66dedc056b8d4eae0d67c23575e279fbe10df",
-      "blob_sha": "abd2b0cf76b4b40d4a180337ee266ed7514b38cc"
+      "sha256": "942733ce7b54a1cefae455d9104cd1c3c6036e8731fed2c7ab5e2ec37911d8fb",
+      "blob_sha": "1491983392f03d7d09a28b4d3b14f32e4df6029f"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "d9efebe5ffdd099b847f4e8ed5b629756e0c1cddab34da74fd5177cd6cf63a7f",
-      "blob_sha": "983ca463d78965c5aded31160346ec48c4feae9c"
+      "sha256": "868735c0453fbfb708b50c44cd1563f245a61e810014a880142649d3a7d617a7",
+      "blob_sha": "352bd6e9161471493e53e33a7c2e481686685268"
     },
     {
-      "size_bytes": 4138797,
-      "sha256": "e93bf824aa1cde1a83a1c314d922bcfec00da8a2bde5e4a964d01eae77e0bc73",
-      "blob_sha": "f775b9c0934b5e1df518b31f1712e8705082a400"
+      "size_bytes": 6000000,
+      "sha256": "08896f1b3562b5e729381407a014b8ad703a63cb58f0caa47d2ae4d85dddcb59",
+      "blob_sha": "ef71a941ee7b362bfb66b6f4404793a03cb5c21f"
+    },
+    {
+      "size_bytes": 379888,
+      "sha256": "a69e291a159bfad94132c9d474ef010ad7287e5cbf691cc6708a2672bb74c5a2",
+      "blob_sha": "da9ae9d49d524ab68fec5c8407a012ce00be92d7"
     }
   ]
 }

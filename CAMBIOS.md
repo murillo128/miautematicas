@@ -1,5 +1,11 @@
 # Cambios de Miautemáticas
 
+## 1.6.2 · La nueva mirada de Ponyo
+
+Ponyo conserva su nariz chata y sus ojos color miel, ahora con una expresión más tranquila. La nueva carita aparece en el saludo, el parpadeo, el retrato en reposo y la foto de los doce gatitos. También se han renovado los cuatro retratos, las escenas y las tarjetas de su sueño «El océano de Ponyo». La escafandra sigue cubriendo las dos orejas.
+
+Android conserva el paquete `com.murillo.miautematicas` y la firma de subida original, con código de versión 13. La web actualiza las imágenes sin conexión. Se mantienen los gatos desbloqueados, las estrellas, el progreso de cada sueño y los ajustes.
+
 ## 1.6.1 · Dos cascos a medida
 
 Nube y Ponyo ya pueden llevar las orejas dentro de sus escafandras. El cristal se adapta a la forma de cada oreja en el retrato y en la escena del cuarto paso. Se actualizan también las láminas de la colección. Se conservan las partidas, los desbloqueos y las reglas de las estrellas.
