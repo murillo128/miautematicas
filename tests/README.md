@@ -1,5 +1,11 @@
 # Pruebas de Miautemáticas
 
+## Colección y migración en 1.5.0
+
+Ejecuta `node tests/progression-1.5.cjs` para comprobar los dos orígenes de almacenamiento en Chromium. La prueba parte de perfiles reales en cuanto al formato, con datos ficticios. Incluye la selección de un gatito anterior al cambio de umbral, el orden Shamsa y Ponyo, la conservación de Ponyo si aún falta Shamsa y el paso por umbrales sin repetir premios. No requiere un teléfono.
+
+La regresión de juego (`node tests/e2e.cjs`) abarca 180 preguntas. Las pruebas de galería son `node tests/gallery-1.3.cjs` y `node tests/gallery-footer-1.3.2.cjs`. Verifica también los gráficos con `node tests/art-check.cjs` y la política local con `node tests/privacy-1.4.1.cjs`. Los números en los nombres de los scripts indican en qué versión se introdujeron.
+
 Las comprobaciones funcionales utilizan Chromium y Playwright sobre los archivos web incluidos en la aplicación. Cada script inicia y cierra su propio servidor local; no es necesario publicar la aplicación. La instalación y el audio en un teléfono Android se verifican por separado.
 
 ## Privacidad offline de 1.4.1

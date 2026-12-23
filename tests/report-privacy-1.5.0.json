@@ -1,0 +1,640 @@
+{
+  "appVersion": "1.5.0",
+  "status": "passed",
+  "browser": "131.0.6778.0",
+  "sourceSha256": {
+    "web/app.js": "ac502090d2635806edc741fe8ebb0e2e9cf66c0f7d746ac47cf07c0bd849d4ef",
+    "web/styles.css": "74ccb41d341f8669efeca1fa488e69cc99729d0d58e200cc0fd297994d9007bc",
+    "web/index.html": "70dcf5aff53ce7b8602d76c841f8391df6788be57c6a6bc99ae52ef500296125",
+    "web/privacy.js": "dcf09fa779dd803d750e3360707a0732d61ccab3b432f41c5f608d6dcfb7a0b2"
+  },
+  "policy": {
+    "title": "Política de privacidad",
+    "updated": "23 de diciembre de 2026",
+    "sections": 6,
+    "paragraphs": 14,
+    "mocked": false
+  },
+  "scope": "Focused Chromium checks with the real local privacy policy: offline reading, fixed modal controls, focus/Back/Escape navigation, escaped text, persistence and one learning-timer lifecycle check. No full game regression or Android runtime execution.",
+  "timerFixture": "A temporary DOM button invokes the existing Settings click handler during learning; no such control was added to the product.",
+  "results": [
+    {
+      "name": "The complete real policy reads offline; only its body scrolls and Home still fits at four sizes",
+      "ok": true
+    },
+    {
+      "name": "Button, the Back handler via MiauApp.handleBack and Escape return one level to Settings with its focus and scroll restored",
+      "ok": true
+    },
+    {
+      "name": "Reading and closing the policy preserve stars, companion, tables and settings after reload",
+      "ok": true
+    },
+    {
+      "name": "Policy strings remain literal text, including HTML-like content and contact URLs",
+      "ok": true
+    },
+    {
+      "name": "Nested Privacy and Settings keep an existing learning timer paused until Settings closes",
+      "ok": true
+    },
+    {
+      "name": "Local loading has no missing resources, runtime errors or external requests",
+      "ok": true
+    }
+  ],
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "top": {
+        "viewport": [
+          320,
+          568
+        ],
+        "document": [
+          320,
+          568
+        ],
+        "windowScroll": [
+          0,
+          0
+        ],
+        "modal": {
+          "x": 12,
+          "y": 12,
+          "width": 296,
+          "height": 544,
+          "right": 308,
+          "bottom": 556
+        },
+        "header": {
+          "x": 12,
+          "y": 12,
+          "width": 296,
+          "height": 57,
+          "right": 308,
+          "bottom": 69
+        },
+        "footer": {
+          "x": 12,
+          "y": 477.8125,
+          "width": 296,
+          "height": 78.1875,
+          "right": 308,
+          "bottom": 556
+        },
+        "back": {
+          "x": 32,
+          "y": 490.8125,
+          "width": 256,
+          "height": 49.1875,
+          "right": 288,
+          "bottom": 540
+        },
+        "reader": {
+          "x": 12,
+          "y": 69,
+          "width": 296,
+          "height": 408.8125,
+          "right": 308,
+          "bottom": 477.8125
+        },
+        "readerScrollTop": 0,
+        "readerScrollHeight": 3198,
+        "readerClientHeight": 409,
+        "readerScrollWidth": 296,
+        "readerClientWidth": 296,
+        "modalScrollTop": 0,
+        "lastParagraph": {
+          "x": 32,
+          "y": 3137.359375,
+          "width": 256,
+          "height": 111.953125,
+          "right": 288,
+          "bottom": 3249.3125
+        },
+        "selectableText": "text",
+        "wrap": "anywhere"
+      },
+      "bottom": {
+        "viewport": [
+          320,
+          568
+        ],
+        "document": [
+          320,
+          568
+        ],
+        "windowScroll": [
+          0,
+          0
+        ],
+        "modal": {
+          "x": 12,
+          "y": 12,
+          "width": 296,
+          "height": 544,
+          "right": 308,
+          "bottom": 556
+        },
+        "header": {
+          "x": 12,
+          "y": 12,
+          "width": 296,
+          "height": 57,
+          "right": 308,
+          "bottom": 69
+        },
+        "footer": {
+          "x": 12,
+          "y": 477.8125,
+          "width": 296,
+          "height": 78.1875,
+          "right": 308,
+          "bottom": 556
+        },
+        "back": {
+          "x": 32,
+          "y": 490.8125,
+          "width": 256,
+          "height": 49.1875,
+          "right": 288,
+          "bottom": 540
+        },
+        "reader": {
+          "x": 12,
+          "y": 69,
+          "width": 296,
+          "height": 408.8125,
+          "right": 308,
+          "bottom": 477.8125
+        },
+        "readerScrollTop": 2789,
+        "readerScrollHeight": 3198,
+        "readerClientHeight": 409,
+        "readerScrollWidth": 296,
+        "readerClientWidth": 296,
+        "modalScrollTop": 0,
+        "lastParagraph": {
+          "x": 32,
+          "y": 348.359375,
+          "width": 256,
+          "height": 111.953125,
+          "right": 288,
+          "bottom": 460.3125
+        },
+        "selectableText": "text",
+        "wrap": "anywhere"
+      }
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "top": {
+        "viewport": [
+          393,
+          852
+        ],
+        "document": [
+          393,
+          852
+        ],
+        "windowScroll": [
+          0,
+          0
+        ],
+        "modal": {
+          "x": 12,
+          "y": 46,
+          "width": 369,
+          "height": 760,
+          "right": 381,
+          "bottom": 806
+        },
+        "header": {
+          "x": 12,
+          "y": 46,
+          "width": 369,
+          "height": 58.453125,
+          "right": 381,
+          "bottom": 104.453125
+        },
+        "footer": {
+          "x": 12,
+          "y": 727.8125,
+          "width": 369,
+          "height": 78.1875,
+          "right": 381,
+          "bottom": 806
+        },
+        "back": {
+          "x": 32,
+          "y": 740.8125,
+          "width": 329,
+          "height": 49.1875,
+          "right": 361,
+          "bottom": 790
+        },
+        "reader": {
+          "x": 12,
+          "y": 104.453125,
+          "width": 369,
+          "height": 623.359375,
+          "right": 381,
+          "bottom": 727.8125
+        },
+        "readerScrollTop": 0,
+        "readerScrollHeight": 2532,
+        "readerClientHeight": 623,
+        "readerScrollWidth": 369,
+        "readerClientWidth": 369,
+        "modalScrollTop": 0,
+        "lastParagraph": {
+          "x": 32,
+          "y": 2528.78125,
+          "width": 329,
+          "height": 89.5625,
+          "right": 361,
+          "bottom": 2618.34375
+        },
+        "selectableText": "text",
+        "wrap": "anywhere"
+      },
+      "bottom": {
+        "viewport": [
+          393,
+          852
+        ],
+        "document": [
+          393,
+          852
+        ],
+        "windowScroll": [
+          0,
+          0
+        ],
+        "modal": {
+          "x": 12,
+          "y": 46,
+          "width": 369,
+          "height": 760,
+          "right": 381,
+          "bottom": 806
+        },
+        "header": {
+          "x": 12,
+          "y": 46,
+          "width": 369,
+          "height": 58.453125,
+          "right": 381,
+          "bottom": 104.453125
+        },
+        "footer": {
+          "x": 12,
+          "y": 727.8125,
+          "width": 369,
+          "height": 78.1875,
+          "right": 381,
+          "bottom": 806
+        },
+        "back": {
+          "x": 32,
+          "y": 740.8125,
+          "width": 329,
+          "height": 49.1875,
+          "right": 361,
+          "bottom": 790
+        },
+        "reader": {
+          "x": 12,
+          "y": 104.453125,
+          "width": 369,
+          "height": 623.359375,
+          "right": 381,
+          "bottom": 727.8125
+        },
+        "readerScrollTop": 1909,
+        "readerScrollHeight": 2532,
+        "readerClientHeight": 623,
+        "readerScrollWidth": 369,
+        "readerClientWidth": 369,
+        "modalScrollTop": 0,
+        "lastParagraph": {
+          "x": 32,
+          "y": 619.78125,
+          "width": 329,
+          "height": 89.5625,
+          "right": 361,
+          "bottom": 709.34375
+        },
+        "selectableText": "text",
+        "wrap": "anywhere"
+      }
+    },
+    {
+      "viewport": [
+        740,
+        360
+      ],
+      "top": {
+        "viewport": [
+          740,
+          360
+        ],
+        "document": [
+          740,
+          360
+        ],
+        "windowScroll": [
+          0,
+          0
+        ],
+        "modal": {
+          "x": 50,
+          "y": 12,
+          "width": 640,
+          "height": 336,
+          "right": 690,
+          "bottom": 348
+        },
+        "header": {
+          "x": 50,
+          "y": 12,
+          "width": 640,
+          "height": 45,
+          "right": 690,
+          "bottom": 57
+        },
+        "footer": {
+          "x": 50,
+          "y": 287,
+          "width": 640,
+          "height": 61,
+          "right": 690,
+          "bottom": 348
+        },
+        "back": {
+          "x": 68,
+          "y": 296,
+          "width": 604,
+          "height": 44,
+          "right": 672,
+          "bottom": 340
+        },
+        "reader": {
+          "x": 50,
+          "y": 57,
+          "width": 640,
+          "height": 230,
+          "right": 690,
+          "bottom": 287
+        },
+        "readerScrollTop": 0,
+        "readerScrollHeight": 1647,
+        "readerClientHeight": 230,
+        "readerScrollWidth": 640,
+        "readerClientWidth": 640,
+        "modalScrollTop": 0,
+        "lastParagraph": {
+          "x": 68,
+          "y": 1624.484375,
+          "width": 604,
+          "height": 67.171875,
+          "right": 672,
+          "bottom": 1691.65625
+        },
+        "selectableText": "text",
+        "wrap": "anywhere"
+      },
+      "bottom": {
+        "viewport": [
+          740,
+          360
+        ],
+        "document": [
+          740,
+          360
+        ],
+        "windowScroll": [
+          0,
+          0
+        ],
+        "modal": {
+          "x": 50,
+          "y": 12,
+          "width": 640,
+          "height": 336,
+          "right": 690,
+          "bottom": 348
+        },
+        "header": {
+          "x": 50,
+          "y": 12,
+          "width": 640,
+          "height": 45,
+          "right": 690,
+          "bottom": 57
+        },
+        "footer": {
+          "x": 50,
+          "y": 287,
+          "width": 640,
+          "height": 61,
+          "right": 690,
+          "bottom": 348
+        },
+        "back": {
+          "x": 68,
+          "y": 296,
+          "width": 604,
+          "height": 44,
+          "right": 672,
+          "bottom": 340
+        },
+        "reader": {
+          "x": 50,
+          "y": 57,
+          "width": 640,
+          "height": 230,
+          "right": 690,
+          "bottom": 287
+        },
+        "readerScrollTop": 1417,
+        "readerScrollHeight": 1647,
+        "readerClientHeight": 230,
+        "readerScrollWidth": 640,
+        "readerClientWidth": 640,
+        "modalScrollTop": 0,
+        "lastParagraph": {
+          "x": 68,
+          "y": 207.484375,
+          "width": 604,
+          "height": 67.171875,
+          "right": 672,
+          "bottom": 274.65625
+        },
+        "selectableText": "text",
+        "wrap": "anywhere"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "top": {
+        "viewport": [
+          568,
+          320
+        ],
+        "document": [
+          568,
+          320
+        ],
+        "windowScroll": [
+          0,
+          0
+        ],
+        "modal": {
+          "x": 12,
+          "y": 12,
+          "width": 544,
+          "height": 296,
+          "right": 556,
+          "bottom": 308
+        },
+        "header": {
+          "x": 12,
+          "y": 12,
+          "width": 544,
+          "height": 45,
+          "right": 556,
+          "bottom": 57
+        },
+        "footer": {
+          "x": 12,
+          "y": 247,
+          "width": 544,
+          "height": 61,
+          "right": 556,
+          "bottom": 308
+        },
+        "back": {
+          "x": 30,
+          "y": 256,
+          "width": 508,
+          "height": 44,
+          "right": 538,
+          "bottom": 300
+        },
+        "reader": {
+          "x": 12,
+          "y": 57,
+          "width": 544,
+          "height": 190,
+          "right": 556,
+          "bottom": 247
+        },
+        "readerScrollTop": 0,
+        "readerScrollHeight": 1848,
+        "readerClientHeight": 190,
+        "readerScrollWidth": 544,
+        "readerClientWidth": 544,
+        "modalScrollTop": 0,
+        "lastParagraph": {
+          "x": 30,
+          "y": 1826,
+          "width": 508,
+          "height": 67.171875,
+          "right": 538,
+          "bottom": 1893.171875
+        },
+        "selectableText": "text",
+        "wrap": "anywhere"
+      },
+      "bottom": {
+        "viewport": [
+          568,
+          320
+        ],
+        "document": [
+          568,
+          320
+        ],
+        "windowScroll": [
+          0,
+          0
+        ],
+        "modal": {
+          "x": 12,
+          "y": 12,
+          "width": 544,
+          "height": 296,
+          "right": 556,
+          "bottom": 308
+        },
+        "header": {
+          "x": 12,
+          "y": 12,
+          "width": 544,
+          "height": 45,
+          "right": 556,
+          "bottom": 57
+        },
+        "footer": {
+          "x": 12,
+          "y": 247,
+          "width": 544,
+          "height": 61,
+          "right": 556,
+          "bottom": 308
+        },
+        "back": {
+          "x": 30,
+          "y": 256,
+          "width": 508,
+          "height": 44,
+          "right": 538,
+          "bottom": 300
+        },
+        "reader": {
+          "x": 12,
+          "y": 57,
+          "width": 544,
+          "height": 190,
+          "right": 556,
+          "bottom": 247
+        },
+        "readerScrollTop": 1658,
+        "readerScrollHeight": 1848,
+        "readerClientHeight": 190,
+        "readerScrollWidth": 544,
+        "readerClientWidth": 544,
+        "modalScrollTop": 0,
+        "lastParagraph": {
+          "x": 30,
+          "y": 168,
+          "width": 508,
+          "height": 67.171875,
+          "right": 538,
+          "bottom": 235.171875
+        },
+        "selectableText": "text",
+        "wrap": "anywhere"
+      }
+    }
+  ],
+  "screenshots": [
+    "privacy-1.5.0-393x852-top.png",
+    "privacy-1.5.0-393x852-bottom.png",
+    "privacy-1.5.0-568x320-bottom.png"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "externalRequests": []
+}

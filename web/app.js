@@ -1,7 +1,7 @@
-/* Miautemáticas 1.4.1 — entirely local, with no external requests. */
+/* Miautemáticas 1.5.0 — entirely local, with no external requests. */
 (() => {
   'use strict';
-  const VERSION = '1.4.1';
+  const VERSION = '1.5.0';
   const STORAGE_KEY = 'miautematicas.progress.v1';
   const TABLES = Object.freeze(Array.from({ length: 10 }, (_, i) => i + 1));
   const QUIZ_FACTORS = Object.freeze(TABLES.slice(1, -1));
@@ -15,12 +15,25 @@
     { id: 'calico', name: 'Chispa', stars: 18, note: 'Siempre quiere jugar' },
     { id: 'brown', name: 'Cacao', stars: 25, note: 'El rey de las cajas' },
     { id: 'black', name: 'Luna', stars: 32, note: 'Una pequeña pantera' },
-    { id: 'white', name: 'Copito', stars: 40, note: 'Un abrazo de nieve' },
-    { id: 'siamese', name: 'Canela', stars: 49, note: 'Curioso y cariñoso' },
-    { id: 'tabby', name: 'Pipa', stars: 60, note: 'Rayitas y travesuras' },
-    { id: 'ponyo', name: 'Ponyo', stars: 70, note: 'Persita de ojos dorados' },
-    { id: 'shamsa', name: 'Shamsa', stars: 82, note: 'Patitas de gigante' }
+    { id: 'white', name: 'Copito', stars: 42, note: 'Un abrazo de nieve' },
+    { id: 'siamese', name: 'Canela', stars: 54, note: 'Curioso y cariñoso' },
+    { id: 'tabby', name: 'Pipa', stars: 69, note: 'Rayitas y travesuras' },
+    { id: 'shamsa', name: 'Shamsa', stars: 88, note: 'Patitas de gigante' },
+    { id: 'ponyo', name: 'Ponyo', stars: 112, note: 'Persita de ojos dorados' }
   ]);
+  // Old saves only recorded stars. Android 1.4.x ended at Pipa, while the
+  // web edition already offered Ponyo before Shamsa. Use IDs, never slots.
+  const legacyCosts = Object.freeze({
+    ginger: 0, tuxedo: 3, gray: 7, cream: 12, calico: 18, brown: 25,
+    black: 32, white: 40, siamese: 49, tabby: 60,
+    ...(location.origin === 'https://appassets.androidplatform.net' ? {} : { ponyo: 70, shamsa: 82 })
+  });
+  function restoreCats(saved, stars) {
+    const owned = Array.isArray(saved.unlockedCats)
+      ? new Set(saved.unlockedCats)
+      : new Set(CATS.filter(cat => legacyCosts[cat.id] <= stars).map(cat => cat.id));
+    return CATS.filter(cat => owned.has(cat.id) || cat.stars <= stars).map(cat => cat.id);
+  }
   const app = document.getElementById('app');
   const overlay = document.getElementById('overlay');
   const live = document.getElementById('live');
@@ -49,7 +62,7 @@
   const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const boundedInt = (value, min, max, fallback = min) => Number.isInteger(value) && value >= min && value <= max ? value : fallback;
   function initialData() {
-    return { version: 1, stars: 0, selectedCat: 'ginger', sound: true, reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches, rounds: 0, tables: {} };
+    return { version: 1, stars: 0, unlockedCats: ['ginger'], selectedCat: 'ginger', sound: true, reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches, rounds: 0, tables: {} };
   }
   function readData() {
     const data = initialData();
@@ -60,7 +73,8 @@
       data.rounds = boundedInt(saved.rounds, 0, 1000000);
       data.sound = typeof saved.sound === 'boolean' ? saved.sound : true;
       data.reduceMotion = typeof saved.reduceMotion === 'boolean' ? saved.reduceMotion : data.reduceMotion;
-      if (CATS.some(cat => cat.id === saved.selectedCat && cat.stars <= data.stars)) data.selectedCat = saved.selectedCat;
+      data.unlockedCats = restoreCats(saved, data.stars);
+      if (data.unlockedCats.includes(saved.selectedCat)) data.selectedCat = saved.selectedCat;
       for (const table of TABLES) {
         const stat = saved.tables && saved.tables[table];
         if (stat && typeof stat === 'object') data.tables[table] = { learned: stat.learned === true, rounds: boundedInt(stat.rounds, 0, 1000000), best: boundedInt(stat.best, 0, 10) };
@@ -69,6 +83,8 @@
     return data;
   }
   let data = readData();
+  const isUnlocked = cat => data.unlockedCats.includes(cat.id);
+  const nextCat = () => CATS.find(cat => !isUnlocked(cat));
   const state = { screen: 'home', chooseMode: 'learn', session: null, modal: null, paused: document.hidden, frame: 0, timerStart: null, timerVersion: 0, remaining: THINK_MS, toastTimer: 0 };
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) { announce('El progreso no se ha podido guardar en este dispositivo.'); }
@@ -133,8 +149,8 @@
     startTimer();
   }
   function homeView() {
-    const next = CATS.find(item => item.stars > data.stars);
-    const unlocked = CATS.filter(item => item.stars <= data.stars).length;
+    const next = nextCat();
+    const unlocked = data.unlockedCats.length;
     const progress = next ? Math.min(100, data.stars / next.stars * 100) : 100;
     return `<main class="screen home-screen"><header class="topbar"><div class="brand"><span class="brand-mark">${icon('paw')}</span>miautemáticas</div><div class="header-actions"><button class="star-counter" data-action="cats" aria-label="Mis gatitos, ${data.stars} estrellas">${icon('star')}<span>${data.stars}</span></button><button class="round-btn" data-action="settings" aria-label="Ajustes">${icon('settings')}</button></div></header>
       <section class="hero"><div class="hero-copy"><p class="eyebrow">Tu ratito de mates</p><h1>Multiplica<br>la <em>diversión.</em></h1><p>Unos números, muchos gatitos.<br>Aprende jugando, a tu ritmo.</p></div><div class="hero-art" aria-hidden="true"><div class="hero-blob"></div><span class="floating-number float-a">2 × 3</span><span class="floating-number float-b"><img class="yarn-icon" src="art/yarn-coral.png" alt="" width="1254" height="1254" draggable="false"></span>${cat('wave')}</div></section>
@@ -288,10 +304,10 @@
     if (!s || s.completed) return;
     s.completed = true;
     s.earned = s.mode === 'learn' ? 1 : s.firstTry >= 8 ? 3 : s.firstTry >= 5 ? 2 : 1;
-    s.oldStars = data.stars;
     data.stars += s.earned;
     data.rounds++;
-    s.unlocked = CATS.filter(item => item.stars > s.oldStars && item.stars <= data.stars);
+    s.unlocked = CATS.filter(item => !isUnlocked(item) && item.stars <= data.stars);
+    data.unlockedCats.push(...s.unlocked.map(item => item.id));
     if (s.table) {
       const stats = data.tables[s.table] || { learned: false, rounds: 0, best: 0 };
       if (s.mode === 'learn') stats.learned = true;
@@ -306,14 +322,14 @@
   function resultsView() {
     const s = state.session;
     const learn = s.mode === 'learn';
-    const next = CATS.find(item => item.stars > data.stars);
+    const next = nextCat();
     return `<main class="screen results-screen">${header('¡Buen trabajo!')}<div class="result-art" aria-hidden="true">${cat('happy', s.unlocked[0]?.id || data.selectedCat)}</div><div class="earned-stars" aria-label="Has ganado ${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}">${Array.from({ length: s.earned }, () => icon('star')).join('')}</div><h1>${learn ? `¡La tabla del ${s.table}, aprendida!` : s.firstTry === 10 ? '¡Diez de diez, gatocrack!' : '¡Una ronda más, un gran miau!'}</h1><p class="result-description">${learn ? `Has recorrido la tabla del ${s.table} del principio al final. ¿La ponemos en práctica?` : `Has completado las 10 preguntas y acertado ${s.firstTry}. ${s.firstTry >= 8 ? '¡Tu práctica se nota!' : 'Cada intento te ha ayudado a aprender.'}`}<br>Has ganado <strong>${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}</strong>.</p><div class="result-reward">${s.unlocked.length ? `<strong>¡${s.unlocked.map(item => item.name).join(' y ')} se une a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.` : next ? `${icon('paw')} Te faltan <strong>${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'}</strong> para conocer a ${next.name}.` : '¡Toda la pandilla está contigo! Sigue jugando con tu favorito.'}</div><div class="result-buttons"><button class="primary" data-action="${learn ? 'practice-now' : 'again'}">${icon(learn ? 'target' : 'repeat')}${learn ? 'Practicar esta tabla' : '¡Otra ronda!'}</button>${s.unlocked.length ? `<button class="secondary" data-action="cats">${icon('paw')}Conocer a ${s.unlocked[0].name}</button>` : ''}<button class="secondary" data-action="home">${icon('home')}Volver al inicio</button></div></main>`;
   }
   function catsView() {
-    const unlockedCount = CATS.filter(item => item.stars <= data.stars).length;
+    const unlockedCount = data.unlockedCats.length;
     return `<main class="screen cats-screen"><div class="cats-header">${header('Tu pandilla')}<div class="gallery-heading"><h1>Un montón de miaus</h1><span class="collection-count" aria-label="${unlockedCount} de ${CATS.length} gatitos desbloqueados">${unlockedCount} / ${CATS.length}</span></div><p class="page-intro">Toca un gatito para elegir a tu compañero.</p></div>
       <section class="cats-scroll" tabindex="0" role="region" aria-label="Galería de ${CATS.length} gatitos"><div class="cat-grid">${CATS.map(item => {
-        const unlocked = item.stars <= data.stars;
+        const unlocked = isUnlocked(item);
         const selected = data.selectedCat === item.id;
         return `<button class="cat-card ${unlocked ? '' : 'locked'} ${selected ? 'selected' : ''}" data-action="select-cat" data-cat="${item.id}" aria-label="${item.name}, ${selected ? 'tu compañero actual' : unlocked ? 'elegir gatito' : `se desbloquea con ${item.stars} estrellas`}" aria-pressed="${selected}">${selected ? '<span class="selected-check" aria-hidden="true">✓</span>' : ''}<div aria-hidden="true">${cat(selected ? 'wave' : unlocked ? 'idle' : 'sleep', item.id)}</div><strong>${item.name}</strong>${unlocked ? `<span>${selected ? '¡Juego contigo!' : item.note}</span>` : `<span class="lock-chip">${icon('lock')}${item.stars} estrellas</span>`}</button>`;
       }).join('')}</div></section>
@@ -440,7 +456,7 @@
       case 'select-cat': {
         const item = CATS.find(entry => entry.id === button.dataset.cat);
         if (!item) break;
-        if (item.stars > data.stars) { CatSounds.play('tap'); toast(`Faltan ${item.stars - data.stars} ${item.stars - data.stars === 1 ? 'estrella' : 'estrellas'} para conocer a ${item.name}.`); }
+        if (!isUnlocked(item)) { CatSounds.play('tap'); toast(`Faltan ${item.stars - data.stars} ${item.stars - data.stars === 1 ? 'estrella' : 'estrellas'} para conocer a ${item.name}.`); }
         else {
           const scrollTop = app.querySelector('.cats-scroll')?.scrollTop || 0;
           const hadFocus = document.activeElement === button;

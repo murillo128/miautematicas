@@ -1,6 +1,12 @@
 # Cambios de Miautemáticas
 
-**Galería web y código fuente.** La pandilla crece a 12 con Ponyo, la persa blanca (70 estrellas), y Shamsa, el bebé maine coon (82 estrellas). Ponyo mantiene los ojos almendrados y luce una sonrisa discreta. Al parpadear solo se mueven los párpados. Las estrellas y el compañero elegido se conservan. Estos cambios son posteriores al paquete Android 1.4.1.
+## 1.5.0
+
+Shamsa y Ponyo completan la colección de doce gatitos en Android y en la web. Ponyo recupera el gesto serio de su primera versión publicada. Se mantienen los siete primeros umbrales. Para los cinco últimos hacen falta 42, 54, 69, 88 y 112 estrellas respectivamente. Las recompensas de las rondas se mantienen.
+
+La partida conserva cada gatito conseguido, incluso si cambia de posición. Las partidas de Android 1.4.x incluyen hasta Pipa. La web anterior también permitía desbloquear a Ponyo con 70 estrellas y a Shamsa con 82. Ambas ediciones conservan la selección, las estrellas, las tablas y las preferencias. La política de privacidad explica el guardado local de la colección.
+
+El AAB y el APK derivado usan el identificador `com.murillo.miautematicas`, el código 10 y el certificado de subida original. Se verificaron los paquetes y se probaron las dos rutas de migración en Chromium. No se ha ejecutado el APK en un dispositivo Android.
 
 ## 1.4.1
 

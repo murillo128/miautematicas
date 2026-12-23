@@ -105,7 +105,7 @@ const server = http.createServer((req, res) => {
         assert.ok(top.modal.x >= 0 && top.modal.y >= 0 && top.modal.right <= width && top.modal.bottom <= height);
         assert.ok(top.back.y >= 0 && top.back.bottom <= height);
         assert.equal(top.selectableText, 'text'); assert.equal(top.wrap, 'anywhere');
-        if (width === 393) await shot('privacy-1.4.1-393x852-top.png');
+        if (width === 393) await shot('privacy-1.5.0-393x852-top.png');
         await page.locator('.privacy-content').evaluate(el => { el.scrollTop = el.scrollHeight; });
         await page.evaluate(() => window.scrollBy(0, 5000));
         const bottom = await geometry();
@@ -115,7 +115,7 @@ const server = http.createServer((req, res) => {
         for (const part of ['header', 'footer', 'back']) assert.deepEqual(bottom[part], top[part]);
         assert.ok(bottom.lastParagraph.bottom <= bottom.reader.bottom + 1, 'The final contact paragraph must be reachable');
         assert.equal(requests.length, requestCount, 'Opening, reading and scrolling must not fetch anything');
-        if (width === 393 || width === 568) await shot(`privacy-1.4.1-${width}x${height}-bottom.png`);
+        if (width === 393 || width === 568) await shot(`privacy-1.5.0-${width}x${height}-bottom.png`);
         layouts.push({ viewport: [width, height], top, bottom });
         await action(page, 'privacy-back').click();
         assert.equal(await action(page, 'privacy').count(), 1);
@@ -160,9 +160,9 @@ const server = http.createServer((req, res) => {
       assert.deepEqual(await stored(page), fixture);
       await page.reload();
       assert.deepEqual(await stored(page), fixture);
-      assert.equal(await page.evaluate(() => window.MiauApp.version), '1.4.1');
+      assert.equal(await page.evaluate(() => window.MiauApp.version), '1.5.0');
       await page.locator('.collection-banner').click();
-      assert.equal(await page.locator('.cat-card').count(), 10);
+      assert.equal(await page.locator('.cat-card').count(), 12);
       assert.equal(await page.locator('[data-cat="siamese"]').getAttribute('aria-pressed'), 'true');
     });
     await check('Policy strings remain literal text, including HTML-like content and contact URLs', async () => {
@@ -209,15 +209,15 @@ const server = http.createServer((req, res) => {
     });
   } catch (error) {
     fatal = String(error); console.error(error);
-    await shot('privacy-1.4.1-failure.png');
+    await shot('privacy-1.5.0-failure.png');
   }
   const report = {
-    appVersion: '1.4.1', status: fatal ? 'failed' : 'passed', browser: browser.version(), sourceSha256, policy: policySummary,
+    appVersion: '1.5.0', status: fatal ? 'failed' : 'passed', browser: browser.version(), sourceSha256, policy: policySummary,
     scope: 'Focused Chromium checks with the real local privacy policy: offline reading, fixed modal controls, focus/Back/Escape navigation, escaped text, persistence and one learning-timer lifecycle check. No full game regression or Android runtime execution.',
     timerFixture: 'A temporary DOM button invokes the existing Settings click handler during learning; no such control was added to the product.',
     results, layouts, screenshots, errors, badResponses, externalRequests: requests.filter(url => !url.startsWith(origin + '/')), fatal
   };
-  fs.writeFileSync(path.join(__dirname, 'report-privacy-1.4.1.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'report-privacy-1.5.0.json'), JSON.stringify(report, null, 2) + '\n');
   await browser.close(); await new Promise(resolve => server.close(resolve));
   if (fatal) process.exitCode = 1;
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

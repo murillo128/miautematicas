@@ -1,8 +1,8 @@
-# Android: Miautemáticas 1.4.1
+# Android: Miautemáticas 1.5.0
 
-La entrega principal es `Miautematicas-1.4.1.aab`, un Android App Bundle firmado para Play Console; el APK se genera para validación local. La configuración es `applicationId="com.murillo.miautematicas"`, `versionName="1.4.1"`, `versionCode="9"`, `minSdkVersion="24"`, `targetSdkVersion="36"` y compilación con la plataforma Android 36. La aplicación necesita Android 7.0 o posterior y Android System WebView actualizado; incluye interfaz, ilustraciones y sonidos locales, sin permisos de red, analítica ni SDK externos.
+La entrega principal es `Miautematicas-1.5.0.aab`, un Android App Bundle firmado para Play Console; el APK se genera para validación local. La configuración es `applicationId="com.murillo.miautematicas"`, `versionName="1.5.0"`, `versionCode="10"`, `minSdkVersion="24"`, `targetSdkVersion="36"` y compilación con la plataforma Android 36. La aplicación necesita Android 7.0 o posterior y Android System WebView actualizado; incluye interfaz, ilustraciones y sonidos locales, sin permisos de red, analítica ni SDK externos.
 
-Desde 1.4.0 se utiliza `com.murillo.miautematicas`, por petición expresa del usuario. La versión 1.4.1 conserva esa identidad, el certificado original, el origen local del WebView y el almacenamiento, por lo que puede actualizar 1.4.0 sin borrar su progreso. La identidad anterior `com.miaumaticas.app`, utilizada hasta 1.3.3, permanece separada y sus datos no se trasladan automáticamente. La novedad de 1.4.1 es el lector local de privacidad en Ajustes.
+Desde 1.4.0 se utiliza `com.murillo.miautematicas`, por petición expresa del usuario. La versión 1.5.0 conserva esa identidad, el certificado original, el origen local del WebView y el almacenamiento, por lo que puede actualizar 1.4.0 y 1.4.1 sin borrar su progreso. La identidad anterior `com.miaumaticas.app`, utilizada hasta 1.3.3, permanece separada y sus datos no se trasladan automáticamente. Se conserva el lector de privacidad. Al leer una partida anterior se recuperan los gatitos de la colección de diez según los umbrales antiguos. La próxima escritura guarda sus identificadores en `unlockedCats` dentro de `miautematicas.progress.v1`.
 
 ## Compilar
 
@@ -15,13 +15,13 @@ chmod +x build-android.sh build-bundle.sh
 ./build-bundle.sh
 ```
 
-Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.4.1.aab`, junto con el APK universal derivado `dist/Miautematicas-1.4.1.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
+Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.5.0.aab`, junto con el APK universal derivado `dist/Miautematicas-1.5.0.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
 
-El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. La clave original recuperada en 1.4.0 se reutiliza en esta entrega; el [recibo versionado de 1.4.1](release-1.4.1.json) conserva la evidencia. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
+El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. La clave original recuperada en 1.4.0 se reutiliza en esta entrega; el [recibo versionado de 1.5.0](release-1.5.0.json) conserva la evidencia. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
 
 Para el APK, `verify-android.py` comprueba la identidad vigente, versión y SDK, el certificado, las firmas, la alineación y los recursos web incluidos, y escribe `dist/build-info.json`. Puede invocarse con `python3 verify-android.py`; no ejecuta la aplicación en Android. `verify-bundle.py` registra la comprobación del AAB en `dist/bundle-info.json`.
 
-La compilación de 1.4.1 terminó correctamente: bundletool validó la estructura del AAB y `jarsigner` verificó estrictamente su firma. Se confirmó el certificado original, la identidad, los SDK y la coincidencia exacta de los 17 recursos web. El APK derivado superó la comprobación de firma, alineación y presencia de la actividad de arranque en DEX. El AAB ocupa 16.137.416 bytes y su SHA-256 es `4bf3ed7dd2553418ab85813d445ed5e2709b86a3f7c997ea798840e25a08d391`. No se ha ejecutado esta versión en Android ni se ha enviado a Play Console.
+La compilación de 1.5.0 terminó correctamente: bundletool validó la estructura del AAB y `jarsigner` verificó estrictamente su firma. Se confirmó el certificado original, la identidad, los SDK y la coincidencia exacta de los 18 recursos web. El APK derivado superó la comprobación de firma, alineación y presencia de la actividad de arranque en DEX. El AAB ocupa 16.877.944 bytes y su SHA-256 es `6abff9923a69e48556a9a90d6a5f568ae2f608295dd79ccc843e451a866e2c46`. No se ha ejecutado esta versión en Android ni se ha enviado a Play Console.
 
 ## Política de privacidad incluida
 

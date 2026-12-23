@@ -1,28 +1,28 @@
 {
-  "version": "1.4.1",
-  "tag": "v1.4.1",
-  "filename": "Miautematicas-1.4.1.aab",
-  "size_bytes": 16137416,
-  "sha256": "4bf3ed7dd2553418ab85813d445ed5e2709b86a3f7c997ea798840e25a08d391",
+  "version": "1.5.0",
+  "tag": "v1.5.0",
+  "filename": "Miautematicas-1.5.0.aab",
+  "size_bytes": 16877944,
+  "sha256": "6abff9923a69e48556a9a90d6a5f568ae2f608295dd79ccc843e451a866e2c46",
   "application_id": "com.murillo.miautematicas",
   "min_sdk_version": 24,
   "target_sdk_version": 36,
-  "release_notes": "Versión 1.4.1 · versionCode 9.\n\nSe añade Ajustes → Política de privacidad, con el texto completo incluido en la aplicación y disponible sin conexión. Solo se desplaza el texto; el título y Volver a Ajustes permanecen visibles. Atrás y Escape regresan a Ajustes sin perder el progreso.\n\nPolítica pública para Play Console: https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md\n\nExplica el almacenamiento local, el borrado del progreso, las preferencias y el canal de consultas. La aplicación conserva su identificador, la firma original y los datos de 1.4.0, sin añadir permisos ni conexiones de red.\n\nVerificados los seis grupos de pruebas web de privacidad en cuatro tamaños, el AAB firmado y el APK derivado. No se ha ejecutado esta versión en un dispositivo Android ni enviado a Play Console.",
+  "release_notes": "Versión 1.5.0 · versionCode 10.\n\n¡Shamsa y Ponyo se unen a la pandilla! Ahora hay 12 gatitos. Los primeros siete llegan como antes. Los últimos necesitan un poco más de práctica y Ponyo es la última en aparecer.\n\nAl actualizar mantienes tus estrellas, los gatitos que ya habías conseguido y tu compañero elegido. Las rondas siguen dando de una a tres estrellas.\n\nEl archivo AAB está firmado para Play Console. Se han verificado el certificado original y los recursos de ambos paquetes. Las pruebas de juego y migración se hicieron en Chromium.",
   "parts": [
     {
-      "blob_sha": "020e91844cccec3a74010e7f9feae8cf871bf32e",
       "size_bytes": 6000000,
-      "sha256": "72709308899932a0b3c35e1edf92c181506efac90d94d4d55bbbd594251d1db8"
+      "sha256": "32d8e47925976cf57b4d0c0e316ebac8e39740b03e23001045607514f497daca",
+      "blob_sha": "1fd819ed2a0dcec90eb22d5534fe3b825583d001"
     },
     {
-      "blob_sha": "080d6ee0e11f6a158370e6c70dab0e2840a9c2b2",
       "size_bytes": 6000000,
-      "sha256": "3970fcbd64dd6d2d32d2acf7da308e371035e6b7d8e84053b48011e62b26b020"
+      "sha256": "864e48b3bd2a9bd2084a4b727b5c5e108d219bc966d035bc60cbe176924163bc",
+      "blob_sha": "2eb58cec5dbe3739ea50b716959172b0ef947aa0"
     },
     {
-      "blob_sha": "b3b30324bb8bb4833ab29aca898edebe4a58c0ef",
-      "size_bytes": 4137416,
-      "sha256": "52d61e51b549c53d4ad0ab0d88b6763da89e5806054175bf63041684cbf06bb8"
+      "size_bytes": 4877944,
+      "sha256": "8ce1916ec682bc9ca6cc7d30cd8d317632a598cdff1a7ea7bad941664b8cecb1",
+      "blob_sha": "c773ca0d8aa16f52837e8c28d44b2e69046b0abf"
     }
   ]
 }

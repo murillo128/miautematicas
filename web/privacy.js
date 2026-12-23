@@ -3,7 +3,7 @@ window.MiauPrivacy = Object.freeze({
   "title": "Política de privacidad",
   "appName": "Miautemáticas",
   "packageName": "com.murillo.miautematicas",
-  "updated": "22 de diciembre de 2026",
+  "updated": "23 de diciembre de 2026",
   "publicUrl": "https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md",
   "summary": "Miautemáticas funciona sin conexión. El progreso se guarda en tu dispositivo y no se envía al desarrollador ni a terceros.",
   "sections": [
@@ -17,7 +17,7 @@ window.MiauPrivacy = Object.freeze({
     {
       "title": "Qué se guarda en el dispositivo",
       "paragraphs": [
-        "Miautemáticas guarda las estrellas conseguidas, el gatito elegido, las rondas completadas y el progreso de cada tabla: si se ha aprendido, cuántas rondas se han completado y el mejor resultado. También guarda las preferencias de sonido y movimiento reducido. Las estrellas determinan qué gatitos están desbloqueados.",
+        "Miautemáticas guarda las estrellas conseguidas, los gatitos desbloqueados, el gatito elegido, las rondas completadas y el progreso de cada tabla: si se ha aprendido, cuántas rondas se han completado y el mejor resultado. También guarda las preferencias de sonido y movimiento reducido. Si cambia el número de estrellas necesario para desbloquear un gatito, conservas los que ya has conseguido.",
         "Estos datos se utilizan únicamente para conservar el progreso y las preferencias entre sesiones. Se almacenan en el espacio local de la aplicación, protegido por los controles de acceso de Android. No existe una cuenta online ni un servidor del juego que reciba o sincronice este progreso."
       ]
     },
@@ -31,7 +31,7 @@ window.MiauPrivacy = Object.freeze({
     {
       "title": "Conservación y borrado",
       "paragraphs": [
-        "El progreso y las preferencias permanecen guardados localmente mientras conserves los datos de la aplicación. Para empezar de nuevo, abre Ajustes dentro de Miautemáticas, pulsa Borrar el progreso y confirma. Esto restablece las estrellas, el gatito elegido, el historial de tablas y rondas y las preferencias a sus valores iniciales.",
+        "El progreso y las preferencias permanecen guardados localmente mientras conserves los datos de la aplicación. Para empezar de nuevo, abre Ajustes dentro de Miautemáticas, pulsa Borrar el progreso y confirma. Esto restablece las estrellas, los gatitos desbloqueados, el gatito elegido, el historial de tablas y rondas y las preferencias a sus valores iniciales.",
         "También puedes eliminar los datos locales desde Ajustes de Android, Aplicaciones, Miautemáticas, Almacenamiento, Borrar datos o Borrar almacenamiento, o desinstalar la aplicación. Los nombres de las opciones pueden variar según el teléfono. Borrar solo la caché no equivale a borrar el progreso.",
         "El desarrollador no dispone de una copia remota del progreso y no puede recuperarlo ni borrarlo a distancia. No hay cuentas de usuario que deban eliminarse."
       ]

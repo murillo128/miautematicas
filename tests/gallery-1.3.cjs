@@ -8,7 +8,7 @@ const web=path.resolve(__dirname,'../web');
 const out=path.join(__dirname,'screenshots');fs.mkdirSync(out,{recursive:true});
 const key='miautematicas.progress.v1';
 const oldCats=['ginger','tuxedo','gray','cream','calico','brown'];
-const additions=[{id:'black',name:'Luna',stars:32},{id:'white',name:'Copito',stars:40},{id:'siamese',name:'Canela',stars:49},{id:'tabby',name:'Pipa',stars:60},{id:'ponyo',name:'Ponyo',stars:70},{id:'shamsa',name:'Shamsa',stars:82}];
+const additions=[{id:'black',name:'Luna',stars:32},{id:'white',name:'Copito',stars:42},{id:'siamese',name:'Canela',stars:54},{id:'tabby',name:'Pipa',stars:69},{id:'shamsa',name:'Shamsa',stars:88},{id:'ponyo',name:'Ponyo',stars:112}];
 const ids=[...oldCats,...additions.map(x=>x.id)];
 const baseFixture={version:1,stars:25,selectedCat:'brown',sound:false,reduceMotion:true,rounds:9,tables:{'2':{learned:true,rounds:2,best:8},'7':{learned:false,rounds:1,best:5}}};
 const sizes=[[320,568],[393,852],[740,360],[568,320],[768,1024],[1024,768]];
@@ -36,7 +36,8 @@ const server=http.createServer((req,res)=>{
  const data=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
  const card=id=>page.locator(`[data-action="select-cat"][data-cat="${id}"]`);
  async function seed(stars,selectedCat='brown') {
-   const fixture={...baseFixture,stars,selectedCat};
+   const unlockedCats=[...oldCats,...additions.filter(c=>c.stars<=stars).map(c=>c.id)];
+   const fixture={...baseFixture,stars,selectedCat,unlockedCats};
    await page.evaluate(({key,fixture})=>localStorage.setItem(key,JSON.stringify(fixture)),{key,fixture});await page.reload();
    await page.evaluate(()=>document.fonts.ready);return fixture;
  }
@@ -84,8 +85,8 @@ const server=http.createServer((req,res)=>{
    await card('black').click();assert.equal((await data()).selectedCat,'black');await home();
   });
   if(!layoutOnly) await check('All twelve cards render their own artwork and the extra atlases decode',async()=>{
-   await seed(82,'ginger');await gallery();
-   assert.deepEqual(await page.evaluate(()=>Array.from(CatArt.variants)),ids);
+   await seed(112,'ginger');await gallery();
+   assert.deepEqual(await page.evaluate(()=>Array.from(CatArt.variants).sort()),[...ids].sort());
    for(const id of ids){assert.equal(await card(id).locator(`.cat-art--${id}`).count(),1);assert.ok(await card(id).locator('image').count()>0);}
    const crops=await page.locator('.cat-card').evaluateAll(ns=>ns.filter(n=>['black','white','siamese','tabby'].includes(n.dataset.cat)).map(n=>{
      const im=n.querySelector('image');return {id:n.dataset.cat,href:im.getAttribute('href'),x:im.getAttribute('x'),y:im.getAttribute('y')};
@@ -110,7 +111,7 @@ const server=http.createServer((req,res)=>{
   });
   await check('Only the gallery grid scrolls; header/footer stay fixed and the last cat remains selectable',async()=>{
    for(const [width,height] of sizes){
-    await page.setViewportSize({width,height});await seed(82,'ginger');await gallery();
+    await page.setViewportSize({width,height});await seed(112,'ginger');await gallery();
     const top=await bounds();assert.ok(top.docHeight<=height+1&&top.docWidth<=width+1);assert.equal(top.windowY,0);assert.ok(top.header.top>=-1&&top.footer.bottom<=height+1);assert.ok(top.scroll.top>=top.header.bottom-1&&top.scroll.bottom<=top.footer.top+1);assert.ok(top.clientHeight>70);
     await shot(`v1.3-gallery-${width}x${height}-top.png`);
     await page.locator('.cats-scroll').hover();await page.mouse.wheel(0,5000);
@@ -120,11 +121,11 @@ const server=http.createServer((req,res)=>{
     for(const section of ['header','footer'])for(const dim of ['top','bottom','left','right'])assert.ok(Math.abs(bottom[section][dim]-top[section][dim])<1,`${section} moved at ${width}x${height}`);
     assert.equal(bottom.windowY,0);assert.ok(bottom.docHeight<=height+1);
     if(top.scrollHeight>top.clientHeight+1){assert.ok(bottom.scrollTop>0);assert.ok(bottom.grid.top<top.grid.top);}
-    const last=await card('shamsa').boundingBox();assert.ok(last.y>=bottom.scroll.top-1&&last.y+last.height<=bottom.scroll.bottom+1,'Last card must fit completely in the scrolling region');
-    assert.ok(await card('shamsa').evaluate(el=>{const r=el.getBoundingClientRect(),at=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return at===el||el.contains(at);}));
-    await page.mouse.click(last.x+last.width/2,last.y+last.height/2);assert.equal((await data()).selectedCat,'shamsa');const selected=await bounds();
+    const last=await card('ponyo').boundingBox();assert.ok(last.y>=bottom.scroll.top-1&&last.y+last.height<=bottom.scroll.bottom+1,'Last card must fit completely in the scrolling region');
+    assert.ok(await card('ponyo').evaluate(el=>{const r=el.getBoundingClientRect(),at=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return at===el||el.contains(at);}));
+    await page.mouse.click(last.x+last.width/2,last.y+last.height/2);assert.equal((await data()).selectedCat,'ponyo');const selected=await bounds();
     assert.ok(Math.abs(selected.scrollTop-bottom.scrollTop)<4,'Selecting a bottom card must preserve gallery scroll');
-    assert.equal(await page.evaluate(()=>document.activeElement?.dataset.cat),'shamsa');
+    assert.equal(await page.evaluate(()=>document.activeElement?.dataset.cat),'ponyo');
     await shot(`v1.3-gallery-${width}x${height}-bottom.png`);layouts.push({width,height,top,bottom,selectedScrollTop:selected.scrollTop});
    }
   });
@@ -139,7 +140,7 @@ const server=http.createServer((req,res)=>{
    await page.setViewportSize({width:393,height:852});await shot('v1.3-home-all-cats.png');
   });
   if(!layoutOnly) await check('Six quiz answers preserve ranges, outcomes and automatic advance on success and manual advance after errors',async()=>{
-   await seed(60,'tabby');
+   await seed(69,'tabby');
    for(const mode of ['single','mixed','divide']){
     await page.locator(`[data-action="mode"][data-mode="${mode}"]`).click();if(mode==='single')await page.locator('[data-action="table"][data-table="10"]').click();
     for(const correct of [true,false]){
@@ -166,7 +167,7 @@ const server=http.createServer((req,res)=>{
   });
   await check('No missing resources, browser runtime errors or external requests',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(badResponses,[]);assert.ok(requests.every(url=>url.startsWith(origin+'/')));});
  }catch(e){fatal=String(e);console.error(e);}
- const report={date:new Date().toISOString(),stage:layoutOnly?'pre-art layout and progress':'final targeted regression',appVersion:await page.evaluate(()=>window.MiauApp?.version),browser:browser.version(),scope:layoutOnly?'Pre-art layout and saved-progress QA only; new artwork and quiz regression deliberately deferred. Chromium/local HTTP only.':'Targeted web QA for 1.3: twelve-cat catalogue, old progress fixture, six unlock thresholds, one natural Learn reward, decoded new artwork, isolated gallery scrolling, six quiz responses. Chromium/local HTTP only; no native Android execution or full 180-question repeat.',fixtures:'Saved-progress fixtures use the existing version1 storage key and explicit stars25,31/32,39/40,48/49,59/60,69/70,81/82. These are test states, not earned user progress.',results,quizAnswers,realTiming:timing,atlases:atlasEvidence,layouts,errors,badResponses,externalRequests:requests.filter(u=>!u.startsWith(origin+'/')),screenshots,fatal};
- const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,layoutOnly?'report-gallery-layout-1.3.0.json':'report-web-1.3.0.json'),json);if(!layoutOnly)fs.writeFileSync(path.join(__dirname,'report.json'),json);
+ const report={date:new Date().toISOString(),stage:layoutOnly?'pre-art layout and progress':'final targeted regression',appVersion:await page.evaluate(()=>window.MiauApp?.version),browser:browser.version(),scope:layoutOnly?'Pre-art layout and saved-progress QA only; new artwork and quiz regression deliberately deferred. Chromium/local HTTP only.':'Targeted web QA for 1.3: twelve-cat catalogue, old progress fixture, six unlock thresholds, one natural Learn reward, decoded new artwork, isolated gallery scrolling, six quiz responses. Chromium/local HTTP only; no native Android execution or full 180-question repeat.',fixtures:'Saved-progress fixtures use the existing version1 storage key and explicit stars25,31/32,41/42,53/54,68/69,87/88,111/112. These are test states, not earned user progress.',results,quizAnswers,realTiming:timing,atlases:atlasEvidence,layouts,errors,badResponses,externalRequests:requests.filter(u=>!u.startsWith(origin+'/')),screenshots,fatal};
+ const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,layoutOnly?'report-gallery-layout-1.5.0.json':'report-gallery-1.5.0.json'),json);
  await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal)process.exitCode=1;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

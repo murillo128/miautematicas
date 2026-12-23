@@ -11,7 +11,7 @@ const web = path.join(repo, 'web');
 const out = path.join(__dirname, 'screenshots');
 fs.mkdirSync(out, { recursive: true });
 const key = 'miautematicas.progress.v1';
-const fixture = { version: 1, stars: 82, selectedCat: 'ginger', sound: false, reduceMotion: true, rounds: 9, tables: { '2': { learned: true, rounds: 2, best: 8 } } };
+const fixture = { version: 1, stars: 112, unlockedCats: ['ginger','tuxedo','gray','cream','calico','brown','black','white','siamese','tabby','shamsa','ponyo'], selectedCat: 'ginger', sound: false, reduceMotion: true, rounds: 9, tables: { '2': { learned: true, rounds: 2, best: 8 } } };
 const sizes = [[320, 568], [360, 780], [390, 844], [393, 852], [568, 320], [740, 360], [768, 1024], [1024, 768]];
 const results = [], layouts = [], homeLayouts = [], animationEvidence = [], screenshots = [], errors = [], badResponses = [], requests = [];
 const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png' };
@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
   page.on('response', response => { if (response.status() >= 400) badResponses.push({ url: response.url(), status: response.status() }); });
   page.on('request', request => requests.push(request.url()));
   const action = name => page.locator(`[data-action="${name}"]`).first();
-  const lastCard = () => page.locator('[data-action="select-cat"][data-cat="shamsa"]');
+  const lastCard = () => page.locator('[data-action="select-cat"][data-cat="ponyo"]');
 
   async function check(name, run) {
     try { await run(); results.push({ name, ok: true }); console.log(`PASS ${name}`); }
@@ -120,7 +120,7 @@ const server = http.createServer((req, res) => {
     assert.ok(Math.abs(selected.scrollTop - scrollAtClick) < 0.1, `Selecting the last cat must preserve the scroll at click entry, ${width}x${height}: click ${scrollAtClick}, after ${selected.scrollTop}`);
     assert.ok(Math.abs(selected.grid.height - bottom.grid.height) < 0.1, 'Selecting a cat must preserve the grid height');
     const stored = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
-    assert.deepEqual(stored, { ...fixture, selectedCat: 'shamsa' }, 'Selecting a cat may only change the selected companion');
+    assert.deepEqual(stored, { ...fixture, selectedCat: 'ponyo' }, 'Selecting a cat may only change the selected companion');
     await shot(`gallery-footer-1.3.2-${width}x${height}-safe${safeBottom}.png`);
     return top;
   }
@@ -142,7 +142,7 @@ const server = http.createServer((req, res) => {
     await seed(width, height);
     await page.evaluate(({ key, stars, reduceMotion }) => {
       const progress = JSON.parse(localStorage.getItem(key));
-      progress.stars = stars; progress.reduceMotion = reduceMotion;
+      delete progress.unlockedCats; progress.stars = stars; progress.reduceMotion = reduceMotion;
       localStorage.setItem(key, JSON.stringify(progress));
     }, { key, stars, reduceMotion });
     await page.reload();
@@ -276,10 +276,10 @@ const server = http.createServer((req, res) => {
   const report = {
     appVersion: await page.evaluate(() => window.MiauApp?.version), status: fatal ? 'failed' : 'passed', browser: browser.version(), sourceSha256,
     scope: 'Targeted Chromium/web checks for the 1.3.2 gallery footer, companion-selection greeting and Home. Android window-inset delivery was not executed in this test. No arithmetic or full 180-question suite repeated.',
-    fixture: 'Existing progress schema with explicit 82-star test state; selection must preserve every other field.',
+    fixture: 'Existing progress schema with explicit 112-star test state; selection must preserve every other field.',
     results, layouts, homeLayouts, animationEvidence, comparison, screenshots, errors, badResponses, externalRequests: requests.filter(url => !url.startsWith(origin + '/')), fatal
   };
-  fs.writeFileSync(path.join(__dirname, 'report-gallery-footer-1.3.2.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'report-gallery-footer-1.5.0.json'), JSON.stringify(report, null, 2) + '\n');
   await browser.close(); await new Promise(resolve => server.close(resolve));
   if (fatal) process.exitCode = 1;
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
