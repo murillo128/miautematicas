@@ -1,5 +1,9 @@
 # Cambios de Miautemáticas
 
+## Actualización de la web de 1.5.0
+
+Las dos direcciones públicas comparten la colección de doce gatitos. La nueva página `actualizar.html` permite renovar una copia de diez incluso con otra pestaña abierta. Las siguientes actualizaciones se preparan en segundo plano y la pantalla se recarga al regresar al inicio. Se conserva el progreso guardado en cada instalación.
+
 ## 1.5.0
 
 Shamsa y Ponyo completan la colección de doce gatitos en Android y en la web. Ponyo recupera el gesto serio de su primera versión publicada. Se mantienen los siete primeros umbrales. Para los cinco últimos hacen falta 42, 54, 69, 88 y 112 estrellas respectivamente. Las recompensas de las rondas se mantienen.

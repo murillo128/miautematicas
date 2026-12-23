@@ -31,7 +31,9 @@ replace('index.html','  <title>', '''  <link rel="manifest" href="./site.webmani
   <title>''')
 replace('app.js','Sin internet, sin anuncios y sin compras.<br>Tu progreso se guarda en este dispositivo.', 'Sin anuncios ni compras.<br>Tu progreso se guarda en este navegador o app web.<br><span id="offline-state" role="status">${window.offlineLabel}</span><br>${window.installHint}')
 replace('app.js','Miautemáticas · ${VERSION}', 'Miautemáticas web · ${VERSION}')
-files=sorted(p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file() and p.name!='sw.js')
+# Keep the recovery page outside the cache, even on successive builds.
+shutil.copyfile(src/'actualizar.html',out/'actualizar.html')
+files=sorted(p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file() and p.name not in ('sw.js','actualizar.html'))
 assert all(p.split('/')[0] in ('art','fonts') or '/' not in p for p in files)
 sw=(src/'sw.js').read_text()
 digest=hashlib.sha256(sw.encode())

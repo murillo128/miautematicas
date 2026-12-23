@@ -1,5 +1,9 @@
 # Pruebas de Miautemáticas
 
+## Actualización de la web instalable
+
+Ejecuta `node tests/pwa-update.cjs` en Chromium con Playwright. La prueba sirve la web de diez gatitos de `5d7359f` y después la copia actual de `docs/` en el mismo origen local. En un clon sin esa revisión usa una simulación e indica el cambio en la consola. Con la pestaña antigua abierta, comprueba el enlace de actualización, Pipa y las 60 estrellas, las doce tarjetas y el dibujo de los dos últimos michis también sin conexión. Simula otra actualización durante una ronda y exige que la recarga se produzca una sola vez al regresar al inicio.
+
 ## Colección y migración en 1.5.0
 
 Ejecuta `node tests/progression-1.5.cjs` para comprobar los dos orígenes de almacenamiento en Chromium. La prueba parte de perfiles reales en cuanto al formato, con datos ficticios. Incluye la selección de un gatito anterior al cambio de umbral, el orden Shamsa y Ponyo, la conservación de Ponyo si aún falta Shamsa y el paso por umbrales sin repetir premios. No requiere un teléfono.

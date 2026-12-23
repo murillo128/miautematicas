@@ -72,6 +72,10 @@ La [ficha de Google Play en español](store-listing/README.md) incluye las dos d
 
 ## 6. Web instalable para iPhone y iPad
 
-[Jugar a Miautemáticas](https://miautematicas.aridblimp64.chatgpt.site/). En Safari, abre Compartir, elige Añadir a pantalla de inicio y activa Abrir como app web si aparece. Abre el icono con conexión y espera a que Ajustes indique «¡Listo para jugar sin conexión!». Las estrellas y preferencias se guardan por navegador e instalación, sin sincronización con Android ni entre dominios.
+Abre [Miautemáticas en GitHub Pages](https://murillo128.github.io/miautematicas/) o [Miautemáticas en ChatGPT Sites](https://miautematicas.aridblimp64.chatgpt.site/). Cada dirección, navegador e instalación guarda su propia partida. Para conservar las estrellas, vuelve al mismo sitio desde el que juegas habitualmente.
 
-La edición web comparte la interfaz y recursos de `web/`. Para actualizar la copia de Pages ejecuta `python3 pwa/build.py` y copia el contenido de `dist/pwa/` en `docs/` sin borrar `docs/privacidad/`. La carpeta se sirve en GitHub Pages seleccionando la rama `main` y `/docs`. La activación requiere acceso a la configuración del repositorio. La versión web incluye su propio aviso de privacidad, iconos y caché de recursos. La caché se renueva al cerrar las pestañas de la versión anterior y volver a entrar.
+En Safari, abre Compartir, elige Añadir a pantalla de inicio y activa Abrir como app web si aparece. Abre el icono con conexión y espera a que Ajustes indique «¡Listo para jugar sin conexión!».
+
+Si aún ves diez gatitos, usa el enlace de actualización de [GitHub Pages](https://murillo128.github.io/miautematicas/actualizar.html) o [ChatGPT Sites](https://miautematicas.aridblimp64.chatgpt.site/actualizar.html) en tu navegador habitual. Si juegas desde un icono instalado, abre el juego con conexión, espera a que descargue la nueva versión y vuelve a abrirlo desde ese mismo icono. Conserva los datos del sitio. El contador de la pandilla debe indicar un total de 12.
+
+La edición web comparte la interfaz y los recursos de `web/`. Para actualizarla ejecuta `python3 pwa/build.py` y copia el contenido de `dist/pwa/` en `docs/` sin borrar `docs/privacidad/`. GitHub Pages publica `main` desde `/docs`. La otra dirección se actualiza por separado con el mismo contenido de `dist/pwa/`. La web prepara cada actualización completa antes de activarla y espera a que vuelvas al inicio para recargar una partida en curso.

@@ -1,15 +1,19 @@
 const prefix = 'miautematicas-' + self.registration.scope + '-';
-const current = prefix + '__VERSION__';
+const revision = '__VERSION__';
+const current = prefix + revision;
 const files = __FILES__;
 const urls = new Set(files.map(f => new URL(f === 'index.html' ? './' : f,self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(current);
   try {
-    await cache.addAll([...urls].map(url => new Request(url, {cache:'reload',redirect:'error'})));
+    // Keep an older HTTP/CDN entry out of the new offline bundle.
+    await cache.addAll([...urls].map(url => new Request(url + '?v=' + revision, {cache:'reload',redirect:'error'})));
   } catch (error) {
     await caches.delete(current);
     throw error;
   }
+  // Take over only after the entire new edition is available offline.
+  await self.skipWaiting();
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   for (const key of await caches.keys()) {
@@ -23,6 +27,6 @@ self.addEventListener('fetch', event => {
   url.search = '';
   if (url.href === self.registration.scope + 'index.html') url.pathname = new URL(self.registration.scope).pathname;
   if (!urls.has(url.href)) return;
-  event.respondWith(caches.open(current).then(cache => cache.match(url.href))
+  event.respondWith(caches.open(current).then(cache => cache.match(url.href + '?v=' + revision))
     .then(response => response || fetch(event.request)));
 });
