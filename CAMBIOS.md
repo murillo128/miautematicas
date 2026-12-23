@@ -1,5 +1,9 @@
 # Cambios de Miautemáticas
 
+## Pruebas de la edición web de 1.6.0
+
+Se pueden recorrer los descubrimientos de la pandilla y las felicitaciones de cada profesión desde una partida web de pruebas independiente. El enlace normal, los datos de juego existentes y los paquetes de Android se mantienen.
+
 ## 1.6.0 · Los sueños de la pandilla
 
 Se conservan los doce gatitos, los umbrales de 1.5.0, las rondas y las partidas guardadas. Los sueños se presentan después del último gatito y de una foto de los doce. En las partidas que ya tenían la colección completa, la bienvenida aparece al abrir la actualización. Al pulsar Continuar, la galería muestra las profesiones y el progreso individual.

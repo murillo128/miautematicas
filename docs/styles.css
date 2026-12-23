@@ -335,3 +335,37 @@ body.on-cats .toast{bottom:calc(88px + var(--safe-bottom));font-size:12px;paddin
   .gallery-reward br{display:none}
   body.on-cats .toast{bottom:calc(60px + var(--safe-bottom))}
 }
+
+/* The two shortcuts occupy the old title slot. No extra row or floating panel. */
+.topbar:has(.debug-stars){gap:6px}
+.debug-stars{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.debug-stars strong{font-size:clamp(12px,3.8vw,16px);color:var(--mint-dark);margin-right:2px}
+.debug-stars button{
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  min-height:40px;min-width:46px;padding:4px clamp(5px,2vw,11px);
+  border-radius:14px;background:#dcefe4;border:1px solid #a8cdbb;
+  color:#1e574a;font-size:16px;font-weight:900
+}
+.debug-stars button:active{background:#b8e5ce}
+.debug-stars .icon{width:16px;height:16px;fill:var(--butter);stroke:#886121}
+.debug-discovery .result-buttons{margin-top:12px}
+@media (max-width:370px){
+  .debug-stars{gap:4px}
+  .debug-stars button{font-size:15px;min-width:42px;padding-inline:5px}
+  .debug-stars .icon{width:14px;height:14px}
+  .cats-header .topbar:has(.debug-stars) .star-counter{padding-inline:6px;font-size:13px}
+}
+@media (max-height:650px){
+  .debug-discovery .result-art{height:150px}
+  .debug-discovery .result-art .cat-art{width:154px;height:154px}
+  .debug-discovery .result-art::before{width:162px;height:125px}
+  .debug-discovery .earned-stars .icon{width:28px;height:28px}
+  .debug-discovery .result-reward{margin:8px 0}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .debug-discovery{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:8px 14px;padding:10px 18px}
+  .debug-discovery .topbar{grid-column:1/-1}
+  .debug-discovery .result-art{grid-row:2/4;margin:0}
+  .debug-discovery .earned-stars{grid-row:4;margin:0}
+  .debug-discovery h1,.debug-discovery .result-buttons,.debug-discovery .result-reward{margin:0;width:100%}
+}

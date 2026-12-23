@@ -151,6 +151,21 @@ async function checkGallery(page) {
       }
     }, images);
     console.log('PASS offline family portrait, 12 professions and all 144 milestone images');
+    if (process.env.MIAU_DEBUG_UID) {
+      const progress = await page.evaluate(k => localStorage.getItem(k), key);
+      await page.goto(base + '?' + process.env.MIAU_DEBUG_UID);
+      await page.locator('[data-debug-stars="3"]').click();
+      await page.locator('.results-screen .cat-art--tuxedo').waitFor();
+      await page.locator('[data-action="debug-continue"]').click();
+      await page.reload();
+      await page.locator('[data-debug-stars="5"]').waitFor();
+      assert.equal((await page.locator('.star-counter').innerText()).trim(), '3');
+      await page.goto(base);
+      await page.locator('.dream-banner').waitFor();
+      assert.equal(await page.locator('[data-debug-stars]').count(), 0);
+      assert.equal(await page.evaluate(k => localStorage.getItem(k), key), progress);
+      console.log('PASS offline test link, independent cache navigation and regular progress');
+    }
   } finally {
     await browser.close();
     server.close();

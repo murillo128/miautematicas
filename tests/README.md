@@ -1,5 +1,11 @@
 # Pruebas de Miautemáticas
 
+## Probar los desbloqueos en la web
+
+El enlace de pruebas abre una partida separada en cada navegador y dirección web. Desde Inicio o Tu pandilla se pueden sumar tres o cinco estrellas sin completar rondas. Si se cruzan dos umbrales, se presentan ambos gatitos en orden. Tras la bienvenida, las estrellas ayudan al compañero seleccionado. Desde Ajustes en esa misma partida se pueden reiniciar las pruebas sin borrar el progreso habitual.
+
+Con el identificador del enlace en la variable de entorno `MIAU_DEBUG_UID` (sin el signo de interrogación), ejecuta `node tests/debug-web.cjs` y `node tests/pwa-update.cjs` sobre la web generada en `docs/`. La segunda prueba también comprueba el enlace sin conexión. Mantén el identificador fuera de Git. Esta función local no concede permisos en ningún servicio y no forma parte del paquete Android.
+
 ## Sueños de la pandilla en 1.6.0
 
 Ejecuta `python3 scripts/prepare-dreams.py --check` y `node tests/dreams-1.6.cjs`. La prueba simula partidas de Android y de la web en Chromium. Incluye la transición con once y doce gatos, el caso de una partida web que ya tenía a Ponyo sin Shamsa, la bienvenida, la elección de compañero y la persistencia tras cerrar una felicitación a medias. Comprueba los cuatro hitos de cada michi en 96 rondas, la continuidad al terminar un sueño y el borrado voluntario de la partida.
