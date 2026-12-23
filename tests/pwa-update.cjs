@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..', 'docs');
 const key = 'miautematicas.progress.v1';
 const scope = '/miautematicas/';
 const mime = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css',
-  '.png': 'image/png', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
+  '.webp': 'image/webp', '.png': 'image/png', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
 
 function previousRelease(current) {
   const git = (...args) => execFileSync('git', args, {
@@ -23,7 +23,9 @@ function previousRelease(current) {
     console.log('Using simulated ten-cat release (5d7359f unavailable)');
     const old = new Map(current);
     old.delete('actualizar.html');
-    old.set('app.js', current.get('app.js').toString().replace(/^ +\{ id: '(shamsa|ponyo)'.*$/gm, ''));
+    old.set('app.js', current.get('app.js').toString()
+      .replace('if (!nextCat() && !data.dreams) welcomePandilla();', 'if (false) welcomePandilla();')
+      .replace(/^ +\{ id: '(shamsa|ponyo)'.*$/gm, ''));
     old.set('install.js', "navigator.serviceWorker.register('./sw.js');");
     old.set('sw.js', `
       self.oninstall = e => e.waitUntil(caches.open('miautematicas-' + registration.scope + '-old')
@@ -128,6 +130,27 @@ async function checkGallery(page) {
     await checkGallery(page);
     assert.equal(visits.length, 4);
     console.log('PASS active round undisturbed, refreshed once on return home');
+
+    // None of the scenes has been visited yet. They must come from the offline cache.
+    release = new Map();
+    await context.setOffline(true);
+    await page.evaluate(k => localStorage.setItem(k, JSON.stringify({
+      version: 1, stars: 112, selectedCat: 'ponyo'
+    })), key);
+    await page.reload();
+    await page.locator('.family-portrait img').evaluate(img => img.decode());
+    await page.locator('[data-action="start-dreams"]').click();
+    assert.equal(await page.locator('.cat-card .dream-cat').count(), 12);
+    const images = [...current.keys()].filter(name => /^art\/dreams\/[^/]+\/[1-4]\/.*\.webp$/.test(name));
+    assert.equal(images.length, 144);
+    await page.evaluate(async names => {
+      for (const name of names) {
+        const image = new Image();
+        image.src = name;
+        await image.decode();
+      }
+    }, images);
+    console.log('PASS offline family portrait, 12 professions and all 144 milestone images');
   } finally {
     await browser.close();
     server.close();

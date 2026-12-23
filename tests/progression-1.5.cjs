@@ -31,14 +31,20 @@ async function exercise(browser, android) {
   }
   async function gallery(stars, owned, selected) {
     const next = ids.findIndex(id => !owned.includes(id));
-    const banner = page.locator('.collection-banner');
-    assert.ok((await banner.textContent()).includes(owned.length + '/12'));
-    if (next === -1) assert.match(await banner.textContent(), /Ya están todos/);
-    else {
-      assert.equal(await banner.locator('.cat-art--' + ids[next]).count(), 1);
-      assert.ok((await banner.textContent()).includes((prices[next] - stars) + ' estrella'));
+    if (await page.locator('.welcome-screen').count()) {
+      assert.equal(next, -1, 'Dreams require all twelve cats');
+      await page.locator('[data-action="start-dreams"]').evaluate(el => el.click());
+    } else {
+      const banner = page.locator('.collection-banner');
+      if (next >= 0) {
+        assert.ok((await banner.textContent()).includes(owned.length + '/12'));
+        assert.equal(await banner.locator('.cat-art--' + ids[next]).count(), 1);
+        assert.ok((await banner.textContent()).includes((prices[next] - stars) + ' estrella'));
+      } else {
+        assert.equal((await stored()).dreams.started, true);
+      }
+      await banner.evaluate(el => el.click());
     }
-    await banner.evaluate(el => el.click());
     const cards = await page.locator('.cat-card').evaluateAll(nodes => nodes.map(el => ({
       id: el.dataset.cat, locked: el.classList.contains('locked'), selected: el.getAttribute('aria-pressed') === 'true'
     })));
@@ -72,7 +78,9 @@ async function exercise(browser, android) {
     await seed(legacy);
     await gallery(stars, owned, selected);
     await select('gray');
-    const { unlockedCats, ...saved } = await stored();
+    const { unlockedCats, dreams, ...saved } = await stored();
+    if (owned.length === ids.length) assert.equal(dreams.started, true);
+    else assert.equal(dreams, undefined);
     assert.deepEqual(saved, { ...legacy, selectedCat: 'gray' });
     assert.deepEqual(unlockedCats.sort(), [...owned].sort());
     await page.reload();

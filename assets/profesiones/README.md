@@ -36,4 +36,4 @@ Cada una de las 48 carpetas contiene cuatro imágenes WebP. La carpeta de ejempl
 
 El [catálogo](catalogo.json) recoge los colores, los textos y las rutas relativas de los 192 recursos y las 13 láminas de [muestras](muestras). El campo `key` corresponde al identificador del michi en el juego. El campo `id` es el nombre de su carpeta.
 
-Las pantallas muestran el progreso y el botón «Continuar» como referencia visual. Los objetos son ilustraciones. El catálogo queda separado de la aplicación y deja abierta la decisión de cuándo se desbloquea cada hito.
+Las pantallas muestran el progreso y el botón «Continuar» como referencia visual. Los objetos son ilustraciones. Desde 1.6.0, [prepare-dreams.py](../../scripts/prepare-dreams.py) copia los tres recursos de cada paso y genera los textos para el juego. La pantalla se dibuja en la aplicación con controles reales. Los cuatro hitos requieren 3, 8, 15 y 24 estrellas acumuladas con cada michi, después de reunir a la pandilla.

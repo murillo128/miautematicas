@@ -1,8 +1,12 @@
-# Android: Miautemáticas 1.5.0
+# Miautemáticas 1.6.0 para Android
 
-La entrega principal es `Miautematicas-1.5.0.aab`, un Android App Bundle firmado para Play Console; el APK se genera para validación local. La configuración es `applicationId="com.murillo.miautematicas"`, `versionName="1.5.0"`, `versionCode="10"`, `minSdkVersion="24"`, `targetSdkVersion="36"` y compilación con la plataforma Android 36. La aplicación necesita Android 7.0 o posterior y Android System WebView actualizado; incluye interfaz, ilustraciones y sonidos locales, sin permisos de red, analítica ni SDK externos.
+La entrega para Play Console es el Android App Bundle firmado `Miautematicas-1.6.0.aab`. El APK universal derivado sirve para instalar y probar el juego en Android. La aplicación conserva `com.murillo.miautematicas` y usa `versionName="1.6.0"`, `versionCode="11"`, SDK mínimo 24 y SDK de destino y compilación 36. Requiere Android 7.0 o posterior con Android System WebView actualizado.
 
-Desde 1.4.0 se utiliza `com.murillo.miautematicas`, por petición expresa del usuario. La versión 1.5.0 conserva esa identidad, el certificado original, el origen local del WebView y el almacenamiento, por lo que puede actualizar 1.4.0 y 1.4.1 sin borrar su progreso. La identidad anterior `com.miaumaticas.app`, utilizada hasta 1.3.3, permanece separada y sus datos no se trasladan automáticamente. Se conserva el lector de privacidad. Al leer una partida anterior se recuperan los gatitos de la colección de diez según los umbrales antiguos. La próxima escritura guarda sus identificadores en `unlockedCats` dentro de `miautematicas.progress.v1`.
+## Los sueños de la pandilla
+
+Después de conocer a los doce gatitos se abren las profesiones. Las nuevas estrellas ayudan al compañero elegido. Cada michi tiene cuatro hitos y conserva su avance cuando se elige a otro. La aplicación incluye las ilustraciones y los sonidos para jugar sin conexión, sin permisos de red ni herramientas de seguimiento.
+
+La versión 1.6.0 conserva el certificado, el origen local del WebView y la clave `miautematicas.progress.v1`. Al actualizar desde 1.4.x o 1.5.0 por el mismo canal de instalación se conservan los gatos, las estrellas, el compañero y los ajustes. Las partidas de la antigua aplicación `com.miaumaticas.app`, usada hasta 1.3.3, siguen separadas.
 
 ## Compilar
 
@@ -15,19 +19,25 @@ chmod +x build-android.sh build-bundle.sh
 ./build-bundle.sh
 ```
 
-Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.5.0.aab`, junto con el APK universal derivado `dist/Miautematicas-1.5.0.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
+Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.6.0.aab`, junto con el APK universal derivado `dist/Miautematicas-1.6.0.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
 
-El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. La clave original recuperada en 1.4.0 se reutiliza en esta entrega; el [recibo versionado de 1.5.0](release-1.5.0.json) conserva la evidencia. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
+El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. Se reutiliza la clave de subida original recuperada en 1.4.0. El [recibo de 1.6.0](release-1.6.0.json) registra las comprobaciones y las huellas de ambos archivos. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
 
-Para el APK, `verify-android.py` comprueba la identidad vigente, versión y SDK, el certificado, las firmas, la alineación y los recursos web incluidos, y escribe `dist/build-info.json`. Puede invocarse con `python3 verify-android.py`; no ejecuta la aplicación en Android. `verify-bundle.py` registra la comprobación del AAB en `dist/bundle-info.json`.
+Antes de empaquetar, `python3 scripts/prepare-dreams.py --check` comprueba que el catálogo y las ilustraciones de los 48 hitos coinciden con los originales y que está incluida la foto de la pandilla. Si cambias el catálogo o el arte de las profesiones, ejecuta `python3 scripts/prepare-dreams.py` desde la raíz para sincronizar los recursos del juego.
 
-La compilación de 1.5.0 terminó correctamente: bundletool validó la estructura del AAB y `jarsigner` verificó estrictamente su firma. Se confirmó el certificado original, la identidad, los SDK y la coincidencia exacta de los 18 recursos web. El APK derivado superó la comprobación de firma, alineación y presencia de la actividad de arranque en DEX. El AAB ocupa 16.877.944 bytes y su SHA-256 es `6abff9923a69e48556a9a90d6a5f568ae2f608295dd79ccc843e451a866e2c46`. No se ha ejecutado esta versión en Android ni se ha enviado a Play Console.
+Para el APK, `verify-android.py` comprueba la identidad vigente, versión y SDK, el certificado, las firmas, la alineación y los recursos web incluidos, y escribe `dist/build-info.json`. Puede invocarse con `python3 verify-android.py`. La verificación del AAB queda registrada por `verify-bundle.py` en `dist/bundle-info.json`. Ambos scripts comprueban los archivos sin ejecutar la aplicación en Android.
+
+## Verificación de la entrega 1.6.0
+
+El AAB ocupa 28.096.565 bytes. Bundletool validó la estructura y `jarsigner` verificó la firma con el certificado original. El APK universal derivado ocupa 28.084.141 bytes. Se comprobaron sus firmas v2 y v3, la alineación del ZIP y la presencia de la actividad de arranque en DEX. Ambos paquetes contienen los mismos 166 recursos web que la carpeta de origen y carecen de permisos. El [recibo](release-1.6.0.json) incluye el SHA-256 de cada archivo.
+
+La prueba de migración en Chromium utilizó los recursos extraídos de los APK 1.5.0 y 1.6.0 bajo el mismo origen local del WebView. Una partida de prueba conservó a Ponyo como compañera, sus 112 estrellas, los doce gatos, los ajustes y los resultados por tabla. Tras la bienvenida y una ronda perfecta en Todas revueltas, la partida llegó a 115 estrellas y Ponyo recibió sus tres primeras estrellas de profesión. Se comprobó la ilustración del hito y se recuperó la felicitación al recargar. Esta prueba evalúa los recursos empaquetados en Chromium. La verificación en el dispositivo y la revisión de Play Console son independientes.
 
 ## Política de privacidad incluida
 
 El acceso **Ajustes → Política de privacidad** muestra el texto completo desde los recursos locales. Solo se desplaza el cuerpo; la cabecera y el pie permanecen fijos. Volver a Ajustes, Atrás y Escape restauran el diálogo anterior y su foco sin alterar el progreso. Las direcciones del texto son seleccionables; no se abre una conexión externa automáticamente ni se añade un permiso de red.
 
-La fuente `../privacy/policy.json` genera `../web/privacy.js`, `../PRIVACY.md` y `../docs/privacidad/index.html` mediante `python3 scripts/render-privacy.py`, ejecutado desde la raíz. El build invoca `--check` para exigir que las salidas coincidan. La URL pública es [la política renderizada en GitHub](https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md); el HTML es una salida opcional y no implica que GitHub Pages esté activado. La prueba web está documentada en `../tests/README.md` y no equivale a una ejecución Android ni a la aceptación de Play Console.
+La fuente `../privacy/policy.json` genera `../web/privacy.js`, `../PRIVACY.md` y `../docs/privacidad/index.html` mediante `python3 scripts/render-privacy.py`, ejecutado desde la raíz. El build invoca `--check` para exigir que las salidas coincidan. La política se publica [en el repositorio](https://github.com/murillo128/miautematicas/blob/main/PRIVACY.md) y [en GitHub Pages](https://murillo128.github.io/miautematicas/privacidad/). La prueba web está documentada en `../tests/README.md` y no equivale a una ejecución Android ni a la aceptación de Play Console.
 
 ## Corrección de arranque en 1.1.0
 
@@ -47,6 +57,6 @@ La carpeta privada `signing/` contiene el almacén de claves y su contraseña. C
 
 La actividad reserva espacio para las barras del sistema y los recortes de pantalla, y permite orientación vertical y horizontal. Desde 1.3.2 devuelve al WebView los márgenes ya atendidos a cero para evitar que se añadan una segunda vez; la revisión figura en `../tests/native-insets-audit-1.3.2.md`. El botón Atrás llama a `window.MiauApp.handleBack()`; si devuelve `true`, la interfaz ha gestionado la navegación. Si devuelve `false`, se cierra la actividad. Al pasar al fondo o volver, se emiten los eventos `app-paused` y `app-resumed`, respectivamente. Los temporizadores del WebView se pausan mientras la aplicación está en segundo plano.
 
-Los recursos locales se sirven con un origen HTTPS interno mediante `shouldInterceptRequest`. No hay servidor ni solicitudes a la red: los archivos se leen de los recursos del APK. Se desactiva el acceso a archivos del dispositivo, contenido externo, ventanas emergentes y conexiones de red. No existe un puente JavaScript con acceso a APIs nativas.
+Los recursos locales se sirven con un origen HTTPS interno mediante `shouldInterceptRequest`. La actividad sirve los recursos incluidos en el APK, también las ilustraciones WebP de los sueños, sin solicitar archivos a la red. Se desactiva el acceso a archivos del dispositivo, contenido externo, ventanas emergentes y conexiones de red. No existe un puente JavaScript con acceso a APIs nativas.
 
 La validación de recursos, Java y DEX, la firma y el empaquetado se realizan por separado de las pruebas funcionales. Durante el desarrollo de 1.1.0, un emulador Android 15 reprodujo el fallo original de arranque y confirmó que el código corregido llega a crear la actividad y genera eventos `Displayed`; no se verificó visualmente la interfaz completa del juego. El WebView de ese entorno sufrió después un fallo nativo al comprobar su snapshot V8, antes de ejecutar el JavaScript del juego. La recuperación del proceso se compiló y revisó estáticamente, pero no se ejecutó en el emulador. Véase `../tests/android-runtime/runtime-report.json` y la auditoría nativa, conservados como antecedentes históricos.

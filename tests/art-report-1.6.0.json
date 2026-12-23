@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-23T13:41:17.950Z",
+  "appVersion": "1.6.0",
+  "scope": "Local PNG decoding in browser; 7 atlases and all 36 cells sampled; profession gallery screenshot uses a 112-star fixture; low alpha allows soft transparent edges",
+  "atlases": [
+    {
+      "name": "cats-idle",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "cells": [
+        {
+          "index": 0,
+          "visibleFraction": 0.6080322265625,
+          "zeroAlphaFraction": 0.2847900390625,
+          "lowAlphaFraction": 0.37896728515625,
+          "meanVisibleLight": 161.2125744495744
+        },
+        {
+          "index": 1,
+          "visibleFraction": 0.60968017578125,
+          "zeroAlphaFraction": 0.33819580078125,
+          "lowAlphaFraction": 0.37713623046875,
+          "meanVisibleLight": 111.79313911969845
+        },
+        {
+          "index": 2,
+          "visibleFraction": 0.61029052734375,
+          "zeroAlphaFraction": 0.27947998046875,
+          "lowAlphaFraction": 0.3770751953125,
+          "meanVisibleLight": 160.46581324799118
+        },
+        {
+          "index": 3,
+          "visibleFraction": 0.64019775390625,
+          "zeroAlphaFraction": 0.1883544921875,
+          "lowAlphaFraction": 0.34381103515625,
+          "meanVisibleLight": 181.4229510280609
+        },
+        {
+          "index": 4,
+          "visibleFraction": 0.6142578125,
+          "zeroAlphaFraction": 0.31280517578125,
+          "lowAlphaFraction": 0.371337890625,
+          "meanVisibleLight": 167.8685744568102
+        },
+        {
+          "index": 5,
+          "visibleFraction": 0.62127685546875,
+          "zeroAlphaFraction": 0.3221435546875,
+          "lowAlphaFraction": 0.36480712890625,
+          "meanVisibleLight": 123.36441038739932
+        }
+      ]
+    },
+    {
+      "name": "cats-blink",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "cells": [
+        {
+          "index": 0,
+          "visibleFraction": 0.6251220703125,
+          "zeroAlphaFraction": 0,
+          "lowAlphaFraction": 0.28582763671875,
+          "meanVisibleLight": 170.58858946820231
+        },
+        {
+          "index": 1,
+          "visibleFraction": 0.63763427734375,
+          "zeroAlphaFraction": 0,
+          "lowAlphaFraction": 0.25677490234375,
+          "meanVisibleLight": 116.81465173415052
+        },
+        {
+          "index": 2,
+          "visibleFraction": 0.631591796875,
+          "zeroAlphaFraction": 0.003173828125,
+          "lowAlphaFraction": 0.24957275390625,
+          "meanVisibleLight": 168.22906197655007
+        },
+        {
+          "index": 3,
+          "visibleFraction": 0.66778564453125,
+          "zeroAlphaFraction": 0,
+          "lowAlphaFraction": 0.1961669921875,
+          "meanVisibleLight": 189.91149498827016
+        },
+        {
+          "index": 4,
+          "visibleFraction": 0.63720703125,
+          "zeroAlphaFraction": 0,
+          "lowAlphaFraction": 0.21990966796875,
+          "meanVisibleLight": 175.78936781609215
+        },
+        {
+          "index": 5,
+          "visibleFraction": 0.63427734375,
+          "zeroAlphaFraction": 0,
+          "lowAlphaFraction": 0.2650146484375,
+          "meanVisibleLight": 134.37095842956168
+        }
+      ]
+    },
+    {
+      "name": "cats-happy",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 2,
+      "cells": [
+        {
+          "index": 0,
+          "visibleFraction": 0.619140625,
+          "zeroAlphaFraction": 0.2525634765625,
+          "lowAlphaFraction": 0.37103271484375,
+          "meanVisibleLight": 171.4182768138802
+        },
+        {
+          "index": 1,
+          "visibleFraction": 0.617431640625,
+          "zeroAlphaFraction": 0.3270263671875,
+          "lowAlphaFraction": 0.37298583984375,
+          "meanVisibleLight": 128.75069197311208
+        },
+        {
+          "index": 2,
+          "visibleFraction": 0.61590576171875,
+          "zeroAlphaFraction": 0.30419921875,
+          "lowAlphaFraction": 0.37408447265625,
+          "meanVisibleLight": 168.09559673636625
+        },
+        {
+          "index": 3,
+          "visibleFraction": 0.6334228515625,
+          "zeroAlphaFraction": 0.21051025390625,
+          "lowAlphaFraction": 0.35540771484375,
+          "meanVisibleLight": 190.57143315988904
+        },
+        {
+          "index": 4,
+          "visibleFraction": 0.62744140625,
+          "zeroAlphaFraction": 0.2791748046875,
+          "lowAlphaFraction": 0.361083984375,
+          "meanVisibleLight": 174.55749027237377
+        },
+        {
+          "index": 5,
+          "visibleFraction": 0.62762451171875,
+          "zeroAlphaFraction": 0.32830810546875,
+          "lowAlphaFraction": 0.36187744140625,
+          "meanVisibleLight": 140.49068041103422
+        }
+      ]
+    },
+    {
+      "name": "cats-extra-idle",
+      "width": 1254,
+      "height": 1254,
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "index": 0,
+          "visibleFraction": 0.6044869974441154,
+          "zeroAlphaFraction": 0.3490608138261187,
+          "lowAlphaFraction": 0.37892003732402935,
+          "meanVisibleLight": 49.61503355704711
+        },
+        {
+          "index": 1,
+          "visibleFraction": 0.6035538967098056,
+          "zeroAlphaFraction": 0.2575763722666234,
+          "lowAlphaFraction": 0.3828552882469877,
+          "meanVisibleLight": 207.18726893862944
+        },
+        {
+          "index": 2,
+          "visibleFraction": 0.6018499736297619,
+          "zeroAlphaFraction": 0.3358756947543511,
+          "lowAlphaFraction": 0.383139275426995,
+          "meanVisibleLight": 130.80921244804006
+        },
+        {
+          "index": 3,
+          "visibleFraction": 0.6067183252870298,
+          "zeroAlphaFraction": 0.33826930098584124,
+          "lowAlphaFraction": 0.3781492149782953,
+          "meanVisibleLight": 136.6417251755261
+        }
+      ]
+    },
+    {
+      "name": "cats-extra-blink",
+      "width": 1254,
+      "height": 1254,
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "index": 0,
+          "visibleFraction": 0.6189703436244878,
+          "zeroAlphaFraction": 0.3473568907460749,
+          "lowAlphaFraction": 0.3712118138666883,
+          "meanVisibleLight": 57.05494745581301
+        },
+        {
+          "index": 1,
+          "visibleFraction": 0.6162116110187026,
+          "zeroAlphaFraction": 0.2944135664732849,
+          "lowAlphaFraction": 0.37539048237251005,
+          "meanVisibleLight": 214.70937301117095
+        },
+        {
+          "index": 2,
+          "visibleFraction": 0.6174286989330195,
+          "zeroAlphaFraction": 0.34305651344882143,
+          "lowAlphaFraction": 0.37368655929246625,
+          "meanVisibleLight": 138.6551897846989
+        },
+        {
+          "index": 3,
+          "visibleFraction": 0.6210799626759707,
+          "zeroAlphaFraction": 0.34382733579455554,
+          "lowAlphaFraction": 0.36861535964947867,
+          "meanVisibleLight": 149.50619461319056
+        }
+      ]
+    },
+    {
+      "name": "cats-extra-happy",
+      "width": 1254,
+      "height": 1254,
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "index": 0,
+          "visibleFraction": 0.6212016714674023,
+          "zeroAlphaFraction": 0.3364030995172218,
+          "lowAlphaFraction": 0.36662744938942754,
+          "meanVisibleLight": 58.36947056774631
+        },
+        {
+          "index": 1,
+          "visibleFraction": 0.6255426183617997,
+          "zeroAlphaFraction": 0.29725343827335793,
+          "lowAlphaFraction": 0.3647206783236642,
+          "meanVisibleLight": 208.27554748470564
+        },
+        {
+          "index": 2,
+          "visibleFraction": 0.6243661000446266,
+          "zeroAlphaFraction": 0.33206215262282446,
+          "lowAlphaFraction": 0.3642744127550813,
+          "meanVisibleLight": 133.39705436430603
+        },
+        {
+          "index": 3,
+          "visibleFraction": 0.6386871678364234,
+          "zeroAlphaFraction": 0.32305570205687856,
+          "lowAlphaFraction": 0.3494259402004138,
+          "meanVisibleLight": 150.19729403544414
+        }
+      ]
+    },
+    {
+      "name": "cats-duo",
+      "width": 1024,
+      "height": 1536,
+      "columns": 2,
+      "rows": 3,
+      "cells": [
+        {
+          "index": 0,
+          "visibleFraction": 0.627197265625,
+          "zeroAlphaFraction": 0.29974365234375,
+          "lowAlphaFraction": 0.35247802734375,
+          "meanVisibleLight": 204.95228363824634
+        },
+        {
+          "index": 1,
+          "visibleFraction": 0.5797119140625,
+          "zeroAlphaFraction": 0.3553466796875,
+          "lowAlphaFraction": 0.39471435546875,
+          "meanVisibleLight": 137.16473643574142
+        },
+        {
+          "index": 2,
+          "visibleFraction": 0.62786865234375,
+          "zeroAlphaFraction": 0.29071044921875,
+          "lowAlphaFraction": 0.35186767578125,
+          "meanVisibleLight": 207.35889958199334
+        },
+        {
+          "index": 3,
+          "visibleFraction": 0.5797119140625,
+          "zeroAlphaFraction": 0.34747314453125,
+          "lowAlphaFraction": 0.39532470703125,
+          "meanVisibleLight": 140.63925738752067
+        },
+        {
+          "index": 4,
+          "visibleFraction": 0.63134765625,
+          "zeroAlphaFraction": 0.27392578125,
+          "lowAlphaFraction": 0.3489990234375,
+          "meanVisibleLight": 206.02574761536283
+        },
+        {
+          "index": 5,
+          "visibleFraction": 0.58428955078125,
+          "zeroAlphaFraction": 0.3358154296875,
+          "lowAlphaFraction": 0.39129638671875,
+          "meanVisibleLight": 141.30060238866199
+        }
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "label": "Learn 393x852",
+      "viewport": 393,
+      "scrollWidth": 393,
+      "ok": true
+    },
+    {
+      "label": "Learn solved 393x852",
+      "viewport": 393,
+      "scrollWidth": 393,
+      "ok": true
+    },
+    {
+      "label": "Quiz 393x852",
+      "viewport": 393,
+      "scrollWidth": 393,
+      "ok": true
+    },
+    {
+      "label": "Quiz 320x568",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "ok": true
+    },
+    {
+      "label": "Learn 320x568",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "ok": true
+    },
+    {
+      "label": "Quiz 740x360",
+      "viewport": 740,
+      "scrollWidth": 740,
+      "ok": true
+    },
+    {
+      "label": "Learn 740x360",
+      "viewport": 740,
+      "scrollWidth": 740,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "badRequests": [],
+  "ok": true
+}

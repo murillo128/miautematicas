@@ -1,16 +1,16 @@
-# Miautemáticas · 1.5.0
+# Miautemáticas · 1.6.0
 
 Una pequeña aplicación de Android para aprender las tablas de multiplicar jugando con gatitos. Está en español y funciona completamente sin conexión: las ilustraciones, las animaciones, la tipografía y los efectos de sonido están incluidos en la aplicación. No tiene publicidad, compras, cuentas, analítica ni permisos de red, cámara o micrófono.
 
 ## Formato de entrega e instalación
 
-La entrega principal de 1.5.0 es `Miautematicas-1.5.0.aab`, un Android App Bundle firmado para subirlo a Play Console. Un AAB no se instala directamente al abrirlo en el teléfono. El proyecto genera también `Miautematicas-1.5.0.apk` para validación local, que puede instalarse como archivo APK; su generación no significa que se haya publicado la aplicación en Google Play.
+La entrega principal de 1.6.0 es `Miautematicas-1.6.0.aab`, un Android App Bundle firmado para subirlo a Play Console. Un AAB no se instala directamente al abrirlo en el teléfono. El proyecto genera también `Miautematicas-1.6.0.apk` para validación local, que puede instalarse como archivo APK; su generación no significa que se haya publicado la aplicación en Google Play.
 
-Desde 1.4.0, el identificador es **`com.murillo.miautematicas`**, solicitado por el usuario. La versión 1.5.0 mantiene ese identificador y la firma original, y puede actualizar 1.4.0 y 1.4.1 conservando el progreso. La antigua `com.miaumaticas.app`, utilizada hasta 1.3.3, sigue siendo una aplicación separada: ambas pueden coexistir, pero sus estrellas, gatos y ajustes no se trasladan automáticamente. La aplicación conserva el nombre **Miautemáticas** y el icono de la gatita tricolor con «2 × 3».
+Desde 1.4.0, el identificador es **`com.murillo.miautematicas`**, solicitado por el usuario. La versión 1.6.0 mantiene ese identificador y la firma original, y puede actualizar 1.4.x y 1.5.0 conservando el progreso. La antigua `com.miaumaticas.app`, utilizada hasta 1.3.3, sigue siendo una aplicación separada: ambas pueden coexistir, pero sus estrellas, gatos y ajustes no se trasladan automáticamente. La aplicación conserva el nombre **Miautemáticas** y el icono de la gatita tricolor con «2 × 3».
 
-La configuración de 1.5.0 utiliza código de versión 10, Android mínimo API 24 (Android 7.0), destino API 36 y compilación con la plataforma Android 36. La interfaz necesita una versión actualizada de Android System WebView. Admite teléfonos y tabletas, en vertical y horizontal. El volumen se controla con el volumen multimedia del teléfono; también puedes silenciar la aplicación desde el botón de altavoz o desde Ajustes.
+La configuración de 1.6.0 utiliza código de versión 11, Android mínimo API 24 (Android 7.0), destino API 36 y compilación con la plataforma Android 36. La interfaz necesita una versión actualizada de Android System WebView. Admite teléfonos y tabletas, en vertical y horizontal. El volumen se controla con el volumen multimedia del teléfono; también puedes silenciar la aplicación desde el botón de altavoz o desde Ajustes.
 
-El inicio se adapta al alto disponible para mostrar los cuatro modos, el gato y los accesos a la colección y a los ajustes sin desplazamiento vertical. En horizontal reorganiza esos elementos para aprovechar el ancho. El círculo lila junto al gato muestra un ovillo de lana coral; el cartel «2 × 3» permanece visible. La tarjeta Tu pandilla de gatitos tiene una miniatura circular ampliada que muestra el personaje completo, y más altura para leer cómodamente el progreso hacia el siguiente gato.
+El inicio se adapta al alto disponible para mostrar los cuatro modos, el gato y los accesos a la colección y a los ajustes sin desplazamiento vertical. En horizontal reorganiza esos elementos para aprovechar el ancho. Mientras completas la colección, el círculo lila junto al gato muestra un ovillo de lana coral. El cartel «2 × 3» permanece visible. La tarjeta Tu pandilla de gatitos tiene una miniatura circular ampliada que muestra el personaje completo, y más altura para leer cómodamente el progreso hacia el siguiente gato.
 
 ## Los cuatro modos
 
@@ -36,6 +36,14 @@ En la galería solo se desplaza la cuadrícula de gatitos. La cabecera con naveg
 
 Los personajes tienen ilustraciones de estilo peluche, con textura suave, ojos grandes y tres expresiones. Parpadean, respiran suavemente, saludan y dan saltitos al acertar. Los sonidos son maullidos sintetizados y pequeñas melodías originales. Los ajustes permiten desactivar sonidos y movimiento; también se respeta la preferencia del dispositivo de reducir animaciones.
 
+## Los sueños de la pandilla
+
+Al reunir a los doce gatitos verás primero al último que has descubierto y después una foto de toda la pandilla. Si ya tenías la colección completa, la foto aparecerá al abrir la actualización. Pulsa **Continuar** para descubrir qué sueña cada michi. Hasta ese momento se mantienen los retratos originales y el ovillo.
+
+Elige un michi en la galería. Las estrellas de las rondas que termines a partir de ahora se suman a su camino y a tu total de siempre. Cada compañero tiene cuatro metas, con **3, 8, 15 y 24 estrellas acumuladas**. Por ejemplo, si Miso tiene dos y gana tres, celebra su primer paso y ya tiene cinco de las ocho que necesita para el segundo. Puedes cambiar de compañero sin perder el progreso de ninguno.
+
+La galería muestra la profesión, el paso actual y cuántas estrellas faltan. Cada paso tiene un retrato, un objeto y una escena ilustrada. Cuando se completa el cuarto, puedes elegir a otro michi o seguir jugando con el mismo y sumar estrellas al total.
+
 ## Privacidad
 
 Abre **Ajustes → Política de privacidad** para leer el texto completo sin conexión. La cabecera y el botón Volver a Ajustes permanecen visibles mientras desplazas el texto. Ese botón, Atrás y Escape regresan a Ajustes, con su foco y desplazamiento conservados. Consultar la política no cambia las estrellas, los gatos, las tablas ni las preferencias.
@@ -44,23 +52,23 @@ La [política pública de Miautemáticas](https://github.com/murillo128/miautema
 
 ## Estructura del proyecto
 
-`web/` contiene la aplicación completa: `index.html`, el comportamiento en `app.js`, los estilos en `styles.css`, el componente de personajes en `cats.js`, sus animaciones en `cat-assets.css` y el sonido Web Audio en `sounds.js`. Las ilustraciones originales generadas para los diez gatitos están en `web/art/`: tres atlas PNG para los seis personajes iniciales y otros tres para los cuatro nuevos, con transparencia real y estados de ojos abiertos, parpadeo y celebración. La tipografía Nunito y su licencia OFL se incluyen en `web/fonts/`.
+`web/` contiene la aplicación completa: `index.html`, el comportamiento en `app.js`, los estilos en `styles.css`, el componente de personajes en `cats.js`, sus animaciones en `cat-assets.css` y el sonido Web Audio en `sounds.js`. Los doce gatitos originales están en siete atlas PNG de `web/art/`. El código de los sueños vive en `dreams.js` y `dreams.css`. El script `scripts/prepare-dreams.py` genera `dream-catalog.js` y copia los recursos de cada paso a `web/art/dreams/`. La tipografía Nunito y su licencia OFL se incluyen en `web/fonts/`.
 
-La política tiene una única fuente, `privacy/policy.json`. `python3 scripts/render-privacy.py` genera `web/privacy.js`, `PRIVACY.md` y `docs/privacidad/index.html`; este último queda preparado para un alojamiento opcional, sin activar GitHub Pages. La compilación ejecuta `python3 scripts/render-privacy.py --check` y se detiene si las copias no coinciden con la fuente.
+La política tiene una única fuente, `privacy/policy.json`. `python3 scripts/render-privacy.py` genera `web/privacy.js`, `PRIVACY.md` y `docs/privacidad/index.html`; el HTML también está disponible en GitHub Pages. La compilación ejecuta `python3 scripts/render-privacy.py --check` y se detiene si las copias no coinciden con la fuente.
 
 `android/` contiene la actividad Java, el manifiesto y los iconos. La actividad de la nueva identidad está en `android/src/com/murillo/miautematicas/MainActivity.java` y carga únicamente los recursos incluidos en la aplicación mediante el mismo origen local interceptado; no necesita servidor ni conexión. No expone un puente JavaScript con acceso a funciones nativas ni utiliza dependencias de interfaz externas.
 
 Para compilar en Linux o WSL se necesitan Java 17+, Python 3, `curl` y `unzip`. Ejecuta `./build-bundle.sh` para producir el AAB destinado a Play Console y su APK universal de validación; `./build-android.sh` permite preparar únicamente un APK. Los resultados se escriben en `dist/`; los scripts fijan las herramientas y utilizan la plataforma Android 36. Encontrarás los detalles en `android/README-ANDROID.md`.
 
-El repositorio público excluye `android/signing/`: restaura la clave original y su contraseña desde la copia privada antes de compilar. Si no están disponibles, los scripts se detienen al principio sin generar otra clave. Conserva esos archivos para futuras actualizaciones de la nueva identidad y no publiques su contenido. La versión 1.5.0 utiliza el certificado original recuperado en 1.4.0; el resultado de esta entrega figura en `android/release-1.5.0.json`.
+El repositorio público excluye `android/signing/`: restaura la clave original y su contraseña desde la copia privada antes de compilar. Si no están disponibles, los scripts se detienen al principio sin generar otra clave. Conserva esos archivos para futuras actualizaciones de la nueva identidad y no publiques su contenido. La versión 1.6.0 utiliza el certificado original recuperado en 1.4.0; el resultado de esta entrega figura en `android/release-1.6.0.json`.
 
 ## Comprobaciones y límites
 
-Las pruebas de 1.5.0 cubren las 180 preguntas de la prueba de juego, la galería, los recursos gráficos y la migración de partidas antiguas en Chromium. Los informes anteriores conservan su alcance histórico.
+Las pruebas de 1.6.0 cubren las 180 preguntas de la prueba de juego, los 48 hitos, la galería, los recursos sin conexión y la migración de partidas antiguas en Chromium. Los informes anteriores conservan su alcance histórico.
 
-La prueba dirigida `tests/privacy-1.4.1.cjs` supera seis grupos en Chromium: lectura íntegra offline, desplazamiento exclusivo del texto en cuatro tamaños, navegación y foco, conservación del progreso, tratamiento literal del texto y pausa del temporizador. También comprueba que no haya solicitudes externas ni errores de carga. El informe es `tests/report-privacy-1.5.0.json`; la ruta de Atrás se comprueba invocando el manejador JavaScript, sin ejecutar Android.
+La prueba dirigida `tests/privacy-1.4.1.cjs` supera seis grupos en Chromium: lectura íntegra offline, desplazamiento exclusivo del texto en cuatro tamaños, navegación y foco, conservación del progreso, tratamiento literal del texto y pausa del temporizador. También comprueba que no haya solicitudes externas ni errores de carga. El informe es `tests/report-privacy-1.6.0.json`; la ruta de Atrás se comprueba invocando el manejador JavaScript, sin ejecutar Android.
 
-La compilación de 1.5.0 verificó la estructura y firma del AAB, el certificado original, la identidad y los niveles de SDK. También comprobó el APK universal derivado, su actividad de arranque en DEX y la coincidencia de los 18 recursos web incluidos. Los recibos son `dist/bundle-info.json`, `dist/build-info.json` y el resumen versionado `android/release-1.5.0.json`. La versión 1.5.0 no se ha ejecutado en Android ni se ha enviado a Play Console; estas comprobaciones no acreditan su aceptación en Google Play.
+La compilación de 1.6.0 verificó la estructura y firma del AAB, el certificado original, la identidad y los niveles de SDK. También comprobó el APK universal derivado, su actividad de arranque en DEX y la coincidencia de los 166 recursos web incluidos. Los recibos son `dist/bundle-info.json`, `dist/build-info.json` y el resumen versionado `android/release-1.6.0.json`. Las comprobaciones de empaquetado son independientes de la revisión de Google Play.
 
 Las pruebas de interfaz se ejecutan con Chrome for Testing, sobre los mismos archivos que incluye el APK. El informe funcional de la 1.2.0 conserva las pruebas de 180 preguntas, los factores del 2 al 9, las tres opciones, el avance de dos segundos tras ambas clases de respuesta, la pausa y cancelación del temporizador y que Inicio quepa sin scroll. Las comprobaciones específicas de la 1.3.0 revisan los diez gatos, sus desbloqueos, la selección y el progreso existentes, el desplazamiento exclusivo de la galería y una regresión breve de los juegos. La regresión de la 1.3.1 vuelve a comprobar las operaciones y añade la espera manual tras los errores, el botón con barra integrada, el avance anticipado y la ausencia de preguntas saltadas o recompensas duplicadas. Los informes de las versiones anteriores se conservan como antecedentes, sin atribuirles pruebas nuevas.
 

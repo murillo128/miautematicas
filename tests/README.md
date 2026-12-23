@@ -1,8 +1,14 @@
 # Pruebas de Miautemáticas
 
+## Sueños de la pandilla en 1.6.0
+
+Ejecuta `python3 scripts/prepare-dreams.py --check` y `node tests/dreams-1.6.cjs`. La prueba simula partidas de Android y de la web en Chromium. Incluye la transición con once y doce gatos, el caso de una partida web que ya tenía a Ponyo sin Shamsa, la bienvenida, la elección de compañero y la persistencia tras cerrar una felicitación a medias. Comprueba los cuatro hitos de cada michi en 96 rondas, la continuidad al terminar un sueño y el borrado voluntario de la partida.
+
+El [informe](report-dreams-1.6.0.json) registra también 294 comprobaciones de la bienvenida y las 48 escenas en seis tamaños. Para las galerías usa `node tests/gallery-1.3.cjs` y `node tests/gallery-footer-1.3.2.cjs`. La primera revisa además la última tarjeta y la legibilidad de nombres y profesiones en horizontal.
+
 ## Actualización de la web instalable
 
-Ejecuta `node tests/pwa-update.cjs` en Chromium con Playwright. La prueba sirve la web de diez gatitos de `5d7359f` y después la copia actual de `docs/` en el mismo origen local. En un clon sin esa revisión usa una simulación e indica el cambio en la consola. Con la pestaña antigua abierta, comprueba el enlace de actualización, Pipa y las 60 estrellas, las doce tarjetas y el dibujo de los dos últimos michis también sin conexión. Simula otra actualización durante una ronda y exige que la recarga se produzca una sola vez al regresar al inicio.
+Ejecuta `node tests/pwa-update.cjs` en Chromium con Playwright. La prueba sirve la web de diez gatitos de `5d7359f` y después la copia actual de `docs/` en el mismo origen local. En un clon sin esa revisión usa una simulación e indica el cambio en la consola. Con la pestaña antigua abierta, comprueba el enlace de actualización, Pipa y las 60 estrellas, las doce tarjetas y el dibujo de los dos últimos michis también sin conexión. Simula otra actualización durante una ronda y exige que la recarga se produzca una sola vez al regresar al inicio. Después corta la conexión y comprueba la foto de grupo, las doce profesiones y la decodificación de las 144 imágenes de los pasos.
 
 ## Colección y migración en 1.5.0
 

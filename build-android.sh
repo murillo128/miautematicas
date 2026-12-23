@@ -22,6 +22,7 @@ if [[ ! -f "$MIAU_ROOT/web/index.html" || ! -f "$MIAU_ROOT/web/app.js" ]]; then
     echo "Restore the complete web/ directory before building." >&2; exit 1
 fi
 python3 "$MIAU_ROOT/scripts/render-privacy.py" --check
+python3 "$MIAU_ROOT/scripts/prepare-dreams.py" --check
 if [[ ! -f "$MIAU_KEY" || ! -f "$MIAU_PASS" ]]; then
     echo "Restore the original keystore and password privately in android/signing/. No replacement key will be generated." >&2
     exit 1

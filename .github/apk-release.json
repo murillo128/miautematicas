@@ -1,28 +1,38 @@
 {
-  "version": "1.5.0",
-  "tag": "v1.5.0",
-  "filename": "Miautematicas-1.5.0.aab",
-  "size_bytes": 16877944,
-  "sha256": "6abff9923a69e48556a9a90d6a5f568ae2f608295dd79ccc843e451a866e2c46",
+  "version": "1.6.0",
+  "tag": "v1.6.0",
+  "filename": "Miautematicas-1.6.0.aab",
+  "size_bytes": 28096565,
+  "sha256": "b40f450969b99432942a54e182271f0803db97b8a54f1ae659c6a1f2602c141f",
   "application_id": "com.murillo.miautematicas",
   "min_sdk_version": 24,
   "target_sdk_version": 36,
-  "release_notes": "Versión 1.5.0 · versionCode 10.\n\n¡Shamsa y Ponyo se unen a la pandilla! Ahora hay 12 gatitos. Los primeros siete llegan como antes. Los últimos necesitan un poco más de práctica y Ponyo es la última en aparecer.\n\nAl actualizar mantienes tus estrellas, los gatitos que ya habías conseguido y tu compañero elegido. Las rondas siguen dando de una a tres estrellas.\n\nEl archivo AAB está firmado para Play Console. Se han verificado el certificado original y los recursos de ambos paquetes. Las pruebas de juego y migración se hicieron en Chromium.",
+  "release_notes": "Versión 1.6.0 · versionCode 11.\n\n¡Toda la pandilla tiene un sueño! Primero descubre a los doce gatitos. Tras dar la bienvenida a Ponyo verás la foto de grupo y podrás elegir a quién acompañar.\n\nCada michi tiene una profesión y cuatro pasos ilustrados. Las estrellas de las rondas nuevas ayudan al michi que hayas elegido. Puedes cambiar de compañero cuando quieras y cada uno conserva su avance.\n\nSe mantienen tus estrellas, los gatitos desbloqueados y las preferencias de la partida. El AAB está firmado con el certificado de subida original para Play Console.",
   "parts": [
     {
       "size_bytes": 6000000,
-      "sha256": "32d8e47925976cf57b4d0c0e316ebac8e39740b03e23001045607514f497daca",
-      "blob_sha": "1fd819ed2a0dcec90eb22d5534fe3b825583d001"
+      "sha256": "c88083f93ff34c82e7246f6e7bee85fc2b66d3e0d704835525f4abbd28156010",
+      "blob_sha": "080eb8ec7b78eafadab8bda0041622fd70bae68b"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "864e48b3bd2a9bd2084a4b727b5c5e108d219bc966d035bc60cbe176924163bc",
-      "blob_sha": "2eb58cec5dbe3739ea50b716959172b0ef947aa0"
+      "sha256": "abcb872d90794b4116e8c88b5fdaa2573741dac882e30002d29031cc83b13caf",
+      "blob_sha": "943495dcb296feadaed9a609a6a975a50145db94"
     },
     {
-      "size_bytes": 4877944,
-      "sha256": "8ce1916ec682bc9ca6cc7d30cd8d317632a598cdff1a7ea7bad941664b8cecb1",
-      "blob_sha": "c773ca0d8aa16f52837e8c28d44b2e69046b0abf"
+      "size_bytes": 6000000,
+      "sha256": "53da3b5b2d0040d41ba90e73e38f9617437683270ed9ba8152452fd194e37c03",
+      "blob_sha": "e676e61c05d4ff156b1d99c9430fdfe6d822f4d7"
+    },
+    {
+      "size_bytes": 6000000,
+      "sha256": "1efcfe1269d647df13601223c8063b68fccd4e14bf697f30a7da9b08585a311b",
+      "blob_sha": "a58da2a28c1e442593ee9639f00b4fd00d11554d"
+    },
+    {
+      "size_bytes": 4096565,
+      "sha256": "efa11eff3e4eeb0e7770f32392ee82e2a7006f09505180066025660cae721d7a",
+      "blob_sha": "c26465eee7e887c0f6d4b0a4a2e08a180ad6a03d"
     }
   ]
 }

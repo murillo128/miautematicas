@@ -1,5 +1,13 @@
 # Cambios de Miautemáticas
 
+## 1.6.0 · Los sueños de la pandilla
+
+Se conservan los doce gatitos, los umbrales de 1.5.0, las rondas y las partidas guardadas. Los sueños se presentan después del último gatito y de una foto de los doce. En las partidas que ya tenían la colección completa, la bienvenida aparece al abrir la actualización. Al pulsar Continuar, la galería muestra las profesiones y el progreso individual.
+
+Cada camino tiene cuatro pasos ilustrados a las 3, 8, 15 y 24 estrellas. Solo cuentan las nuevas rondas con el compañero elegido. La ronda en la que se consigue el último gatito se reserva para la colección. Se puede cambiar de michi o recuperar una felicitación interrumpida sin duplicar la recompensa.
+
+Android mantiene `com.murillo.miautematicas` y el certificado original, con código 11. El AAB y el APK incluyen 166 archivos web. En Chromium se comprobaron los 48 hitos, 294 diseños de bienvenida y felicitación en seis tamaños, la migración de partidas, las 180 preguntas de regresión y la disponibilidad de las imágenes sin conexión en la web instalable.
+
 ## Actualización de la web de 1.5.0
 
 Las dos direcciones públicas comparten la colección de doce gatitos. La nueva página `actualizar.html` permite renovar una copia de diez incluso con otra pestaña abierta. Las siguientes actualizaciones se preparan en segundo plano y la pantalla se recarga al regresar al inicio. Se conserva el progreso guardado en cada instalación.

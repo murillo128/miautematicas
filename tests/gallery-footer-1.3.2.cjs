@@ -11,10 +11,11 @@ const web = path.join(repo, 'web');
 const out = path.join(__dirname, 'screenshots');
 fs.mkdirSync(out, { recursive: true });
 const key = 'miautematicas.progress.v1';
-const fixture = { version: 1, stars: 112, unlockedCats: ['ginger','tuxedo','gray','cream','calico','brown','black','white','siamese','tabby','shamsa','ponyo'], selectedCat: 'ginger', sound: false, reduceMotion: true, rounds: 9, tables: { '2': { learned: true, rounds: 2, best: 8 } } };
+// A legacy web player who owns Ponyo but is one star short of Shamsa.
+const fixture = { version: 1, stars: 87, unlockedCats: ['ginger','tuxedo','gray','cream','calico','brown','black','white','siamese','tabby','ponyo'], selectedCat: 'ginger', sound: false, reduceMotion: true, rounds: 9, tables: { '2': { learned: true, rounds: 2, best: 8 } } };
 const sizes = [[320, 568], [360, 780], [390, 844], [393, 852], [568, 320], [740, 360], [768, 1024], [1024, 768]];
 const results = [], layouts = [], homeLayouts = [], animationEvidence = [], screenshots = [], errors = [], badResponses = [], requests = [];
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png' };
+const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.ttf': 'font/ttf', '.png': 'image/png', '.webp': 'image/webp' };
 const hash = text => crypto.createHash('sha256').update(text).digest('hex');
 const sourceSha256 = Object.fromEntries(['web/app.js', 'web/styles.css', 'web/cat-assets.css'].map(file => [file, hash(fs.readFileSync(path.join(repo, file)))]));
 
@@ -276,10 +277,10 @@ const server = http.createServer((req, res) => {
   const report = {
     appVersion: await page.evaluate(() => window.MiauApp?.version), status: fatal ? 'failed' : 'passed', browser: browser.version(), sourceSha256,
     scope: 'Targeted Chromium/web checks for the 1.3.2 gallery footer, companion-selection greeting and Home. Android window-inset delivery was not executed in this test. No arithmetic or full 180-question suite repeated.',
-    fixture: 'Existing progress schema with explicit 112-star test state; selection must preserve every other field.',
+    fixture: 'Existing progress schema with explicit 87-star legacy test state (Ponyo owned, Shamsa locked); selection must preserve every other field.',
     results, layouts, homeLayouts, animationEvidence, comparison, screenshots, errors, badResponses, externalRequests: requests.filter(url => !url.startsWith(origin + '/')), fatal
   };
-  fs.writeFileSync(path.join(__dirname, 'report-gallery-footer-1.5.0.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'report-gallery-footer-1.6.0.json'), JSON.stringify(report, null, 2) + '\n');
   await browser.close(); await new Promise(resolve => server.close(resolve));
   if (fatal) process.exitCode = 1;
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

@@ -7,7 +7,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'../web');
 const out=path.join(__dirname,'screenshots');
 fs.mkdirSync(out,{recursive:true});
-const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.ttf':'font/ttf','.png':'image/png'};
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.ttf':'font/ttf','.png':'image/png','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const file=path.join(root,pathname==='/'?'index.html':pathname);if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}fs.readFile(file,(err,b)=>{res.writeHead(err?404:200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(err?'Missing':b);});});
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -54,11 +54,11 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   for(const viewport of [{width:320,height:568},{width:740,height:360}]){await page.setViewportSize(viewport);await fit(`Quiz ${viewport.width}x${viewport.height}`);await page.screenshot({path:path.join(out,`art-quiz-${viewport.width}x${viewport.height}-${version}.png`),fullPage:true});await home();await page.locator('[data-action="mode"][data-mode="learn"]').click();await page.locator('[data-action="table"][data-table="10"]').click();await fit(`Learn ${viewport.width}x${viewport.height}`);await page.screenshot({path:path.join(out,`art-learn-${viewport.width}x${viewport.height}-${version}.png`),fullPage:true});await home();await page.locator('[data-action="mode"][data-mode="mixed"]').click();}
   await page.setViewportSize({width:393,height:852});
   // An explicit fixture unlocks all twelve cats; the collection itself scrolls.
-  await page.evaluate(()=>localStorage.setItem('miautematicas.progress.v1',JSON.stringify({version:1,stars:112,rounds:30,selectedCat:'ponyo',sound:false,reduceMotion:true,tables:{}})));await page.reload();await page.locator('[data-action="cats"]').first().click();
+  await page.evaluate(()=>localStorage.setItem('miautematicas.progress.v1',JSON.stringify({version:1,stars:112,rounds:30,selectedCat:'ponyo',sound:false,reduceMotion:true,tables:{}})));await page.reload();await page.locator('[data-action="start-dreams"]').click();
   assert.equal(await page.locator('[data-action="select-cat"]').count(),12);await page.locator('.cats-scroll').evaluate(el=>el.scrollTop=el.scrollHeight);await page.screenshot({path:path.join(out,`art-collection-fixture-${version}.png`),fullPage:true});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false);
   assert.deepEqual(errors,[]);assert.deepEqual(badRequests,[]);
  }catch(e){fatal=String(e);}
- fs.writeFileSync(path.join(__dirname,`art-report-${version}.json`),JSON.stringify({date:new Date().toISOString(),appVersion:await page.evaluate(()=>window.MiauApp?.version),scope:'Local PNG decoding in browser; 7 atlases and all 36 cells sampled; collection screenshot uses a 112-star fixture; low alpha allows soft transparent edges',atlases,layouts,errors,badRequests,ok:!fatal,fatal},null,2));
+ fs.writeFileSync(path.join(__dirname,`art-report-${version}.json`),JSON.stringify({date:new Date().toISOString(),appVersion:await page.evaluate(()=>window.MiauApp?.version),scope:'Local PNG decoding in browser; 7 atlases and all 36 cells sampled; profession gallery screenshot uses a 112-star fixture; low alpha allows soft transparent edges',atlases,layouts,errors,badRequests,ok:!fatal,fatal},null,2));
  await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal){console.error(fatal);process.exitCode=1;}else console.log('PASS: 7 local PNG atlases, 36 cells with visible artwork and transparency, portrait/compact/landscape screenshots, all 12 cats, no HTTP/runtime errors');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

@@ -10,7 +10,7 @@ fs.mkdirSync(out, { recursive: true });
 const results = [], errors = [], requests = [], screenshots = [], timing = [], layouts = [], answerLayouts = [];
 const sampled = { single: 0, mixed: 0, divide: 0 };
 const key = 'miautematicas.progress.v1';
-const MIME = { '.html':'text/html', '.js':'application/javascript', '.css':'text/css', '.ttf':'font/ttf', '.png':'image/png' };
+const MIME = { '.html':'text/html', '.js':'application/javascript', '.css':'text/css', '.ttf':'font/ttf', '.png':'image/png','.webp':'image/webp' };
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
   const file = path.join(root, decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
@@ -56,7 +56,7 @@ async function choose(p,correct = true) {
   }
   return {q,answer,selected};
 }
-async function screenshot(p,name) {const file=path.join(out,name);await p.screenshot({path:file,fullPage:true});screenshots.push(file);}
+async function screenshot(p,name) {const file=path.join(out,name);await p.screenshot({path:file,fullPage:true});screenshots.push(path.relative(__dirname,file));}
 async function bar(p) {
   return p.locator('.answer-countdown').evaluate(el=>{
     const t=el.getBoundingClientRect(),f=el.querySelector('#answer-countdown-fill').getBoundingClientRect();
@@ -302,6 +302,6 @@ async function bar(p) {
     await check('No browser runtime errors or external requests',async()=>{assert.deepEqual(errors,[]);assert.ok(requests.every(url=>url.startsWith(origin+'/')));});
   }catch(e){fatal=String(e);}
   const report={date:new Date().toISOString(),appVersion:await p.evaluate(()=>window.MiauApp?.version),browser:browser.version(),scope:'Bundled web app via local HTTP. Real clock verifies the two-second correct-answer advance, persistent incorrect-answer feedback and button-border geometry. Controlled browser clock covers all 180 sampled questions, manual/early navigation, scoring and pauses. No Android device/emulator test.',results,sampledQuestions:sampled,totalSampledQuestions:Object.values(sampled).reduce((a,b)=>a+b,0),realTiming:timing,layouts,answerLayouts,errors,externalRequests:requests.filter(url=>!url.startsWith(origin+'/')),screenshots,fatal};
-  const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,'report.json'),json);fs.writeFileSync(path.join(__dirname,`report-web-${report.appVersion||'unknown'}.json`),json);
+  const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,`report-web-${report.appVersion||'unknown'}.json`),json);
   await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal)process.exitCode=1;
 })().catch(err=>{console.error(err);server.close();process.exitCode=1;});

@@ -1,0 +1,60 @@
+{
+  "scope": "Local Chromium using the shared web files and synthetic progress. No Android device.",
+  "cases": [
+    "Eleven cats show only the original game. Ponyo appears before the group photo.",
+    "An early web unlock of Ponyo still waits for the twelfth cat, Shamsa.",
+    "A premature or malformed dream record does not bypass the collection or invent awards.",
+    "Legacy stars do not count twice. Switching companions and relaunching preserves separate scores.",
+    "Miso earns the four illustrated milestones in order",
+    "Pixel earns the four illustrated milestones in order",
+    "Nube earns the four illustrated milestones in order",
+    "Mochi earns the four illustrated milestones in order",
+    "Chispa earns the four illustrated milestones in order",
+    "Cacao earns the four illustrated milestones in order",
+    "Luna earns the four illustrated milestones in order",
+    "Copito earns the four illustrated milestones in order",
+    "Canela earns the four illustrated milestones in order",
+    "Pipa earns the four illustrated milestones in order",
+    "Shamsa earns the four illustrated milestones in order",
+    "Ponyo earns the four illustrated milestones in order",
+    "Completed dreams remain complete, stars continue, and reset restores the original game."
+  ],
+  "errors": [],
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      393,
+      852
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      740,
+      360
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ]
+  ],
+  "thresholds": [
+    3,
+    8,
+    15,
+    24
+  ],
+  "milestones": 48,
+  "storyLayouts": 294,
+  "browser": "131.0.6778.0",
+  "appVersion": "1.6.0",
+  "status": "passed"
+}

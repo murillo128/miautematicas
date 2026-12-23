@@ -15,7 +15,7 @@ const sizes=[[320,568],[393,852],[740,360],[568,320],[768,1024],[1024,768]];
 const layoutOnly=process.env.QA_STAGE==='layout';
 const results=[],errors=[],badResponses=[],requests=[],screenshots=[],layouts=[],timing=[];
 let atlasEvidence=[];let quizAnswers=0;
-const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.ttf':'font/ttf','.png':'image/png'};
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.ttf':'font/ttf','.png':'image/png','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
  const file=path.join(web,pathname==='/'?'index.html':pathname);
@@ -41,9 +41,13 @@ const server=http.createServer((req,res)=>{
    await page.evaluate(({key,fixture})=>localStorage.setItem(key,JSON.stringify(fixture)),{key,fixture});await page.reload();
    await page.evaluate(()=>document.fonts.ready);return fixture;
  }
- async function gallery(){await click('cats');await page.locator('.cats-scroll').waitFor();}
+ async function gallery(){
+   if(await page.locator('.welcome-screen').count())await click('start-dreams');
+   else await click('cats');
+   await page.locator('.cats-scroll').waitFor();
+ }
  async function home(){if(await page.locator('.home-screen').count())return;if(await a('home').count())await click('home');else {await click('back');if(await a('exit-confirm').count())await click('exit-confirm');}await page.locator('.home-screen').waitFor();}
- async function shot(name){const file=path.join(out,name);await page.screenshot({path:file,fullPage:true});screenshots.push(file);}
+ async function shot(name){const file=path.join(out,name);await page.screenshot({path:file,fullPage:true});screenshots.push(path.relative(__dirname,file));}
  async function check(name,fn){const t=Date.now();try{await fn();results.push({name,ok:true,ms:Date.now()-t});console.log('PASS '+name);}catch(e){results.push({name,ok:false,error:String(e),ms:Date.now()-t});await shot('v1.3-failure-'+results.length+'.png');throw e;}}
  async function bounds(){return page.evaluate(()=>{
   const rect=sel=>{const r=document.querySelector(sel).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
@@ -70,7 +74,7 @@ const server=http.createServer((req,res)=>{
    for(const c of additions){
     const lockedFixture=await seed(c.stars-1);await gallery();assert.ok(await card(c.id).evaluate(el=>el.classList.contains('locked')));
     await card(c.id).click();assert.deepEqual(await data(),lockedFixture);
-    const unlockedFixture=await seed(c.stars);await gallery();assert.ok(await card(c.id).evaluate(el=>!el.classList.contains('locked')));
+    await seed(c.stars);await gallery();const unlockedFixture=await data();assert.ok(await card(c.id).evaluate(el=>!el.classList.contains('locked')));
     await card(c.id).click();assert.equal(await card(c.id).getAttribute('aria-pressed'),'true');
     const selected=await data();assert.deepEqual(selected,{...unlockedFixture,selectedCat:c.id});
     await page.reload();assert.equal((await data()).selectedCat,c.id);await gallery();assert.equal(await card(c.id).getAttribute('aria-pressed'),'true');
@@ -85,7 +89,7 @@ const server=http.createServer((req,res)=>{
    await card('black').click();assert.equal((await data()).selectedCat,'black');await home();
   });
   if(!layoutOnly) await check('All twelve cards render their own artwork and the extra atlases decode',async()=>{
-   await seed(112,'ginger');await gallery();
+   await seed(111,'ginger');await gallery();
    assert.deepEqual(await page.evaluate(()=>Array.from(CatArt.variants).sort()),[...ids].sort());
    for(const id of ids){assert.equal(await card(id).locator(`.cat-art--${id}`).count(),1);assert.ok(await card(id).locator('image').count()>0);}
    const crops=await page.locator('.cat-card').evaluateAll(ns=>ns.filter(n=>['black','white','siamese','tabby'].includes(n.dataset.cat)).map(n=>{
@@ -122,6 +126,13 @@ const server=http.createServer((req,res)=>{
     assert.equal(bottom.windowY,0);assert.ok(bottom.docHeight<=height+1);
     if(top.scrollHeight>top.clientHeight+1){assert.ok(bottom.scrollTop>0);assert.ok(bottom.grid.top<top.grid.top);}
     const last=await card('ponyo').boundingBox();assert.ok(last.y>=bottom.scroll.top-1&&last.y+last.height<=bottom.scroll.bottom+1,'Last card must fit completely in the scrolling region');
+    for (const selector of ['strong', '.dream-role']) {
+      const readable = await card('ponyo').locator(selector).evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+      });
+      assert.ok(readable,`Portrait covers ${selector} at ${width}×${height}`);
+    }
     assert.ok(await card('ponyo').evaluate(el=>{const r=el.getBoundingClientRect(),at=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return at===el||el.contains(at);}));
     await page.mouse.click(last.x+last.width/2,last.y+last.height/2);assert.equal((await data()).selectedCat,'ponyo');const selected=await bounds();
     assert.ok(Math.abs(selected.scrollTop-bottom.scrollTop)<4,'Selecting a bottom card must preserve gallery scroll');
@@ -134,7 +145,7 @@ const server=http.createServer((req,res)=>{
     await page.setViewportSize({width,height});await home();
     const d=await page.evaluate(()=>({w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,onCats:document.body.classList.contains('on-cats'),controls:[...document.querySelectorAll('.home-screen button')].map(el=>{const r=el.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom};})}));
     assert.equal(d.onCats,false);assert.ok(d.sw<=width+1&&d.sh<=height+1);assert.equal(await a('mode').count(),4);assert.ok(d.controls.every(r=>r.left>=-1&&r.top>=-1&&r.right<=width+1&&r.bottom<=height+1));
-    assert.match(await page.locator('.collection-banner').innerText(),/12\s*\/\s*12/);
+    assert.match(await page.locator('.collection-banner').innerText(),/Ponyo/);
     await gallery();await page.evaluate(()=>window.scrollBy(0,5000));assert.equal(await page.evaluate(()=>scrollY),0);await home();
    }
    await page.setViewportSize({width:393,height:852});await shot('v1.3-home-all-cats.png');
@@ -167,7 +178,7 @@ const server=http.createServer((req,res)=>{
   });
   await check('No missing resources, browser runtime errors or external requests',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(badResponses,[]);assert.ok(requests.every(url=>url.startsWith(origin+'/')));});
  }catch(e){fatal=String(e);console.error(e);}
- const report={date:new Date().toISOString(),stage:layoutOnly?'pre-art layout and progress':'final targeted regression',appVersion:await page.evaluate(()=>window.MiauApp?.version),browser:browser.version(),scope:layoutOnly?'Pre-art layout and saved-progress QA only; new artwork and quiz regression deliberately deferred. Chromium/local HTTP only.':'Targeted web QA for 1.3: twelve-cat catalogue, old progress fixture, six unlock thresholds, one natural Learn reward, decoded new artwork, isolated gallery scrolling, six quiz responses. Chromium/local HTTP only; no native Android execution or full 180-question repeat.',fixtures:'Saved-progress fixtures use the existing version1 storage key and explicit stars25,31/32,41/42,53/54,68/69,87/88,111/112. These are test states, not earned user progress.',results,quizAnswers,realTiming:timing,atlases:atlasEvidence,layouts,errors,badResponses,externalRequests:requests.filter(u=>!u.startsWith(origin+'/')),screenshots,fatal};
- const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,layoutOnly?'report-gallery-layout-1.5.0.json':'report-gallery-1.5.0.json'),json);
+ const report={date:new Date().toISOString(),stage:layoutOnly?'pre-art layout and progress':'final targeted regression',appVersion:await page.evaluate(()=>window.MiauApp?.version),browser:browser.version(),scope:layoutOnly?'Pre-art layout and saved-progress QA only; new artwork and quiz regression deliberately deferred. Chromium/local HTTP only.':'Targeted web QA for 1.6: twelve-cat catalogue, old progress fixture, six unlock thresholds, one natural Learn reward, decoded new artwork, isolated gallery scrolling, six quiz responses. Chromium/local HTTP only; no native Android execution or full 180-question repeat.',fixtures:'Saved-progress fixtures use the existing version1 storage key and explicit stars25,31/32,41/42,53/54,68/69,87/88,111/112. These are test states, not earned user progress.',results,quizAnswers,realTiming:timing,atlases:atlasEvidence,layouts,errors,badResponses,externalRequests:requests.filter(u=>!u.startsWith(origin+'/')),screenshots,fatal};
+ const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,layoutOnly?'report-gallery-layout-1.6.0.json':'report-gallery-1.6.0.json'),json);
  await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal)process.exitCode=1;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

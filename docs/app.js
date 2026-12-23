@@ -1,7 +1,7 @@
-/* Miautemáticas 1.5.0 — entirely local, with no external requests. */
+/* Miautemáticas 1.6.0 — entirely local, with no external requests. */
 (() => {
   'use strict';
-  const VERSION = '1.5.0';
+  const VERSION = '1.6.0';
   const STORAGE_KEY = 'miautematicas.progress.v1';
   const TABLES = Object.freeze(Array.from({ length: 10 }, (_, i) => i + 1));
   const QUIZ_FACTORS = Object.freeze(TABLES.slice(1, -1));
@@ -61,6 +61,7 @@
   const icon = (name, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.paw}</svg>`;
   const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const boundedInt = (value, min, max, fallback = min) => Number.isInteger(value) && value >= min && value <= max ? value : fallback;
+  const dreams = MiauDreams(CATS, icon, header);
   function initialData() {
     return { version: 1, stars: 0, unlockedCats: ['ginger'], selectedCat: 'ginger', sound: true, reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches, rounds: 0, tables: {} };
   }
@@ -74,6 +75,10 @@
       data.sound = typeof saved.sound === 'boolean' ? saved.sound : true;
       data.reduceMotion = typeof saved.reduceMotion === 'boolean' ? saved.reduceMotion : data.reduceMotion;
       data.unlockedCats = restoreCats(saved, data.stars);
+      // Some old web saves have Ponyo but not Shamsa. Require the complete set.
+      if (data.unlockedCats.length === CATS.length && saved.dreams?.started === true) {
+        data.dreams = dreams.restore(saved.dreams);
+      }
       if (data.unlockedCats.includes(saved.selectedCat)) data.selectedCat = saved.selectedCat;
       for (const table of TABLES) {
         const stat = saved.tables && saved.tables[table];
@@ -95,7 +100,10 @@
     CatSounds.setEnabled(data.sound);
   }
   function announce(message) { live.textContent = message; }
-  function cat(mood = 'idle', variant = data.selectedCat, label) { return CatArt.render({ variant, mood, label: label || `Gatito ${CATS.find(item => item.id === variant)?.name || 'Miso'}` }); }
+  function cat(mood = 'idle', variant = data.selectedCat, label) {
+    if (data.dreams) return dreams.portrait(data.dreams, variant, mood);
+    return CatArt.render({ variant, mood, label: label || `Gatito ${CATS.find(item => item.id === variant)?.name || 'Miso'}` });
+  }
   function currentCat() { return CATS.find(item => item.id === data.selectedCat) || CATS[0]; }
   function shuffle(items) {
     const out = [...items];
@@ -141,7 +149,8 @@
     const previousView = app.firstElementChild?.dataset.view;
     document.body.classList.toggle('on-home', state.screen === 'home');
     document.body.classList.toggle('on-cats', state.screen === 'cats');
-    const views = { home: homeView, choose: chooseView, learn: learnView, quiz: quizView, results: resultsView, cats: catsView };
+    const views = { home: homeView, choose: chooseView, learn: learnView, quiz: quizView, results: resultsView, cats: catsView,
+      welcome: dreams.welcome, achievement: () => dreams.achievement(data.dreams.pending) };
     app.innerHTML = (views[state.screen] || homeView)();
     const screen = app.firstElementChild;
     screen.dataset.view = state.screen;
@@ -153,14 +162,14 @@
     const unlocked = data.unlockedCats.length;
     const progress = next ? Math.min(100, data.stars / next.stars * 100) : 100;
     return `<main class="screen home-screen"><header class="topbar"><div class="brand"><span class="brand-mark">${icon('paw')}</span>miautemáticas</div><div class="header-actions"><button class="star-counter" data-action="cats" aria-label="Mis gatitos, ${data.stars} estrellas">${icon('star')}<span>${data.stars}</span></button><button class="round-btn" data-action="settings" aria-label="Ajustes">${icon('settings')}</button></div></header>
-      <section class="hero"><div class="hero-copy"><p class="eyebrow">Tu ratito de mates</p><h1>Multiplica<br>la <em>diversión.</em></h1><p>Unos números, muchos gatitos.<br>Aprende jugando, a tu ritmo.</p></div><div class="hero-art" aria-hidden="true"><div class="hero-blob"></div><span class="floating-number float-a">2 × 3</span><span class="floating-number float-b"><img class="yarn-icon" src="art/yarn-coral.png" alt="" width="1254" height="1254" draggable="false"></span>${cat('wave')}</div></section>
+      <section class="hero"><div class="hero-copy"><p class="eyebrow">Tu ratito de mates</p><h1>Multiplica<br>la <em>diversión.</em></h1><p>Unos números, muchos gatitos.<br>Aprende jugando, a tu ritmo.</p></div><div class="hero-art" aria-hidden="true"><div class="hero-blob"></div><span class="floating-number float-a">2 × 3</span>${data.dreams ? dreams.token(data.dreams, data.selectedCat) : '<span class="floating-number float-b"><img class="yarn-icon" src="art/yarn-coral.png" alt="" width="1254" height="1254" draggable="false"></span>'}${cat('wave')}</div></section>
       <section aria-labelledby="play-title"><div class="section-heading"><h2 id="play-title">¿A qué jugamos?</h2><span>Tablas del 1 al 10</span></div><div class="mode-grid">
         <button class="mode-card learn" data-action="mode" data-mode="learn"><span class="mode-icon">${icon('book')}</span>${icon('arrow', 'card-arrow')}<h3>Aprender</h3><p>Una tabla, paso a paso.<br>¡Toca al gatito!</p></button>
         <button class="mode-card single" data-action="mode" data-mode="single"><span class="mode-icon">${icon('target')}</span>${icon('arrow', 'card-arrow')}<h3>Una tabla</h3><p>Tres respuestas.<br>¿Cuál será la buena?</p></button>
         <button class="mode-card mixed" data-action="mode" data-mode="mixed"><span class="mode-icon">${icon('shuffle')}</span>${icon('arrow', 'card-arrow')}<h3>Todas revueltas</h3><p>Tablas del 2 al 9.<br>¡Mézclalas y juega!</p></button>
         <button class="mode-card divide" data-action="mode" data-mode="divide"><span class="mode-icon">${icon('divide')}</span>${icon('arrow', 'card-arrow')}<h3>Dividir</h3><p>Divide y descubre.<br>Del 2 al 9.</p></button>
       </div></section>
-      <button class="collection-banner" data-action="cats"><span class="collection-mini" aria-hidden="true">${cat('idle', next?.id || currentCat().id)}</span><div class="collection-copy"><strong>Tu pandilla de gatitos <span style="font-size:11px;color:var(--muted)">${unlocked}/${CATS.length}</span></strong><p>${next ? `A ${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'} de conocer a ${next.name}.` : '¡Ya están todos! Elige tu compañero.'}</p><div class="tiny-progress" aria-hidden="true"><i style="width:${progress}%"></i></div></div>${icon('arrow')}</button>
+      ${data.dreams ? dreams.banner(data.dreams, data.selectedCat) : `<button class="collection-banner" data-action="cats"><span class="collection-mini" aria-hidden="true">${cat('idle', next?.id || currentCat().id)}</span><div class="collection-copy"><strong>Tu pandilla de gatitos <span style="font-size:11px;color:var(--muted)">${unlocked}/${CATS.length}</span></strong><p>${next ? `A ${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'} de conocer a ${next.name}.` : '¡Ya están todos! Elige tu compañero.'}</p><div class="tiny-progress" aria-hidden="true"><i style="width:${progress}%"></i></div></div>${icon('arrow')}</button>`}
       <p class="footer-note">Sin prisas. Cada intento cuenta. ${icon('paw').replace('class="icon ', 'style="width:11px;height:11px;margin-left:2px" class="icon ')}</p></main>`;
   }
   function chooseView() {
@@ -304,6 +313,8 @@
     if (!s || s.completed) return;
     s.completed = true;
     s.earned = s.mode === 'learn' ? 1 : s.firstTry >= 8 ? 3 : s.firstTry >= 5 ? 2 : 1;
+    // Only rounds started after the welcome count towards a companion.
+    if (data.dreams) dreams.award(data.dreams, data.selectedCat, s.earned);
     data.stars += s.earned;
     data.rounds++;
     s.unlocked = CATS.filter(item => !isUnlocked(item) && item.stars <= data.stars);
@@ -316,16 +327,42 @@
     }
     save();
     CatSounds.play('finish');
-    setScreen('results');
+    setScreen(data.dreams?.pending ? 'achievement' : 'results');
     celebrate(28);
+  }
+  function welcomePandilla() {
+    if (data.dreams || nextCat()) return;
+    state.session = null;
+    setScreen('welcome');
+    CatSounds.play('meow');
+    celebrate(28);
+  }
+  function startDreams() {
+    if (state.screen !== 'welcome' || nextCat() || data.dreams) return;
+    data.dreams = dreams.start();
+    save();
+    setScreen('cats');
+  }
+  function continueDream() {
+    if (state.screen !== 'achievement') return;
+    delete data.dreams.pending;
+    save();
+    // An interrupted celebration can be resumed without replaying the round.
+    setScreen(state.session?.completed ? 'results' : 'home');
   }
   function resultsView() {
     const s = state.session;
     const learn = s.mode === 'learn';
     const next = nextCat();
-    return `<main class="screen results-screen">${header('¡Buen trabajo!')}<div class="result-art" aria-hidden="true">${cat('happy', s.unlocked[0]?.id || data.selectedCat)}</div><div class="earned-stars" aria-label="Has ganado ${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}">${Array.from({ length: s.earned }, () => icon('star')).join('')}</div><h1>${learn ? `¡La tabla del ${s.table}, aprendida!` : s.firstTry === 10 ? '¡Diez de diez, gatocrack!' : '¡Una ronda más, un gran miau!'}</h1><p class="result-description">${learn ? `Has recorrido la tabla del ${s.table} del principio al final. ¿La ponemos en práctica?` : `Has completado las 10 preguntas y acertado ${s.firstTry}. ${s.firstTry >= 8 ? '¡Tu práctica se nota!' : 'Cada intento te ha ayudado a aprender.'}`}<br>Has ganado <strong>${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}</strong>.</p><div class="result-reward">${s.unlocked.length ? `<strong>¡${s.unlocked.map(item => item.name).join(' y ')} se une a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.` : next ? `${icon('paw')} Te faltan <strong>${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'}</strong> para conocer a ${next.name}.` : '¡Toda la pandilla está contigo! Sigue jugando con tu favorito.'}</div><div class="result-buttons"><button class="primary" data-action="${learn ? 'practice-now' : 'again'}">${icon(learn ? 'target' : 'repeat')}${learn ? 'Practicar esta tabla' : '¡Otra ronda!'}</button>${s.unlocked.length ? `<button class="secondary" data-action="cats">${icon('paw')}Conocer a ${s.unlocked[0].name}</button>` : ''}<button class="secondary" data-action="home">${icon('home')}Volver al inicio</button></div></main>`;
+    const finalCat = !next && !data.dreams;
+    const actions = finalCat ? `<button class="primary" data-action="welcome">Continuar ${icon('arrow')}</button>`
+      : `<button class="primary" data-action="${learn ? 'practice-now' : 'again'}">${icon(learn ? 'target' : 'repeat')}${learn ? 'Practicar esta tabla' : '¡Otra ronda!'}</button>${data.dreams && dreams.complete(data.dreams, data.selectedCat) ? `<button class="secondary" data-action="cats">${icon('paw')}Elegir otro michi</button>` : s.unlocked.length ? `<button class="secondary" data-action="cats">${icon('paw')}Conocer a ${s.unlocked[0].name}</button>` : ''}<button class="secondary" data-action="home">${icon('home')}Volver al inicio</button>`;
+    return `<main class="screen results-screen">${header('¡Buen trabajo!')}<div class="result-art" aria-hidden="true">${cat('happy', s.unlocked[0]?.id || data.selectedCat)}</div><div class="earned-stars" aria-label="Has ganado ${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}">${Array.from({ length: s.earned }, () => icon('star')).join('')}</div><h1>${learn ? `¡La tabla del ${s.table}, aprendida!` : s.firstTry === 10 ? '¡Diez de diez, gatocrack!' : '¡Una ronda más, un gran miau!'}</h1><p class="result-description">${learn ? `Has recorrido la tabla del ${s.table} del principio al final. ¿La ponemos en práctica?` : `Has completado las 10 preguntas y acertado ${s.firstTry}. ${s.firstTry >= 8 ? '¡Tu práctica se nota!' : 'Cada intento te ha ayudado a aprender.'}`}<br>Has ganado <strong>${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}</strong>.</p>
+      <div class="result-reward">${data.dreams ? dreams.roundMessage(data.dreams, data.selectedCat) : s.unlocked.length ? `<strong>¡${s.unlocked.map(item => item.name).join(' y ')} se une a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.` : next ? `${icon('paw')} Te faltan <strong>${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'}</strong> para conocer a ${next.name}.` : '¡Toda la pandilla está contigo! Sigue jugando con tu favorito.'}</div>
+      <div class="result-buttons">${actions}</div></main>`;
   }
   function catsView() {
+    if (data.dreams) return dreams.gallery(data.dreams, data.selectedCat);
     const unlockedCount = data.unlockedCats.length;
     return `<main class="screen cats-screen"><div class="cats-header">${header('Tu pandilla')}<div class="gallery-heading"><h1>Un montón de miaus</h1><span class="collection-count" aria-label="${unlockedCount} de ${CATS.length} gatitos desbloqueados">${unlockedCount} / ${CATS.length}</span></div><p class="page-intro">Toca un gatito para elegir a tu compañero.</p></div>
       <section class="cats-scroll" tabindex="0" role="region" aria-label="Galería de ${CATS.length} gatitos"><div class="cat-grid">${CATS.map(item => {
@@ -409,6 +446,9 @@
   function handleBack() {
     if (state.modal === 'privacy') { returnToSettings(); return true; }
     if (state.modal) { closeModal(); return true; }
+    if (state.screen === 'welcome') { startDreams(); return true; }
+    if (state.screen === 'achievement') { continueDream(); return true; }
+    if (state.screen === 'results' && !nextCat() && !data.dreams) { welcomePandilla(); return true; }
     if (state.screen === 'learn' || state.screen === 'quiz') { showModal('exit'); return true; }
     if (state.screen !== 'home') { setScreen('home'); return true; }
     return false;
@@ -426,6 +466,9 @@
     CatSounds.unlock();
     const action = button.dataset.action;
     switch (action) {
+      case 'welcome': welcomePandilla(); break;
+      case 'start-dreams': CatSounds.play('tap'); startDreams(); break;
+      case 'continue-dream': CatSounds.play('tap'); continueDream(); break;
       case 'mode': {
         CatSounds.play('tap');
         const mode = button.dataset.mode;
@@ -469,7 +512,8 @@
           const selectedButton = app.querySelector(`[data-cat="${item.id}"]`);
           if (hadFocus) selectedButton?.focus({ preventScroll: true });
           greetSelectedCat(selectedButton);
-          toast(`¡${item.name} juega contigo!`);
+          if (data.dreams) announce(`¡${item.name} juega contigo!`);
+          else toast(`¡${item.name} juega contigo!`);
         }
         break;
       }
@@ -521,5 +565,7 @@
   });
   window.MiauApp = Object.freeze({ handleBack, pause, resume, version: VERSION });
   applyPreferences();
-  render();
+  if (!nextCat() && !data.dreams) welcomePandilla();
+  else if (data.dreams?.pending) setScreen('achievement');
+  else render();
 })();
