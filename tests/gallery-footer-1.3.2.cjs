@@ -5,6 +5,7 @@ const path = require('node:path');
 const http = require('node:http');
 const crypto = require('node:crypto');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const version = require('./version.cjs');
 
 const repo = path.resolve(__dirname, '..');
 const web = path.join(repo, 'web');
@@ -48,6 +49,7 @@ const server = http.createServer((req, res) => {
   async function seed(width, height, safeBottom = 0) {
     await page.setViewportSize({ width, height });
     await page.goto(origin);
+    assert.equal(await page.evaluate(() => window.MiauApp.version), version);
     await page.evaluate(({ key, fixture }) => localStorage.setItem(key, JSON.stringify(fixture)), { key, fixture });
     await page.reload();
     await page.evaluate(() => document.fonts.ready);
@@ -280,7 +282,7 @@ const server = http.createServer((req, res) => {
     fixture: 'Existing progress schema with explicit 87-star legacy test state (Ponyo owned, Shamsa locked); selection must preserve every other field.',
     results, layouts, homeLayouts, animationEvidence, comparison, screenshots, errors, badResponses, externalRequests: requests.filter(url => !url.startsWith(origin + '/')), fatal
   };
-  fs.writeFileSync(path.join(__dirname, 'report-gallery-footer-1.6.0.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(__dirname, `report-gallery-footer-${version}.json`), JSON.stringify(report, null, 2) + '\n');
   await browser.close(); await new Promise(resolve => server.close(resolve));
   if (fatal) process.exitCode = 1;
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

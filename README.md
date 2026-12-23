@@ -1,14 +1,14 @@
 # Miautemáticas
 
-**Los sueños de la pandilla · 1.6.0**. Descubre a los doce gatitos y ayúdales a cumplir sus sueños practicando las tablas. [Jugar en la web](https://murillo128.github.io/miautematicas/).
+**Miautemáticas 1.6.1**. El casco espacial de Nube y la escafandra de buceo de Ponyo tienen dos huecos de cristal a medida para las orejas. Puedes verlos en sus retratos y en las escenas finales de sus sueños. [Jugar en la web](https://murillo128.github.io/miautematicas/).
 
 Aplicación para Android, en español, para practicar multiplicaciones y divisiones con gatitos de peluche, animaciones, sonidos y estrellas. Funciona sin conexión y no incluye publicidad, cuentas, compras, analítica ni permisos de red.
 
-**Versión 1.6.0 · versionCode 11.** La entrega principal es un Android App Bundle firmado (`.aab`) para Play Console. La configuración utiliza `applicationId="com.murillo.miautematicas"`, `minSdkVersion=24`, `targetSdkVersion=36` y compilación con la plataforma Android 36. Requiere Android 7.0 o posterior y Android System WebView actualizado.
+**Versión 1.6.1 · versionCode 12.** La entrega principal es un Android App Bundle firmado (`.aab`) para Play Console. La configuración utiliza `applicationId="com.murillo.miautematicas"`, `minSdkVersion=24`, `targetSdkVersion=36` y compilación con la plataforma Android 36. Requiere Android 7.0 o posterior y Android System WebView actualizado.
 
-**[Descargar Miautematicas-1.6.0.aab](https://github.com/murillo128/miautematicas/releases/download/v1.6.0/Miautematicas-1.6.0.aab)** · [Página de la versión 1.6.0](https://github.com/murillo128/miautematicas/releases/tag/v1.6.0).
+**[Descargar Miautematicas-1.6.1.aab](https://github.com/murillo128/miautematicas/releases/download/v1.6.1/Miautematicas-1.6.1.aab)** · [Página de la versión 1.6.1](https://github.com/murillo128/miautematicas/releases/tag/v1.6.1).
 
-Desde 1.4.0 se utiliza el identificador solicitado `com.murillo.miautematicas`. **1.6.0 conserva la identidad, la firma y los datos de 1.4.x y 1.5.0.** Las versiones 1.0.0–1.3.3 usaban `com.miaumaticas.app` y siguen siendo una aplicación separada: pueden coexistir con la actual, pero sus estrellas, gatos y ajustes no se trasladan automáticamente. El AAB se entrega para subirlo a Play Console; no se instala directamente al abrir el archivo en Android. Se genera también un APK para validación local.
+Desde 1.4.0 se utiliza el identificador solicitado `com.murillo.miautematicas`. **1.6.1 conserva la identidad, la firma y los datos de 1.4.x, 1.5.0 y 1.6.0.** Las versiones 1.0.0–1.3.3 usaban `com.miaumaticas.app` y siguen siendo una aplicación separada: pueden coexistir con la actual, pero sus estrellas, gatos y ajustes no se trasladan automáticamente. El AAB se entrega para subirlo a Play Console; no se instala directamente al abrir el archivo en Android. Se genera también un APK para validación local.
 
 La descarga histórica [Miautematicas-1.3.3.apk](https://github.com/murillo128/miautematicas/releases/download/v1.3.3/Miautematicas-1.3.3.apk) y su [página de versión](https://github.com/murillo128/miautematicas/releases/tag/v1.3.3) corresponden a la identidad anterior. El historial Git contiene código, ilustraciones y pruebas; los APK y AAB se entregan por separado y las claves privadas permanecen fuera del repositorio.
 
@@ -46,9 +46,9 @@ chmod +x build-android.sh build-bundle.sh
 ./build-bundle.sh
 ```
 
-`build-bundle.sh` llama a `build-android.sh --bundle` y genera tanto `dist/Miautematicas-1.6.0.aab` como el APK universal derivado `dist/Miautematicas-1.6.0.apk` para validación local. Si solo necesitas preparar un APK, utiliza `./build-android.sh`. El flujo emplea la plataforma Android 36 y las herramientas fijadas por los scripts; `verify-bundle.py` registra la comprobación del AAB en `dist/bundle-info.json` y `verify-android.py` la del APK en `dist/build-info.json`.
+`build-bundle.sh` llama a `build-android.sh --bundle` y genera tanto `dist/Miautematicas-1.6.1.aab` como el APK universal derivado `dist/Miautematicas-1.6.1.apk` para validación local. Si solo necesitas preparar un APK, utiliza `./build-android.sh`. El flujo emplea la plataforma Android 36 y las herramientas fijadas por los scripts; `verify-bundle.py` registra la comprobación del AAB en `dist/bundle-info.json` y `verify-android.py` la del APK en `dist/build-info.json`.
 
-**Un clon público no contiene la firma privada.** El cambio de paquete no permite sustituir silenciosamente el certificado ni modificar la huella esperada para superar una comprobación fallida. La entrega 1.6.0 conserva el certificado original y supera la validación del AAB y del APK derivado; el [recibo de la entrega](android/release-1.6.0.json) conserva el resultado. Los detalles están en [android/README-ANDROID.md](android/README-ANDROID.md).
+**Un clon público no contiene la firma privada.** El cambio de paquete no permite sustituir silenciosamente el certificado ni modificar la huella esperada para superar una comprobación fallida. La entrega 1.6.1 conserva el certificado original y supera la validación del AAB y del APK derivado; el [recibo de la entrega](android/release-1.6.1.json) conserva el resultado. Los detalles están en [android/README-ANDROID.md](android/README-ANDROID.md).
 
 ## 4. Ejecutar las pruebas
 
@@ -69,7 +69,7 @@ node tests/art-check.cjs
 node tests/pwa-update.cjs
 ```
 
-En Chromium se comprobaron 180 preguntas, los 48 hitos de los doce sueños, la galería, el lector de privacidad y la actualización web sin perder la partida. `tests/progression-1.5.cjs` prueba partidas antiguas de Android y de la web simulando sus orígenes de almacenamiento. Consulta [las pruebas](tests/README.md) y el [resumen de la versión](CAMBIOS.md).
+En la 1.6.1 se comprueban los retratos y las escenas finales, los 48 hitos de los doce sueños, la galería y la actualización web sin perder la partida. La regresión de 180 preguntas se conserva en los informes de la 1.6.0. `tests/progression-1.5.cjs` prueba partidas antiguas de Android y de la web simulando sus orígenes de almacenamiento. Consulta [las pruebas](tests/README.md) y el [resumen de la versión](CAMBIOS.md).
 
 Se verificaron la estructura del AAB y el APK, sus firmas, el certificado original, la identidad, los niveles de SDK, la actividad de arranque y los 166 recursos web. Las pruebas de juego en Chromium se documentan aparte de las comprobaciones en Android. La publicación en Google Play se gestiona desde Play Console.
 
@@ -77,7 +77,7 @@ Se verificaron la estructura del AAB y el APK, sus firmas, el certificado origin
 
 [LEEME.md](LEEME.md) contiene la guía de instalación, las reglas de juego y los límites de validación. [CAMBIOS.md](CAMBIOS.md) recoge el historial de versiones. `web/` contiene la interfaz y `android/` el contenedor local; [AGENTS.md](AGENTS.md) registra las instrucciones de mantenimiento, incluida la publicación mediante commit y push de cada actualización solicitada.
 
-El publicador admite APK y AAB ya firmados mediante `.github/apk-release.json` y el workflow `publish-apk.yml`: comprueba el tipo de artefacto, la versión, las partes y el archivo completo antes de crear el tag y la Release. La entrega 1.6.0 publica el AAB como archivo principal. Este proceso distribuye los artefactos en GitHub sin compilar ni incorporar claves de firma; la subida a Play Console es un paso distinto.
+El publicador admite APK y AAB ya firmados mediante `.github/apk-release.json` y el workflow `publish-apk.yml`: comprueba el tipo de artefacto, la versión, las partes y el archivo completo antes de crear el tag y la Release. La entrega 1.6.1 publica el AAB como archivo principal. Este proceso distribuye los artefactos en GitHub sin compilar ni incorporar claves de firma; la subida a Play Console es un paso distinto.
 
 La [ficha de Google Play en español](store-listing/README.md) incluye las dos descripciones, el icono, el gráfico destacado y 18 capturas distribuidas entre móvil, plegable y tabletas de 7 y 10 pulgadas. Se entrega también como [Miautematicas-1.4.1-Google-Play-es-ES.zip](https://github.com/murillo128/miautematicas/releases/download/v1.4.1/Miautematicas-1.4.1-Google-Play-es-ES.zip). Los recursos muestran la interfaz web real de 1.4.1 a los tamaños indicados; esta preparación de la ficha no cambia el AAB ni constituye una prueba en hardware Android.
 

@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const { caminos } = require('../assets/profesiones/catalogo.json');
+const version = require('./version.cjs');
 
 const web = path.resolve(__dirname, '../web');
 const base = 'https://example.test/miautematicas/';
@@ -35,7 +36,7 @@ async function exercise(browser) {
   });
   await page.goto(base + 'index.html');
   report.appVersion = await page.evaluate(() => MiauApp.version);
-  assert.equal(report.appVersion, '1.6.0');
+  assert.equal(report.appVersion, version);
   const data = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   const tap = selector => page.locator(selector).first().evaluate(el => el.click());
   const act = name => tap(`[data-action="${name}"]`);
@@ -283,6 +284,6 @@ async function exercise(browser) {
     throw e;
   } finally {
     await browser.close();
-    fs.writeFileSync(path.join(__dirname, 'report-dreams-1.6.0.json'), JSON.stringify(report, null, 2) + '\n');
+    fs.writeFileSync(path.join(__dirname, `report-dreams-${version}.json`), JSON.stringify(report, null, 2) + '\n');
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

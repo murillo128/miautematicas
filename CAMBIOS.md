@@ -1,5 +1,11 @@
 # Cambios de Miautemáticas
 
+## 1.6.1 · Dos cascos a medida
+
+Nube y Ponyo ya pueden llevar las orejas dentro de sus escafandras. El cristal se adapta a la forma de cada oreja en el retrato y en la escena del cuarto paso. Se actualizan también las láminas de la colección. Se conservan las partidas, los desbloqueos y las reglas de las estrellas.
+
+La edición Android mantiene el paquete `com.murillo.miautematicas` y la firma de subida original, con código 12. La edición web mantiene el enlace de pruebas y su partida independiente.
+
 ## Pruebas de la edición web de 1.6.0
 
 Se pueden recorrer los descubrimientos de la pandilla y las felicitaciones de cada profesión desde una partida web de pruebas independiente. El enlace normal, los datos de juego existentes y los paquetes de Android se mantienen.

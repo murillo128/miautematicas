@@ -1,9 +1,10 @@
-/* Decode the delivered local PNGs in Chromium and inspect every atlas cell. */
+/* Inspect the local PNG atlases and the final WebP portraits and scenes. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const version=require('./version.cjs');
 const root=path.resolve(__dirname,'../web');
 const out=path.join(__dirname,'screenshots');
 fs.mkdirSync(out,{recursive:true});
@@ -17,12 +18,12 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
  const errors=[],badRequests=[];
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400)badRequests.push({url:r.url(),status:r.status()});});
- let fatal;let atlases;let version="unknown";const layouts=[];
+ let fatal;let atlases;const layouts=[],helmets=[];
  async function fit(label){const bounds=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}));assert.ok(bounds.scrollWidth<=bounds.viewport+1,JSON.stringify(bounds));layouts.push({label,...bounds,ok:true});}
  async function home(){await page.locator('[data-action="back"]').click();if(await page.locator('[data-action="exit-confirm"]').count())await page.locator('[data-action="exit-confirm"]').click();}
  try{
   await page.goto(origin+'/index.html');
-  version=await page.evaluate(()=>window.MiauApp?.version||'unknown');
+  assert.equal(await page.evaluate(()=>window.MiauApp.version),version);
   atlases=await page.evaluate(async()=>{
    const output=[];
    const poses=['idle','blink','happy'];
@@ -57,8 +58,55 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   await page.evaluate(()=>localStorage.setItem('miautematicas.progress.v1',JSON.stringify({version:1,stars:112,rounds:30,selectedCat:'ponyo',sound:false,reduceMotion:true,tables:{}})));await page.reload();await page.locator('[data-action="start-dreams"]').click();
   assert.equal(await page.locator('[data-action="select-cat"]').count(),12);await page.locator('.cats-scroll').evaluate(el=>el.scrollTop=el.scrollHeight);await page.screenshot({path:path.join(out,`art-collection-fixture-${version}.png`),fullPage:true});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false);
+  for (const [id, folder] of [['gray', 'nube'], ['ponyo', 'ponyo']]) {
+   // Restoring a pending fourth milestone lets us inspect the scene, then
+   // its matching portrait on Home and in the scrolled collection.
+   await page.evaluate(id => {
+    const dreams = { started: true, stars: { [id]: 24 }, pending: { id, level: 4 } };
+    localStorage.setItem('miautematicas.progress.v1', JSON.stringify({
+     version: 1, stars: 136, selectedCat: id, sound: false, reduceMotion: true, dreams
+    }));
+   }, id);
+   await page.reload();
+   const base = `art/dreams/${folder}/4/`;
+   const scene = page.locator('.achievement-screen .story-scene');
+   assert.equal(await scene.getAttribute('src'), base + 'escena.webp');
+   assert.deepEqual(await scene.evaluate(async img => {
+    await img.decode();
+    return [img.naturalWidth, img.naturalHeight];
+   }), [608, 608]);
+   await scene.screenshot({path: path.join(out, `art-${folder}-scene-${version}.png`)});
+   await page.locator('[data-action="continue-dream"]').click();
+   const portrait = page.locator('.hero-art .dream-cat');
+   assert.equal(await portrait.locator('image').getAttribute('href'), base + 'michi.webp');
+   const bounds = await portrait.evaluate(async el => {
+    const im = new Image();
+    im.src = el.querySelector('image').getAttribute('href');
+    await im.decode();
+    const canvas = document.createElement('canvas');
+    const width = canvas.width = im.naturalWidth, height = canvas.height = im.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(im, 0, 0);
+    const rgba = ctx.getImageData(0, 0, width, height).data;
+    let visible = 0, margin = Math.min(width, height);
+    for (let y=0; y<height; y++) for (let x=0; x<width; x++) {
+     if (rgba[4*(y*width+x)+3] < 128) continue;
+     visible++;
+     margin = Math.min(margin, x, y, width-1-x, height-1-y);
+    }
+    return {width, height, margin, visibleFraction: visible / (width * height)};
+   });
+   assert.deepEqual([bounds.width, bounds.height], [512, 512]);
+   assert.ok(bounds.margin > 0 && bounds.visibleFraction > .15, JSON.stringify(bounds));
+   await portrait.screenshot({path: path.join(out, `art-${folder}-home-${version}.png`)});
+   await page.locator('.collection-banner').click();
+   const card = page.locator(`.cat-card[data-cat="${id}"]`);
+   assert.equal(await card.locator('image').getAttribute('href'), base + 'michi.webp');
+   await card.screenshot({path: path.join(out, `art-${folder}-card-${version}.png`)});
+   helmets.push({folder, portrait: bounds, scene: [608, 608]});
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(badRequests,[]);
  }catch(e){fatal=String(e);}
- fs.writeFileSync(path.join(__dirname,`art-report-${version}.json`),JSON.stringify({date:new Date().toISOString(),appVersion:await page.evaluate(()=>window.MiauApp?.version),scope:'Local PNG decoding in browser; 7 atlases and all 36 cells sampled; profession gallery screenshot uses a 112-star fixture; low alpha allows soft transparent edges',atlases,layouts,errors,badRequests,ok:!fatal,fatal},null,2));
+ fs.writeFileSync(path.join(__dirname,`art-report-${version}.json`),JSON.stringify({date:new Date().toISOString(),appVersion:await page.evaluate(()=>window.MiauApp?.version),scope:'Chromium. Seven local PNG atlases and 36 cells. Fourth-stage WebP scenes, portraits and gallery cards for Nube and Ponyo. Portrait margins use an alpha threshold of 128.',atlases,helmets,layouts,errors,badRequests,ok:!fatal,fatal},null,2));
  await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal){console.error(fatal);process.exitCode=1;}else console.log('PASS: 7 local PNG atlases, 36 cells with visible artwork and transparency, portrait/compact/landscape screenshots, all 12 cats, no HTTP/runtime errors');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

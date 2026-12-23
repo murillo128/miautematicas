@@ -1,5 +1,11 @@
 # Pruebas de Miautemáticas
 
+## Escafandras de Nube y Ponyo en 1.6.1
+
+Ejecuta `node tests/art-check.cjs` para comprobar los dos retratos finales en Inicio y en la galería y las dos escenas de felicitación. La prueba restaura el cuarto logro de cada michi, comprueba los archivos WebP de 608 × 608 y verifica que el dibujo de 512 × 512 queda dentro del retrato, con margen transparente al aplicar un umbral de alfa de 128. El [informe de arte](art-report-1.6.1.json) registra estas medidas. En `tests/screenshots/` quedan las seis capturas para revisar visualmente que el cristal rodea ambas orejas.
+
+La [prueba de los sueños](report-dreams-1.6.1.json) recorre los 48 hitos. La [prueba de galería](report-gallery-1.6.1.json) revisa la presentación en seis tamaños. Los scripts de arte, sueños, galería y privacidad contrastan la versión de la interfaz con `android:versionName` y guardan sus informes por versión para conservar los anteriores. Estas pruebas utilizan Chromium con datos locales.
+
 ## Probar los desbloqueos en la web
 
 El enlace de pruebas abre una partida separada en cada navegador y dirección web. Desde Inicio o Tu pandilla se pueden sumar tres o cinco estrellas sin completar rondas. Si se cruzan dos umbrales, se presentan ambos gatitos en orden. Tras la bienvenida, las estrellas ayudan al compañero seleccionado. Desde Ajustes en esa misma partida se pueden reiniciar las pruebas sin borrar el progreso habitual.

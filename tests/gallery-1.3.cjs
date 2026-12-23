@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const version=require('./version.cjs');
 const web=path.resolve(__dirname,'../web');
 const out=path.join(__dirname,'screenshots');fs.mkdirSync(out,{recursive:true});
 const key='miautematicas.progress.v1';
@@ -57,6 +58,7 @@ const server=http.createServer((req,res)=>{
  let fatal;
  try {
   await page.goto(origin);
+  assert.equal(await page.evaluate(()=>window.MiauApp.version), version);
   await check('Old progress remains intact; twelve catalogue cards preserve the original six IDs',async()=>{
    const fixture=await seed(25);
    assert.deepEqual(await data(),fixture,'Opening the new version must not rewrite valid saved progress');
@@ -179,6 +181,6 @@ const server=http.createServer((req,res)=>{
   await check('No missing resources, browser runtime errors or external requests',async()=>{assert.deepEqual(errors,[]);assert.deepEqual(badResponses,[]);assert.ok(requests.every(url=>url.startsWith(origin+'/')));});
  }catch(e){fatal=String(e);console.error(e);}
  const report={date:new Date().toISOString(),stage:layoutOnly?'pre-art layout and progress':'final targeted regression',appVersion:await page.evaluate(()=>window.MiauApp?.version),browser:browser.version(),scope:layoutOnly?'Pre-art layout and saved-progress QA only; new artwork and quiz regression deliberately deferred. Chromium/local HTTP only.':'Targeted web QA for 1.6: twelve-cat catalogue, old progress fixture, six unlock thresholds, one natural Learn reward, decoded new artwork, isolated gallery scrolling, six quiz responses. Chromium/local HTTP only; no native Android execution or full 180-question repeat.',fixtures:'Saved-progress fixtures use the existing version1 storage key and explicit stars25,31/32,41/42,53/54,68/69,87/88,111/112. These are test states, not earned user progress.',results,quizAnswers,realTiming:timing,atlases:atlasEvidence,layouts,errors,badResponses,externalRequests:requests.filter(u=>!u.startsWith(origin+'/')),screenshots,fatal};
- const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,layoutOnly?'report-gallery-layout-1.6.0.json':'report-gallery-1.6.0.json'),json);
+ const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,`report-gallery${layoutOnly?'-layout':''}-${version}.json`),json);
  await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal)process.exitCode=1;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
