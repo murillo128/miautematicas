@@ -2,7 +2,7 @@
 
 ## Descripciones de la pandilla
 
-Con la web generada, ejecuta `node tests/cat-reader.cjs`. La prueba revisa el árbol de accesibilidad de Chromium en `web/` y `docs/`. Comprueba qué información conserva cada botón, las tarjetas bloqueadas, la selección, los sueños, el desbloqueo doble y la ausencia de presentaciones en los cuatro modos de práctica. La experiencia auditiva con TalkBack y VoiceOver se verifica en dispositivos reales.
+Con la web generada, ejecuta `node tests/cat-reader.cjs`. La prueba revisa el árbol de accesibilidad de Chromium en `web/` y `docs/`. Comprueba qué información conserva cada botón, las tarjetas bloqueadas, la selección, los sueños y la ausencia de presentaciones en los cuatro modos de práctica. Al terminar una ronda con cero, uno o dos gatos nuevos, se comprueban las etiquetas de los retratos y que las descripciones queden fuera del texto seleccionable. La experiencia auditiva con TalkBack y VoiceOver se verifica en dispositivos reales.
 
 ## Estrellas dobles y repaso en 1.7.0
 

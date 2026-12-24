@@ -123,15 +123,37 @@ async function exercise(browser, dir) {
       document.querySelector('[data-action="quiz-next"]').click();
     }
   });
-  const notes = await page.locator('.result-reward .sr-only').allTextContents();
-  assert.equal(notes.length, 2);
-  for (const id of ['tuxedo', 'gray']) {
-    const name = caminos.find(c => c.key === id).nombre;
-    assert.ok(notes.some(t => t.includes(name) && clean(t).includes(descriptions.get(id))), name);
+  // A description belongs to the existing drawing. Clipped text can still
+  // leak into a selection even when the picture looks exactly the same.
+  async function checkResults(ids) {
+    const expected = ids.map(id => caminos.find(c => c.key === id).nombre + '. ' + descriptions.get(id));
+    const images = (await tree()).filter(n => n.role.value === 'image').map(n => n.name?.value);
+    assert.deepEqual(images, expected);
+    const art = page.locator('.result-art');
+    assert.equal(await art.locator('.cat-art').count(), Math.max(1, ids.length));
+    assert.equal(await art.locator('button, a, [tabindex]').count(), 0);
+    const selected = await page.locator('.results-screen').evaluate(el => {
+      const selection = window.getSelection();
+      selection.selectAllChildren(el);
+      const text = selection.toString();
+      selection.removeAllRanges();
+      return text;
+    });
+    for (const desc of descriptions.values()) assert.ok(!clean(selected).includes(desc));
+  }
+  await checkResults(['tuxedo', 'gray']);
+  for (const [stars, ids] of [[2, ['tuxedo']], [0, []]]) {
+    await seed({ stars });
+    await tap('[data-mode="learn"]');
+    await tap('[data-table="2"]');
+    await page.evaluate(() => {
+      for (let i = 0; i < 20; i++) document.querySelector('[data-action="reveal"]').click();
+    });
+    await checkResults(ids);
   }
   assert.deepEqual(errors, []);
   await page.close();
-  console.log('PASS', dir, 'gallery descriptions, locked cards, selection, dream progress, four modes and paired reward');
+  console.log('PASS', dir, 'gallery descriptions, locked cards, selection, dream progress, four modes, reward portraits and text selection');
 }
 
 (async () => {

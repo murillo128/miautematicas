@@ -69,10 +69,10 @@
       const last = discoveries.length === 1 && !nextCat();
       return `<main class="screen results-screen debug-discovery">
         ${header('¡Buen trabajo!')}
-        <div class="result-art" aria-hidden="true">${cat('happy', michi.id)}</div>
+        ${resultArt([michi])}
         <div class="earned-stars" aria-label="${origin.amount} estrellas de prueba">${icon('star').repeat(origin.amount)}</div>
         <h1>¡Hola, ${michi.name}!</h1>
-        <div class="result-reward"><strong>¡${michi.name} se une a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.${discoveryDescription(michi)}</div>
+        <div class="result-reward"><strong>¡${michi.name} se une a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.</div>
         <div class="result-buttons"><button class="primary" data-action="${last ? 'welcome' : 'debug-continue'}">Continuar ${icon('arrow')}</button></div>
       </main>`;
     }
