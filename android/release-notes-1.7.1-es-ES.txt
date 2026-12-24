@@ -1,7 +1,7 @@
 <es-ES>
 ¿Por qué tiene Miso migas en los bigotes? ¿Qué guarda Pixel dentro de su cascabel?
 
-Ahora, con TalkBack, los doce gatitos de Miautemáticas se presentan. Al descubrir a cada michi podrás escuchar cómo es y alguna de sus travesuras. Si quieres volver a escucharlo, búscalo en la galería.
+Ahora, con TalkBack, los doce gatitos de Miautemáticas se presentan. Al descubrir a cada michi podrás escuchar cómo es y alguna de sus travesuras. Puedes volver a escucharlo en la galería.
 
-Las preguntas y el ritmo del juego siguen igual.
+Desde la 1.7.0, TalkBack también puede leer el premio doble de Dividir y los nombres de los dos michis si los desbloqueas a la vez. Si reduces el movimiento, las estrellas aparecen sin animación.
 </es-ES>
