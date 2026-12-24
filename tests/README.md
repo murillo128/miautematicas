@@ -1,5 +1,13 @@
 # Pruebas de Miautemáticas
 
+## Estrellas dobles y repaso en 1.7.0
+
+Ejecuta `node tests/adaptive-1.7.cjs` para comprobar los pesos, el saneamiento de partidas y las probabilidades en 75.000 rondas simuladas con una semilla fija. El motor conserva una prioridad de 0, 1 o 2 por operación. Una respuesta incorrecta la sube un nivel y un acierto la reduce. Los pesos de selección son 1, 2 y 4. Las operaciones relacionadas sin fallos propios reciben un peso de hasta 1,5. Solo se ponderan las dos preguntas adicionales.
+
+Genera antes la edición web en `docs/` como se indica en el README del proyecto. Ejecuta `node tests/division-1.7.cjs` con Playwright y Chromium para comprobar ambas interfaces en nueve tamaños. La prueba verifica el distintivo del inicio, los colores, la recompensa de seis estrellas, los desbloqueos simultáneos de Pixel y Nube, la recuperación de dos felicitaciones al recargar la app y el borrado del historial de repaso. Los datos son ficticios.
+
+El [informe de juego](report-web-1.7.0.json) cubre los umbrales de 4, 5, 7 y 8 aciertos en Dividir, además de las tablas, las mezclas y las transiciones. El [informe de sueños](report-dreams-1.7.0.json) registra los 48 hitos y 294 comprobaciones de pantalla. Se probaron también la [galería](report-gallery-1.7.0.json), su [pie fijo](report-gallery-footer-1.7.0.json) y el [lector de privacidad](report-privacy-1.7.0.json).
+
 ## Expresiones de Ponyo en 1.6.2
 
 Ejecuta `node tests/art-check.cjs` con Playwright y Chromium. La prueba pausa el saludo de Inicio en tres momentos para ver a Ponyo y a Shamsa en reposo, con los ojos cerrados y con la patita levantada. Después comprueba la foto de bienvenida, los cuatro retratos de Ponyo en Inicio y en la galería, sus cuatro felicitaciones y la escafandra de Nube. Guarda las capturas en `tests/screenshots/` y las medidas en `art-report-1.6.2.json`. Revisa en las capturas la expresión de Ponyo, el ajuste del parpadeo y el contorno de las dos escafandras.

@@ -1,6 +1,6 @@
 # Política de privacidad de Miautemáticas
 
-Última actualización: 23 de diciembre de 2026.
+Última actualización: 24 de diciembre de 2026.
 
 Aplicación Android: `com.murillo.miautematicas`.
 
@@ -16,7 +16,9 @@ La aplicación permite practicar multiplicaciones y divisiones con gatitos. No n
 
 Miautemáticas guarda las estrellas conseguidas, los gatitos desbloqueados, el progreso de cada gatito, el gatito elegido, las rondas completadas y el progreso de cada tabla: si se ha aprendido, cuántas rondas se han completado y el mejor resultado. También guarda las preferencias de sonido y movimiento reducido. Si cambia el número de estrellas necesario para desbloquear un gatito, conservas los que ya has conseguido.
 
-Estos datos se utilizan únicamente para conservar el progreso y las preferencias entre sesiones. Se almacenan en el espacio local de la aplicación, protegido por los controles de acceso de Android. No existe una cuenta online ni un servidor del juego que reciba o sincronice este progreso.
+Para adaptar el repaso, se guarda un pequeño contador por cada operación que cuesta más. Los fallos lo aumentan y los aciertos lo reducen hasta borrarlo. No se guarda una lista de respuestas ni el tiempo que tardas en contestar.
+
+El progreso, los contadores de repaso y las preferencias se guardan en el espacio local de la aplicación, protegido por los controles de acceso de Android. No existe una cuenta online ni un servidor del juego que reciba o sincronice este progreso.
 
 ## Datos, permisos y terceros
 

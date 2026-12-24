@@ -1,5 +1,13 @@
 # Cambios de Miautemáticas
 
+## 1.7.0 · ¡Doble de estrellas!
+
+La tarjeta Dividir indica la recompensa doble con una estrella violeta y el distintivo ×2. Las estrellas aparecen por parejas al terminar la ronda. Se ganan 2 con hasta 4 aciertos, 4 con 5 a 7 aciertos y 6 con 8 a 10 aciertos. Si una ronda desbloquea dos gatitos, aparecen juntos. Si alcanza dos hitos de una profesión, se muestran ambas escenas en orden, incluso al cerrar y volver a abrir el juego entre las dos.
+
+Todas revueltas y Dividir siguen pasando por las ocho tablas del 2 al 9. Las dos preguntas restantes se eligen con una ligera preferencia por las operaciones que más cuestan. Cada acierto reduce esa preferencia. Los contadores se guardan solo en el dispositivo y se restablecen al borrar el progreso.
+
+Android conserva el paquete `com.murillo.miautematicas` y la firma de subida, con código de versión 14. La edición web actualiza su copia sin conexión. Se mantienen los desbloqueos, las estrellas y los avances anteriores.
+
 ## 1.6.2 · La nueva mirada de Ponyo
 
 Ponyo conserva su nariz chata y sus ojos color miel, ahora con una expresión más tranquila. La nueva carita aparece en el saludo, el parpadeo, el retrato en reposo y la foto de los doce gatitos. También se han renovado los cuatro retratos, las escenas y las tarjetas de su sueño «El océano de Ponyo». La escafandra sigue cubriendo las dos orejas.

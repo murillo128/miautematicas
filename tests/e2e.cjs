@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const version = require('./version.cjs');
 const root = path.resolve(__dirname, '../web');
 const out = path.join(__dirname, 'screenshots');
 fs.mkdirSync(out, { recursive: true });
@@ -56,7 +57,7 @@ async function choose(p,correct = true) {
   }
   return {q,answer,selected};
 }
-async function screenshot(p,name) {const file=path.join(out,name);await p.screenshot({path:file,fullPage:true});screenshots.push(path.relative(__dirname,file));}
+async function screenshot(p,name) {const file=path.join(out,`v${version}-${name}`);await p.screenshot({path:file,fullPage:true});screenshots.push(path.relative(__dirname,file));}
 async function bar(p) {
   return p.locator('.answer-countdown').evaluate(el=>{
     const t=el.getBoundingClientRect(),f=el.querySelector('#answer-countdown-fill').getBoundingClientRect();
@@ -82,7 +83,7 @@ async function bar(p) {
   async function check(name,fn,page=p) {
     const t=Date.now();
     try {await fn();results.push({name,ok:true,ms:Date.now()-t});console.log('PASS '+name);}
-    catch(e){results.push({name,ok:false,error:String(e),ms:Date.now()-t});console.error('FAIL '+name,e);await screenshot(page,'v1.3.1-failure-'+results.length+'.png');throw e;}
+    catch(e){results.push({name,ok:false,error:String(e),ms:Date.now()-t});console.error('FAIL '+name,e);await screenshot(page,'failure-'+results.length+'.png');throw e;}
   }
   async function round(mode,table,wrong=0) {
     await home(f);
@@ -125,14 +126,19 @@ async function bar(p) {
     if(mode==='single')assert.deepEqual([...singleFactors].sort((a,b)=>a-b),[1,2,3,4,5,6,7,8,9,10]);
     else {assert.deepEqual([...firstFactors].sort((a,b)=>a-b),[2,3,4,5,6,7,8,9]);assert.equal(pairs.size,10,'No repeated pair inside one mixed/division round');}
     await f.locator('.results-screen').waitFor();
-    const score=10-wrong,earned=score>=8?3:score>=5?2:1;
-    assert.match(await f.locator('.result-description').innerText(),new RegExp(`acertado ${score}\\.`));
+    const score=10-wrong;
+    const tier=score>=8?2:score>=5?1:0;
+    const earned=(mode==='divide'?[2,4,6]:[1,2,3])[tier];
+    assert.match(await f.locator('.result-description').innerText(),new RegExp(`acertado ${score} de 10\\.`));
+    assert.equal(await f.locator('.earned-stars svg').count(),earned);
+    assert.ok((await f.locator('.earned-stars').getAttribute('aria-label')).includes(earned+' estrella'));
     assert.equal((await data(f)).stars,before.stars+earned);
     assert.equal((await data(f)).rounds,before.rounds+1);
     await f.clock.runFor(5000);assert.equal((await data(f)).stars,before.stars+earned,'No duplicate completion reward');
   }
   try {
     await p.goto(origin);await p.evaluate(()=>document.fonts.ready);
+    assert.equal(await p.evaluate(()=>window.MiauApp.version),version);
     await f.clock.install({time:new Date('2026-12-13T12:00:00Z')});
     await f.clock.pauseAt(new Date('2026-12-13T12:00:01Z'));
     await f.goto(origin);
@@ -149,7 +155,7 @@ async function bar(p) {
       assert.ok(b1.ratio<b0.ratio-.2&&b1.ratio>.2,JSON.stringify({b0,b1}));
       assert.ok(Math.abs(b1.left-b0.left)<1,'The left edge must stay fixed');
       assert.ok(b1.right<b0.right-20,'The right edge must retract leftward');
-      await screenshot(p,'v1.3.1-correct-feedback.png');
+      await screenshot(p,'correct-feedback.png');
       await p.waitForFunction(old=>document.querySelector('.game-progress span')?.textContent.trim()!==old,initial,{timeout:2500});
       const elapsed=await p.evaluate(()=>performance.now()-window.qaAnswerAt);
       timing.push({outcome:'correct',advance:'automatic',elapsedMs:Math.round(elapsed)});
@@ -167,7 +173,7 @@ async function bar(p) {
       });
       assert.ok(tones.wrong[0]>tones.wrong[1]+35&&Math.abs(tones.wrong[1]-tones.wrong[2])<35,'The wrong answer should have a red border');
       assert.ok(tones.correct[1]>tones.correct[0]+10&&tones.correct[1]>tones.correct[2],'The solution should have a green background');
-      await screenshot(p,'v1.3.1-incorrect-feedback.png');
+      await screenshot(p,'incorrect-feedback.png');
       const observedAt=Date.now();await p.waitForTimeout(2400);
       assert.equal(await progress(p),initial,'An incorrect answer must never auto-advance');
       assert.equal(Number((await equation(p)).answer),chosen.answer);
@@ -182,7 +188,9 @@ async function bar(p) {
       for(let table=1;table<=10;table++)await round('single',table,table===1?10:table===2?6:table===3?5:table===4?2:0);
     },f);
     await check('40 mixed questions: factors and distractors2..9, three unique choices',async()=>{for(let i=0;i<4;i++)await round('mixed',null,i);},f);
-    await check('40 exact divisions: divisor, quotient and choices2..9',async()=>{for(let i=0;i<4;i++)await round('divide',null,i);},f);
+    await check('40 exact divisions: operands and choices in range, double stars at the 4/5 and 7/8 boundaries',async()=>{
+      for(const correct of [4,5,7,8]) await round('divide',null,10-correct);
+    },f);
     await check('Learn retains ascending factors, tap to reveal or advance and five-second reveal',async()=>{
       await home(f);await start(f,'learn');
       assert.deepEqual(await a(f,'table').evaluateAll(ns=>ns.map(n=>Number(n.dataset.table))),[1,2,3,4,5,6,7,8,9,10]);
@@ -244,7 +252,9 @@ async function bar(p) {
     await check('Earned stars, selected kitten and mute preference survive reload',async()=>{
       const before=await data(f);await click(f,'cats');await f.locator('[data-action="select-cat"][data-cat="calico"]').click();await home(f);
       await click(f,'settings');await click(f,'setting-sound');await click(f,'close-modal');await f.reload();
-      const after=await data(f);assert.equal(after.stars,before.stars);assert.equal(after.selectedCat,'calico');assert.equal(after.sound,false);
+      const after=await data(f);
+      assert.deepEqual(after.practice,before.practice,'Changing companion or muting must preserve practice records');
+      assert.equal(after.stars,before.stars);assert.equal(after.selectedCat,'calico');assert.equal(after.sound,false);
       await start(f,'single',1);assert.equal(await a(f,'mute').getAttribute('aria-label'),'Activar sonidos');await home(f);
     },f);
     await check('Feedback and next button stay readable and reachable on small phones and landscape',async()=>{
@@ -268,7 +278,7 @@ async function bar(p) {
             const b=await bar(f);assert.ok(b.insideButton&&Math.abs(b.buttonBottom-b.bottom)<=2);
             assert.equal(b.height,4);
           } else assert.equal(await f.locator('.answer-countdown').count(),0);
-          await screenshot(f,'v1.3.1-'+(correct?'correct':'incorrect')+'-'+width+'x'+height+'.png');
+          await screenshot(f,(correct?'correct':'incorrect')+'-'+width+'x'+height+'.png');
           await click(f,'quiz-next');assert.equal((await equation(f)).answer,'?');
         }
         await home(f);
@@ -292,7 +302,7 @@ async function bar(p) {
         assert.ok(result.docW<=width+1&&result.bodyW<=width+1,'Horizontal overflow '+JSON.stringify(result));
         assert.equal(await a(p,'mode').count(),4);
         assert.ok(result.controls.every(r=>r.left>=-1&&r.top>=-1&&r.right<=width+1&&r.bottom<=height+1&&r.width>0&&r.height>0&&r.hit),'Clipped/covered home control '+JSON.stringify(result));
-        await screenshot(p,`v1.3.1-home-${width}x${height}.png`);
+        await screenshot(p,`home-${width}x${height}.png`);
       }
     });
     await check('Home bottom actions remain clickable and do not leave stale home layout',async()=>{
@@ -302,6 +312,6 @@ async function bar(p) {
     await check('No browser runtime errors or external requests',async()=>{assert.deepEqual(errors,[]);assert.ok(requests.every(url=>url.startsWith(origin+'/')));});
   }catch(e){fatal=String(e);}
   const report={date:new Date().toISOString(),appVersion:await p.evaluate(()=>window.MiauApp?.version),browser:browser.version(),scope:'Bundled web app via local HTTP. Real clock verifies the two-second correct-answer advance, persistent incorrect-answer feedback and button-border geometry. Controlled browser clock covers all 180 sampled questions, manual/early navigation, scoring and pauses. No Android device/emulator test.',results,sampledQuestions:sampled,totalSampledQuestions:Object.values(sampled).reduce((a,b)=>a+b,0),realTiming:timing,layouts,answerLayouts,errors,externalRequests:requests.filter(url=>!url.startsWith(origin+'/')),screenshots,fatal};
-  const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,`report-web-${report.appVersion||'unknown'}.json`),json);
+  const json=JSON.stringify(report,null,2);fs.writeFileSync(path.join(__dirname,`report-web-${version}.json`),json);
   await browser.close();await new Promise(resolve=>server.close(resolve));if(fatal)process.exitCode=1;
 })().catch(err=>{console.error(err);server.close();process.exitCode=1;});

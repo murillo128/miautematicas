@@ -169,7 +169,7 @@ async function exercise(browser) {
     assert.equal((await data()).stars, 151);
     assert.equal(stars(await data(), 'ponyo'), 24);
   });
-  await check('Legacy stars do not count twice. Switching companions and relaunching preserves separate scores.', async () => {
+  await check('Legacy stars do not count twice. Division doubles the selected companion’s reward once across reloads.', async () => {
     await seed({ ...fixture, stars: 400, unlockedCats: ids });
     await act('start-dreams');
     await select('ginger');
@@ -186,28 +186,34 @@ async function exercise(browser) {
     assert.equal(stars(before, 'ginger'), 1);
     assert.equal(stars(before, 'ponyo'), 2);
     assert.equal(before.selectedCat, 'ponyo');
-    await finish('divide');
+    await finish('divide', 5);
     await art('ponyo/1/escena.webp');
     const pending = await data();
-    assert.equal(stars(pending, 'ponyo'), 5);
+    assert.equal(pending.stars, 407);
+    assert.equal(stars(pending, 'ginger'), 1);
+    assert.equal(stars(pending, 'ponyo'), 6);
+    assert.deepEqual(pending.dreams.pending, { id: 'ponyo', level: 1 });
     await page.reload();
     assert.equal(await count('.achievement-screen'), 1);
+    await art('ponyo/1/escena.webp');
     await act('continue-dream');
     assert.equal(await count('.home-screen'), 1);
     await page.reload();
     assert.equal(await count('.achievement-screen'), 0);
-    assert.equal(stars(await data(), 'ponyo'), 5);
-    assert.equal((await data()).stars, 406);
+    assert.equal(stars(await data(), 'ponyo'), 6);
+    assert.equal((await data()).stars, 407);
+    assert.equal((await data()).dreams.pending, undefined);
     await art('ponyo/2/michi.webp');
     await art('ponyo/2/objeto.webp');
     await act('cats');
-    assert.match(await text('[data-cat="ponyo"]'), /Faltan 3 estrellas/);
+    assert.match(await text('[data-cat="ponyo"]'), /Faltan 2 estrellas/);
     assert.match(await text('[data-cat="ginger"]'), /Faltan 2 estrellas/);
     assert.match(await text('[data-cat="shamsa"]'), /Faltan 3 estrellas/);
     await act('back');
-    await finish('mixed');
+    await finish('mixed', 5);
     await art('ponyo/2/escena.webp');
     assert.equal(stars(await data(), 'ponyo'), 8);
+    assert.equal((await data()).stars, 409);
   });
 
   // The next 96 rounds are uninterrupted. Only the game writes progress.

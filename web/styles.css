@@ -335,3 +335,36 @@ body.on-cats .toast{bottom:calc(88px + var(--safe-bottom));font-size:12px;paddin
   .gallery-reward br{display:none}
   body.on-cats .toast{bottom:calc(60px + var(--safe-bottom))}
 }
+
+/* Violet stars identify division rewards. They still count towards one total. */
+.home-screen .double-badge{
+  display:inline-flex;align-items:center;gap:3px;position:absolute;
+  right:clamp(9px,1.7dvh,17px);top:clamp(9px,1.7dvh,17px);
+  border-radius:20px;padding:3px 8px 3px 5px;color:#593c85;background:#f5edff;
+  font-size:clamp(12px,1.9dvh,16px);font-weight:800;line-height:1.1;
+}
+.double-badge .icon,.results-screen[data-mode="divide"] .earned-stars .icon{
+  fill:#bc99ff;stroke:#654393;
+}
+.double-badge .icon{width:1.36em;height:1.36em}
+.home-screen .divide p strong,.double-note,.results-screen[data-mode="divide"] .result-description strong{
+  color:#603c88;font-weight:800;
+}
+.home-screen .divide p strong{letter-spacing:-.12px;white-space:nowrap}
+@media(orientation:portrait) and (max-width:619px){
+  .home-screen .mode-card h3{font-size:min(clamp(15px,2.4dvh,20px),4.4vw)}
+  .home-screen .mode-card p{font-size:min(clamp(10.5px,1.65dvh,13px),3.45vw)}
+}
+.results-screen[data-mode="divide"] .earned-stars{gap:clamp(2px,1.6vw,8px)}
+.results-screen[data-mode="divide"] .earned-stars .icon{width:min(11vw,38px);height:min(11vw,38px)}
+/* Reveal the stars in pairs. Reduced motion shows the full award immediately. */
+.results-screen[data-mode="divide"] .earned-stars .icon:nth-child(2){animation-delay:0s}
+.results-screen[data-mode="divide"] .earned-stars .icon:nth-child(3),
+.results-screen[data-mode="divide"] .earned-stars .icon:nth-child(4){animation-delay:.15s}
+.results-screen[data-mode="divide"] .earned-stars .icon:nth-child(n+5){animation-delay:.3s}
+body.reduce-motion .earned-stars .icon{animation:none}
+@media(prefers-reduced-motion:reduce){.earned-stars .icon{animation:none}}
+.results-screen .result-art.result-pair .cat-art{width:min(48%,180px);height:auto}
+@media(orientation:landscape) and (max-height:340px){
+  .home-screen .double-badge{display:none}
+}

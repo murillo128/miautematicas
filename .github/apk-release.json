@@ -1,43 +1,43 @@
 {
-  "version": "1.6.2",
-  "tag": "v1.6.2",
-  "filename": "Miautematicas-1.6.2.aab",
-  "size_bytes": 30379888,
-  "sha256": "9e576db6322e83ee00f8e1e7c83846a4d66b702f35578093b50146992b1c65eb",
+  "version": "1.7.0",
+  "tag": "v1.7.0",
+  "filename": "Miautematicas-1.7.0.aab",
+  "size_bytes": 30382190,
+  "sha256": "e6bba0cc7fc857998b5156682d4ecf31c6febbaf8082c304ef8376cb380ba911",
   "application_id": "com.murillo.miautematicas",
   "min_sdk_version": 24,
   "target_sdk_version": 36,
-  "release_notes": "Versión 1.6.2 · versionCode 13.\n\n¡Ponyo estrena una mirada más dulce! Podrás verla en sus animaciones, en la foto de los doce gatitos y en las cuatro aventuras de su sueño de ser oceanógrafa.\n\nSe conservan tus estrellas, los michis que has descubierto y el progreso de cada sueño. Este Android App Bundle mantiene el identificador com.murillo.miautematicas y el certificado de subida original.",
+  "release_notes": "Versión 1.7.0 · versionCode 14.\n\n¡En Dividir ganas el doble de estrellas! Busca la estrella violeta en el inicio. En cada ronda de divisiones puedes ganar 2, 4 o 6 estrellas. Si alcanzas dos pasos del sueño de tu gatito a la vez, verás las dos felicitaciones.\n\nEn Todas revueltas y Dividir, las operaciones que más te cuestan vuelven a salir un poquito más a menudo. Conservas tus gatitos, tus estrellas y el progreso de cada sueño.",
   "parts": [
     {
       "size_bytes": 6000000,
-      "sha256": "0af1b1dec120063f6ec02a2de73a33869cd1807874f1fa9bdf15fd82ef51c8cf",
-      "blob_sha": "e12fb5f8023df5a784b6fc008e18c3bb7f524098"
+      "sha256": "b630cd73b798e384261994bf0178fce72952cfa288b7f1b8fdad5c5cdaf27ff1",
+      "blob_sha": "d6840cefd7ab1ead54f275b4e907f97705743269"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "c090c0f118a694a8290a76beb767e065f2a08ad4af55845d987ff274fb2bd25a",
-      "blob_sha": "2085d0a72969da139a3ca58a9f6c2e4e8678e4c6"
+      "sha256": "6dc244a1e416c050b1a55b4344719f6edf854f98a75c632eea26eb74050e1e0f",
+      "blob_sha": "f4f75370c473d74bed6cc61a2af2cdfc7f97aed9"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "942733ce7b54a1cefae455d9104cd1c3c6036e8731fed2c7ab5e2ec37911d8fb",
-      "blob_sha": "1491983392f03d7d09a28b4d3b14f32e4df6029f"
+      "sha256": "011f56b1f395510648c9da51948a1e7ab0535b05ab6b763b935a4c9fef9392e3",
+      "blob_sha": "32bc028eff77a82cb4a1f8dfd4dd1c97b65542e8"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "868735c0453fbfb708b50c44cd1563f245a61e810014a880142649d3a7d617a7",
-      "blob_sha": "352bd6e9161471493e53e33a7c2e481686685268"
+      "sha256": "8601687592eca70433a072db2015b126b3ba83b205b9ffca0301be1ab26abf94",
+      "blob_sha": "269baacfa25c219be2a82343af8d708187202938"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "08896f1b3562b5e729381407a014b8ad703a63cb58f0caa47d2ae4d85dddcb59",
-      "blob_sha": "ef71a941ee7b362bfb66b6f4404793a03cb5c21f"
+      "sha256": "77ce0631ca5a691c4fdcfbacb08cff42dbd01c0c721979ae64f4677a0581f430",
+      "blob_sha": "fb08dd12e59ebb8ae1babf7731e34eac79810d5e"
     },
     {
-      "size_bytes": 379888,
-      "sha256": "a69e291a159bfad94132c9d474ef010ad7287e5cbf691cc6708a2672bb74c5a2",
-      "blob_sha": "da9ae9d49d524ab68fec5c8407a012ce00be92d7"
+      "size_bytes": 382190,
+      "sha256": "2d10ddc8eef36aa67776e3a80d7507170500d62caa347e885b3d93be92ce6c82",
+      "blob_sha": "7aa367a69555b52f6b64ddb09fb209f34b573f45"
     }
   ]
 }

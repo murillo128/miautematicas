@@ -22,8 +22,14 @@ window.MiauDreams = function (cats, icon, header) {
       if (Number.isInteger(n) && n > 0) progress.stars[id] = Math.min(n, ceiling);
     }
     const p = saved.pending;
-    if (p && cats.some(c => c.id === p.id) && p.level > 0 && p.level === level(progress.stars[p.id])) {
-      progress.pending = { id: p.id, level: p.level };
+    if (p && cats.some(c => c.id === p.id)) {
+      const current = level(progress.stars[p.id]);
+      if (p.level > 0 && p.level === current) {
+        progress.pending = { id: p.id, level: current };
+      } else if (p.level === 1 && p.nextLevel === 2 && progress.stars[p.id] === goals[1]) {
+        // A six-star division round can take a cat from 2 to 8 in one go.
+        progress.pending = { id: p.id, level: 1, nextLevel: 2 };
+      }
     }
     return progress;
   }
@@ -31,8 +37,21 @@ window.MiauDreams = function (cats, icon, header) {
     const before = progress.stars[id];
     const after = Math.min(ceiling, before + earned);
     progress.stars[id] = after;
-    // The biggest reward is three, smaller than the gap between any two goals.
-    if (level(after) > level(before)) progress.pending = { id, level: level(after) };
+    const first = level(before) + 1;
+    const final = level(after);
+    if (first <= final) {
+      progress.pending = { id, level: first };
+      if (first < final) progress.pending.nextLevel = final;
+    }
+  }
+  function advance(progress) {
+    const { id, level: current, nextLevel } = progress.pending;
+    if (nextLevel > current) {
+      progress.pending = { id, level: nextLevel };
+      return true;
+    }
+    delete progress.pending;
+    return false;
   }
   function status(progress, id) {
     const path = catalog[id];
@@ -144,5 +163,5 @@ window.MiauDreams = function (cats, icon, header) {
       <button class="primary story-next" data-action="continue-dream">Continuar ${icon('arrow')}</button>
     </main>`;
   }
-  return { start, restore, award, complete, portrait, token, banner, gallery, roundMessage, welcome, achievement };
+  return { start, restore, award, advance, complete, portrait, token, banner, gallery, roundMessage, welcome, achievement };
 };

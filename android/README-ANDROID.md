@@ -1,14 +1,14 @@
-# Miautemáticas 1.6.2 para Android
+# Miautemáticas 1.7.0 para Android
 
-La entrega para Play Console es el Android App Bundle firmado `Miautematicas-1.6.2.aab`. El APK universal derivado sirve para instalar y probar el juego en Android. La aplicación conserva `com.murillo.miautematicas` y usa `versionName="1.6.2"`, `versionCode="13"`, SDK mínimo 24 y SDK de destino y compilación 36. Requiere Android 7.0 o posterior con Android System WebView actualizado.
+La entrega para Play Console es el Android App Bundle firmado `Miautematicas-1.7.0.aab`. El APK universal derivado sirve para instalar y probar el juego en Android. La aplicación conserva `com.murillo.miautematicas` y usa `versionName="1.7.0"`, `versionCode="14"`, SDK mínimo 24 y SDK de destino y compilación 36. Requiere Android 7.0 o posterior con Android System WebView actualizado.
 
-## Los sueños de la pandilla
+## Repaso y estrellas dobles
 
-La versión 1.6.2 actualiza el aspecto de Ponyo en la colección, en la foto de la pandilla y en los cuatro pasos de su sueño de ser oceanógrafa. Cada paso incluye su propio retrato y una escena de felicitación. Se mantienen los requisitos de desbloqueo y las recompensas.
+Las rondas de división otorgan 2, 4 o 6 estrellas violetas. Al alcanzar dos hitos se guarda primero la pareja de felicitaciones y luego la segunda, para poder continuar tras una interrupción. Los aciertos y fallos de rondas terminadas ajustan la probabilidad de dos preguntas de Todas revueltas y Dividir. Los contadores se almacenan en la partida local.
 
 Después de conocer a los doce gatitos se abren las profesiones. Las nuevas estrellas ayudan al compañero elegido. Cada michi tiene cuatro hitos y conserva su avance cuando se elige a otro. La aplicación incluye las ilustraciones y los sonidos para jugar sin conexión, sin permisos de red ni herramientas de seguimiento.
 
-La versión 1.6.2 conserva el certificado, el origen local del WebView y la clave `miautematicas.progress.v1`. Al actualizar desde 1.4.x, 1.5.0, 1.6.0 o 1.6.1 por el mismo canal de instalación se conservan los gatos, las estrellas, el compañero, los ajustes y los avances de cada profesión. Las partidas de la antigua aplicación `com.miaumaticas.app`, usada hasta 1.3.3, siguen separadas.
+La versión 1.7.0 conserva el certificado, el origen local del WebView y la clave `miautematicas.progress.v1`. Al actualizar desde 1.4.x, 1.5.0 o 1.6.x por el mismo canal de instalación se conservan los gatos, las estrellas, el compañero, los ajustes y los avances de cada profesión. Las partidas de la antigua aplicación `com.miaumaticas.app`, usada hasta 1.3.3, siguen separadas.
 
 ## Compilar
 
@@ -21,13 +21,19 @@ chmod +x build-android.sh build-bundle.sh
 ./build-bundle.sh
 ```
 
-Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.6.2.aab`, junto con el APK universal derivado `dist/Miautematicas-1.6.2.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
+Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.7.0.aab`, junto con el APK universal derivado `dist/Miautematicas-1.7.0.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
 
-El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. Se reutiliza la clave de subida original recuperada en 1.4.0. El [recibo de 1.6.2](release-1.6.2.json) registra las comprobaciones y las huellas de ambos archivos. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
+El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. Se reutiliza la clave de subida original recuperada en 1.4.0. El [recibo de 1.7.0](release-1.7.0.json) registra las comprobaciones y las huellas de ambos archivos. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
 
 Antes de empaquetar, `python3 scripts/prepare-dreams.py --check` comprueba que el catálogo y las ilustraciones de los 48 hitos coinciden con los originales y que está incluida la foto de la pandilla. Si cambias el catálogo o el arte de las profesiones, ejecuta `python3 scripts/prepare-dreams.py` desde la raíz para sincronizar los recursos del juego.
 
 Para el APK, `verify-android.py` comprueba la identidad vigente, versión y SDK, el certificado, las firmas, la alineación y los recursos web incluidos, y escribe `dist/build-info.json`. Puede invocarse con `python3 verify-android.py`. La verificación del AAB queda registrada por `verify-bundle.py` en `dist/bundle-info.json`. Ambos scripts comprueban los archivos sin ejecutar la aplicación en Android.
+
+## Verificación de la entrega 1.7.0
+
+El AAB firmado ocupa 30.382.190 bytes y el APK derivado, 30.369.773. Se verificaron la estructura, el certificado original, las firmas, la actividad de arranque y la coincidencia de los 167 recursos de ambos paquetes con la carpeta de origen. Se conserva la configuración sin permisos.
+
+En Chromium se cargaron los recursos extraídos de los APK 1.6.2 y 1.7.0 con el mismo origen. Una partida de demostración conservó los doce gatitos, los ajustes, el progreso de las tablas y una felicitación de Ponyo. Tras la actualización, una ronda perfecta de divisiones sumó seis estrellas al total y al sueño de Ponyo. La prueba terminó con 150 estrellas y 51 rondas. No se ejecutó el APK en un dispositivo Android ni se envió a Play Console.
 
 ## Verificación de la entrega 1.6.2
 
