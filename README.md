@@ -97,4 +97,6 @@ En Safari, abre Compartir, elige Añadir a pantalla de inicio y activa Abrir com
 
 Si aún ves una versión anterior, usa el enlace de actualización de [GitHub Pages](https://murillo128.github.io/miautematicas/actualizar.html) o [ChatGPT Sites](https://miautematicas.aridblimp64.chatgpt.site/actualizar.html) en tu navegador habitual. Si juegas desde un icono instalado, abre el juego con conexión, espera a que descargue la nueva versión y vuelve a abrirlo desde ese mismo icono. Conserva los datos del sitio. Puedes consultar el número de versión en Ajustes.
 
+La pantalla de resultados se adapta al espacio que dejan las barras del navegador. Sus ajustes de tamaño se mantienen en `pwa/results.css` y se añaden al generar la web. Para comprobarlos ejecuta `node tests/results-web.cjs` con Playwright y Chromium.
+
 La edición web comparte la interfaz y los recursos de `web/`. Actualiza las ilustraciones y el catálogo desde `assets/profesiones/` con `python3 scripts/prepare-dreams.py`. Para generar la web ejecuta `python3 pwa/build.py` y copia el contenido de `dist/pwa/` en `docs/` sin borrar `docs/privacidad/`. GitHub Pages publica `main` desde `/docs`. La otra dirección se actualiza por separado con el mismo contenido de `dist/pwa/`. La web prepara cada actualización completa antes de activarla y espera a que vuelvas al inicio para recargar una partida en curso.

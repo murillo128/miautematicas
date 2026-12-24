@@ -1,5 +1,9 @@
 # Pruebas de Miautemáticas
 
+## Resultados en el navegador
+
+Con la edición web generada en `docs/`, ejecuta `node tests/results-web.cjs` con Playwright y Chromium. La prueba termina rondas de Dividir y Aprender y cambia el tamaño de la pantalla con el resultado abierto. Comprueba los premios de uno y dos gatitos, que los textos y los retratos están a la vista y que se pueden tocar los tres botones sin desplazarse.
+
 ## Descripciones de la pandilla
 
 Con la web generada, ejecuta `node tests/cat-reader.cjs`. La prueba revisa el árbol de accesibilidad de Chromium en `web/` y `docs/`. Comprueba qué información conserva cada botón, las tarjetas bloqueadas, la selección, los sueños y la ausencia de presentaciones en los cuatro modos de práctica. Al terminar una ronda con cero, uno o dos gatos nuevos, se comprueban las etiquetas de los retratos y que las descripciones queden fuera del texto seleccionable. La experiencia auditiva con TalkBack y VoiceOver se verifica en dispositivos reales.

@@ -53,6 +53,7 @@ replace('app.js', '¿Borrar todo el progreso?', "${debug ? '¿Reiniciar solo las
 replace('app.js', 'Empezarás de nuevo con Miso.',
         "Empezarás de nuevo con Miso.${debug ? ' Tu partida habitual se conserva.' : ''}")
 with (out/'styles.css').open('a') as css:
+    css.write('\n' + (src/'results.css').read_text())
     css.write('\n' + (src/'debug.css').read_text())
 # Keep the recovery page outside the cache, even on successive builds.
 shutil.copyfile(src/'actualizar.html',out/'actualizar.html')
