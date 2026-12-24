@@ -1,10 +1,10 @@
-# Miautemáticas 1.7.0 para Android
+# Miautemáticas 1.7.1 para Android
 
-La entrega para Play Console es el Android App Bundle firmado `Miautematicas-1.7.0.aab`. El APK universal derivado sirve para instalar y probar el juego en Android. La aplicación conserva `com.murillo.miautematicas` y usa `versionName="1.7.0"`, `versionCode="14"`, SDK mínimo 24 y SDK de destino y compilación 36. Requiere Android 7.0 o posterior con Android System WebView actualizado.
+La entrega para Play Console es el Android App Bundle firmado `Miautematicas-1.7.1.aab`. El APK universal derivado sirve para instalar y probar el juego en Android. La aplicación conserva `com.murillo.miautematicas` y usa `versionName="1.7.1"`, `versionCode="15"`, SDK mínimo 24 y SDK de destino y compilación 36. Requiere Android 7.0 o posterior con Android System WebView actualizado.
 
-## Lectores de pantalla en la próxima compilación
+## Lectores de pantalla en 1.7.1
 
-El código compartido incluye breves descripciones de los gatitos desbloqueados. Para comprobarlas con TalkBack, recorre la galería antes y después de abrir los sueños. Comprueba también un desbloqueo doble en Dividir y que las descripciones no se repitan durante las preguntas. Esta mejora es posterior al paquete 1.7.0.
+El código compartido incluye breves descripciones de los gatitos desbloqueados. Para comprobarlas con TalkBack, recorre la galería antes y después de abrir los sueños. Comprueba también un desbloqueo doble en Dividir y que las descripciones no se repitan durante las preguntas.
 
 ## Repaso y estrellas dobles
 
@@ -12,7 +12,7 @@ Las rondas de división otorgan 2, 4 o 6 estrellas violetas. Al alcanzar dos hit
 
 Después de conocer a los doce gatitos se abren las profesiones. Las nuevas estrellas ayudan al compañero elegido. Cada michi tiene cuatro hitos y conserva su avance cuando se elige a otro. La aplicación incluye las ilustraciones y los sonidos para jugar sin conexión, sin permisos de red ni herramientas de seguimiento.
 
-La versión 1.7.0 conserva el certificado, el origen local del WebView y la clave `miautematicas.progress.v1`. Al actualizar desde 1.4.x, 1.5.0 o 1.6.x por el mismo canal de instalación se conservan los gatos, las estrellas, el compañero, los ajustes y los avances de cada profesión. Las partidas de la antigua aplicación `com.miaumaticas.app`, usada hasta 1.3.3, siguen separadas.
+La versión 1.7.1 conserva el certificado, el origen local del WebView y la clave `miautematicas.progress.v1`. Al actualizar desde 1.4.x, 1.5.0, 1.6.x o 1.7.0 por el mismo canal de instalación se conservan los gatos, las estrellas, el compañero, los ajustes y los avances de cada profesión. Las partidas de la antigua aplicación `com.miaumaticas.app`, usada hasta 1.3.3, siguen separadas.
 
 ## Compilar
 
@@ -25,13 +25,19 @@ chmod +x build-android.sh build-bundle.sh
 ./build-bundle.sh
 ```
 
-Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.7.0.aab`, junto con el APK universal derivado `dist/Miautematicas-1.7.0.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
+Las herramientas fijadas son la plataforma Android 36, revisión 2; Build Tools 35.0.0 para D8, `apksigner` y `zipalign`; AAPT2 8.13.2-14304508 de Google Maven; y bundletool 1.18.3. Si ya tienes un SDK compatible puedes definir `MIAU_ANDROID_SDK` apuntando a su carpeta. `build-bundle.sh` llama a `build-android.sh --bundle` y genera `dist/Miautematicas-1.7.1.aab`, junto con el APK universal derivado `dist/Miautematicas-1.7.1.apk`. Para preparar solo un APK puedes ejecutar `./build-android.sh`.
 
-El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. Se reutiliza la clave de subida original recuperada en 1.4.0. El [recibo de 1.7.0](release-1.7.0.json) registra las comprobaciones y las huellas de ambos archivos. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
+El AAB está destinado a Play Console y no es un archivo instalable directamente en Android. Se reutiliza la clave de subida original recuperada en 1.4.0. El [recibo de 1.7.1](release-1.7.1.json) registra las comprobaciones y las huellas de ambos archivos. La firma de subida del AAB y la firma aplicada por Google Play a los APK distribuidos dependen de la configuración de Play App Signing.
 
 Antes de empaquetar, `python3 scripts/prepare-dreams.py --check` comprueba que el catálogo y las ilustraciones de los 48 hitos coinciden con los originales y que está incluida la foto de la pandilla. Si cambias el catálogo o el arte de las profesiones, ejecuta `python3 scripts/prepare-dreams.py` desde la raíz para sincronizar los recursos del juego.
 
 Para el APK, `verify-android.py` comprueba la identidad vigente, versión y SDK, el certificado, las firmas, la alineación y los recursos web incluidos, y escribe `dist/build-info.json`. Puede invocarse con `python3 verify-android.py`. La verificación del AAB queda registrada por `verify-bundle.py` en `dist/bundle-info.json`. Ambos scripts comprueban los archivos sin ejecutar la aplicación en Android.
+
+## Verificación de la entrega 1.7.1
+
+El AAB firmado ocupa 30.383.787 bytes y el APK universal derivado, 30.369.773. Bundletool validó la estructura. Las comprobaciones confirmaron la firma de subida original, la identidad de la aplicación y la coincidencia de los 167 recursos con sus originales en ambos paquetes.
+
+La prueba de lectores de pantalla en Chromium cubrió la galería, los sueños y los retratos al terminar una ronda. En 30 estados de la interfaz de Android, los controles, el texto seleccionable, la disposición y el progreso coincidieron con la 1.7.0. Las 19 capturas comparadas en 393 × 852, 320 × 568 y 740 × 360 coincidieron píxel a píxel. Estas pruebas usaron el contenido web en Chromium. Queda pendiente la prueba de TalkBack en Android.
 
 ## Verificación de la entrega 1.7.0
 

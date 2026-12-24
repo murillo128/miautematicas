@@ -4,9 +4,11 @@
 
 Al terminar una ronda, el retrato y los márgenes se adaptan al espacio que dejan las barras del navegador. Así se ven el premio y los botones juntos, incluso si se desbloquean dos gatitos. En horizontal, cuando hay poca altura, los botones se colocan en una fila.
 
-## Tras la 1.7.0 · Lectores de pantalla
+## 1.7.1 · Los gatitos se presentan con TalkBack
 
 Los doce gatitos se presentan en primera persona. Cada uno cuenta cómo es, con detalles de su pelaje, sus rasgos y una pequeña anécdota. Al desbloquear un gato, su presentación se asocia al retrato para que no se copie al seleccionar el mensaje. También se puede escuchar al recorrer la galería, incluso durante los sueños. Las presentaciones quedan fuera de las preguntas y de las tarjetas bloqueadas. Se mantienen los gráficos, los botones y los tiempos del juego.
+
+Android conserva el paquete `com.murillo.miautematicas` y la firma de subida original. El código de versión es 15. [Novedades para Play Console](android/release-notes-1.7.1-es-ES.txt).
 
 ## 1.7.0 · ¡Doble de estrellas!
 

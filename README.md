@@ -1,14 +1,14 @@
 # Miautemáticas
 
-**Miautemáticas 1.7.0**. ¡En Dividir ganas el doble de estrellas! Las verás en violeta. Mientras juegas, irás repasando un poco más las operaciones que te cuestan. [Jugar en la web](https://murillo128.github.io/miautematicas/).
+**Miautemáticas 1.7.1**. Con TalkBack puedes escuchar cómo se presenta cada gatito al descubrirlo y volver a escucharlo en la galería. [Jugar en la web](https://murillo128.github.io/miautematicas/).
 
 Aplicación para Android, en español, para practicar multiplicaciones y divisiones con gatitos de peluche, animaciones, sonidos y estrellas. Funciona sin conexión y no incluye publicidad, cuentas, compras, analítica ni permisos de red.
 
-**Versión 1.7.0 · versionCode 14.** La entrega principal es un Android App Bundle firmado (`.aab`) para Play Console. La configuración utiliza `applicationId="com.murillo.miautematicas"`, `minSdkVersion=24`, `targetSdkVersion=36` y compilación con la plataforma Android 36. Requiere Android 7.0 o posterior y Android System WebView actualizado.
+**Versión 1.7.1 · versionCode 15.** La entrega principal es un Android App Bundle firmado (`.aab`) para Play Console. La configuración utiliza `applicationId="com.murillo.miautematicas"`, `minSdkVersion=24`, `targetSdkVersion=36` y compilación con la plataforma Android 36. Requiere Android 7.0 o posterior y Android System WebView actualizado.
 
-**[Descargar Miautematicas-1.7.0.aab](https://github.com/murillo128/miautematicas/releases/download/v1.7.0/Miautematicas-1.7.0.aab)** · [Página de la versión 1.7.0](https://github.com/murillo128/miautematicas/releases/tag/v1.7.0).
+**[Descargar Miautematicas-1.7.1.aab](https://github.com/murillo128/miautematicas/releases/download/v1.7.1/Miautematicas-1.7.1.aab)** · [Página de la versión 1.7.1](https://github.com/murillo128/miautematicas/releases/tag/v1.7.1) · [Novedades para Play Console](android/release-notes-1.7.1-es-ES.txt).
 
-Desde 1.4.0 se utiliza el identificador solicitado `com.murillo.miautematicas`. **1.7.0 conserva la identidad, la firma y los datos de 1.4.x, 1.5.0 y 1.6.x.** Las versiones 1.0.0–1.3.3 usaban `com.miaumaticas.app` y siguen siendo una aplicación separada: pueden coexistir con la actual, pero sus estrellas, gatos y ajustes no se trasladan automáticamente. El AAB se entrega para subirlo a Play Console; no se instala directamente al abrir el archivo en Android. Se genera también un APK para validación local.
+Desde 1.4.0 se utiliza el identificador solicitado `com.murillo.miautematicas`. **1.7.1 conserva la identidad, la firma y los datos de 1.4.x, 1.5.0, 1.6.x y 1.7.0.** Las versiones 1.0.0–1.3.3 usaban `com.miaumaticas.app` y siguen siendo una aplicación separada: pueden coexistir con la actual, pero sus estrellas, gatos y ajustes no se trasladan automáticamente. El AAB se entrega para subirlo a Play Console; no se instala directamente al abrir el archivo en Android. Se genera también un APK para validación local.
 
 La descarga histórica [Miautematicas-1.3.3.apk](https://github.com/murillo128/miautematicas/releases/download/v1.3.3/Miautematicas-1.3.3.apk) y su [página de versión](https://github.com/murillo128/miautematicas/releases/tag/v1.3.3) corresponden a la identidad anterior. El historial Git contiene código, ilustraciones y pruebas; los APK y AAB se entregan por separado y las claves privadas permanecen fuera del repositorio.
 
@@ -33,7 +33,7 @@ Elige un michi en la galería. Las estrellas de las rondas que termines a partir
 
 La galería muestra la profesión, el paso actual y cuántas estrellas faltan. Cada paso tiene un retrato, un objeto y una escena ilustrada. Cuando se completa el cuarto, puedes elegir a otro michi o seguir jugando con el mismo y sumar estrellas al total.
 
-En la web y en el código compartido para la próxima entrega Android, cada gatito tiene una breve presentación en primera persona para el lector de pantalla. Se puede leer al descubrirlo y en las dos etapas de la galería. Las operaciones y los botones de respuesta conservan sus indicaciones breves.
+En Android y en la web, cada gatito tiene una breve presentación en primera persona para el lector de pantalla. Se puede leer al descubrirlo y en las dos etapas de la galería. Las operaciones y los botones de respuesta conservan sus indicaciones breves.
 
 ## 2. Privacidad
 
@@ -52,9 +52,9 @@ chmod +x build-android.sh build-bundle.sh
 ./build-bundle.sh
 ```
 
-`build-bundle.sh` llama a `build-android.sh --bundle` y genera tanto `dist/Miautematicas-1.7.0.aab` como el APK universal derivado `dist/Miautematicas-1.7.0.apk` para validación local. Si solo necesitas preparar un APK, utiliza `./build-android.sh`. El flujo emplea la plataforma Android 36 y las herramientas fijadas por los scripts; `verify-bundle.py` registra la comprobación del AAB en `dist/bundle-info.json` y `verify-android.py` la del APK en `dist/build-info.json`.
+`build-bundle.sh` llama a `build-android.sh --bundle` y genera tanto `dist/Miautematicas-1.7.1.aab` como el APK universal derivado `dist/Miautematicas-1.7.1.apk` para validación local. Si solo necesitas preparar un APK, utiliza `./build-android.sh`. El flujo emplea la plataforma Android 36 y las herramientas fijadas por los scripts; `verify-bundle.py` registra la comprobación del AAB en `dist/bundle-info.json` y `verify-android.py` la del APK en `dist/build-info.json`.
 
-**Un clon público no contiene la firma privada.** El cambio de paquete no permite sustituir silenciosamente el certificado ni modificar la huella esperada para superar una comprobación fallida. La entrega 1.7.0 conserva el certificado original y supera la validación del AAB y del APK derivado; el [recibo de la entrega](android/release-1.7.0.json) conserva el resultado. Los detalles están en [android/README-ANDROID.md](android/README-ANDROID.md).
+**Un clon público no contiene la firma privada.** El cambio de paquete no permite sustituir silenciosamente el certificado ni modificar la huella esperada para superar una comprobación fallida. La entrega 1.7.1 conserva el certificado original y supera la validación del AAB y del APK derivado; el [recibo de la entrega](android/release-1.7.1.json) conserva el resultado. Los detalles están en [android/README-ANDROID.md](android/README-ANDROID.md).
 
 ## 4. Ejecutar las pruebas
 
@@ -77,6 +77,8 @@ node tests/art-check.cjs
 node tests/pwa-update.cjs
 ```
 
+En la 1.7.1 se comprobaron las presentaciones de los doce gatitos en el árbol de accesibilidad de Chromium. Las 19 comparaciones de capturas de la interfaz incluida en Android coincidieron píxel a píxel con la 1.7.0. Queda pendiente escuchar TalkBack en un dispositivo real.
+
 La regresión de la 1.7.0 cubre 180 preguntas, los 48 hitos de los sueños, el repaso adaptativo y las recompensas dobles. La [guía de pruebas](tests/README.md) explica cómo comprobar la recuperación de dos felicitaciones seguidas y la actualización de la web sin perder la partida.
 
 Se verificaron la estructura del AAB y el APK, sus firmas, el certificado original, la identidad, los niveles de SDK, la actividad de arranque y los 167 recursos web. Las pruebas de juego en Chromium se documentan aparte de las comprobaciones en Android. La publicación en Google Play se gestiona desde Play Console.
@@ -85,7 +87,7 @@ Se verificaron la estructura del AAB y el APK, sus firmas, el certificado origin
 
 [LEEME.md](LEEME.md) contiene la guía de instalación, las reglas de juego y los límites de validación. [CAMBIOS.md](CAMBIOS.md) recoge el historial de versiones. `web/` contiene la interfaz y `android/` el contenedor local; [AGENTS.md](AGENTS.md) registra las instrucciones de mantenimiento, incluida la publicación mediante commit y push de cada actualización solicitada.
 
-El publicador admite APK y AAB ya firmados mediante `.github/apk-release.json` y el workflow `publish-apk.yml`: comprueba el tipo de artefacto, la versión, las partes y el archivo completo antes de crear el tag y la Release. La entrega 1.7.0 publica el AAB como archivo principal. Este proceso distribuye los artefactos en GitHub sin compilar ni incorporar claves de firma; la subida a Play Console es un paso distinto.
+El publicador admite APK y AAB ya firmados mediante `.github/apk-release.json` y el workflow `publish-apk.yml`: comprueba el tipo de artefacto, la versión, las partes y el archivo completo antes de crear el tag y la Release. La entrega 1.7.1 publica el AAB como archivo principal. Este proceso distribuye los artefactos en GitHub sin compilar ni incorporar claves de firma; la subida a Play Console es un paso distinto.
 
 La [ficha de Google Play en español](store-listing/README.md) conserva el icono y la portada «Multiplica la diversión». Incluye las descripciones, 20 capturas para móvil, plegable y tabletas de 7 y 10 pulgadas, los textos alternativos y las notas de versión. [Descarga Miautematicas-1.6.2-Google-Play-es-ES.zip](https://github.com/murillo128/miautematicas/releases/download/v1.6.2/Miautematicas-1.6.2-Google-Play-es-ES.zip). Las capturas muestran la interfaz incluida en el AAB de la 1.6.2, renderizada en Chromium con partidas de demostración.
 

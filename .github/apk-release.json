@@ -1,43 +1,43 @@
 {
-  "version": "1.7.0",
-  "tag": "v1.7.0",
-  "filename": "Miautematicas-1.7.0.aab",
-  "size_bytes": 30382190,
-  "sha256": "e6bba0cc7fc857998b5156682d4ecf31c6febbaf8082c304ef8376cb380ba911",
+  "version": "1.7.1",
+  "tag": "v1.7.1",
+  "filename": "Miautematicas-1.7.1.aab",
+  "size_bytes": 30383787,
+  "sha256": "1c017a0eef4c9add4b81e7922090c4e01beebbd3ede917fb50719f754f6f8329",
   "application_id": "com.murillo.miautematicas",
   "min_sdk_version": 24,
   "target_sdk_version": 36,
-  "release_notes": "Versión 1.7.0 · versionCode 14.\n\n¡En Dividir ganas el doble de estrellas! Busca la estrella violeta en el inicio. En cada ronda de divisiones puedes ganar 2, 4 o 6 estrellas. Si alcanzas dos pasos del sueño de tu gatito a la vez, verás las dos felicitaciones.\n\nEn Todas revueltas y Dividir, las operaciones que más te cuestan vuelven a salir un poquito más a menudo. Conservas tus gatitos, tus estrellas y el progreso de cada sueño.",
+  "release_notes": "Versión 1.7.1 · versionCode 15.\n\n¿Por qué tiene Miso migas en los bigotes? ¿Qué guarda Pixel dentro de su cascabel?\n\nAhora, con TalkBack, los doce gatitos de Miautemáticas se presentan. Al descubrir a cada michi podrás escuchar cómo es y alguna de sus travesuras. Si quieres volver a escucharlo, búscalo en la galería.\n\nLas preguntas y el ritmo del juego siguen igual.",
   "parts": [
     {
       "size_bytes": 6000000,
-      "sha256": "b630cd73b798e384261994bf0178fce72952cfa288b7f1b8fdad5c5cdaf27ff1",
-      "blob_sha": "d6840cefd7ab1ead54f275b4e907f97705743269"
+      "sha256": "7e5a07344fbe87bb2d260472a136fee49f9016961cb2659ddeabd086f36d68d3",
+      "blob_sha": "c29537c761a1a6140c6263f4b304c8faf3e40310"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "6dc244a1e416c050b1a55b4344719f6edf854f98a75c632eea26eb74050e1e0f",
-      "blob_sha": "f4f75370c473d74bed6cc61a2af2cdfc7f97aed9"
+      "sha256": "67138b2d47c1d1455f60acc2606e06798b97f7db5f842d2755e437828c578c25",
+      "blob_sha": "cc2335eed6b4f8fc14c9f42bfece4c1dd9fd24ac"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "011f56b1f395510648c9da51948a1e7ab0535b05ab6b763b935a4c9fef9392e3",
-      "blob_sha": "32bc028eff77a82cb4a1f8dfd4dd1c97b65542e8"
+      "sha256": "b2dbfcf67a7bd8477c12894d7423fcc61f6a0c516ef9eb08750b79b08ae748c9",
+      "blob_sha": "d0d8d437f1752bee55a310fe40616b584fa48747"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "8601687592eca70433a072db2015b126b3ba83b205b9ffca0301be1ab26abf94",
-      "blob_sha": "269baacfa25c219be2a82343af8d708187202938"
+      "sha256": "26457cec5e1b0f22c16d0bde86abf2cd3d5463ced0f90e02aee23aae4376e5bc",
+      "blob_sha": "756a4241ce373688ca855e24dbe302083ca0307c"
     },
     {
       "size_bytes": 6000000,
-      "sha256": "77ce0631ca5a691c4fdcfbacb08cff42dbd01c0c721979ae64f4677a0581f430",
-      "blob_sha": "fb08dd12e59ebb8ae1babf7731e34eac79810d5e"
+      "sha256": "10d11127b202d79cdb2b3fe08784f1523a8f1cb8ea6b990490f3d3fa8e6586c3",
+      "blob_sha": "d5b232b9d3c72b9635a02dcd0f8c0864e448718d"
     },
     {
-      "size_bytes": 382190,
-      "sha256": "2d10ddc8eef36aa67776e3a80d7507170500d62caa347e885b3d93be92ce6c82",
-      "blob_sha": "7aa367a69555b52f6b64ddb09fb209f34b573f45"
+      "size_bytes": 383787,
+      "sha256": "257aa3d05c66a9757b6167b9c1ba0f630d84232f27b6decfeb707cc258c8c287",
+      "blob_sha": "1635fb3578b47b48055e9500bb640d0efa0ea64c"
     }
   ]
 }
