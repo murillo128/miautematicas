@@ -9,29 +9,29 @@
   const FEEDBACK_MS = 2000;
   const CATS = Object.freeze([
     { id: 'ginger', name: 'Miso', stars: 0, note: 'Tu primer compañero',
-      description: 'Tengo rayas de tigre en el lomo naranja y la barriguita blanca. Te he guardado una tortita calentita. ¿Que le falta un mordisco? Ay… ¿tengo migas en los bigotes?' },
+      description: 'Tengo el pelo naranja y tres rayas de tigre en la frente. Mis patas son blancas, como si hubiera pisado harina. Te he guardado una tortita. ¿Que le falta un mordisco? Ay… ¿tengo migas en los bigotes?' },
     { id: 'tuxedo', name: 'Pixel', stars: 3, note: 'Un experto en travesuras',
-      description: 'Con mi pelo blanco y negro parece que llevo un traje de fiesta. Ayer abrí mi cascabel para descubrir qué sonaba dentro. ¡Una bolita! Ahora… ¿cómo lo cierro?' },
+      description: 'Con el lomo negro y el pecho blanco, parece que llevo un traje de fiesta. Hasta tengo cuatro calcetines blancos. Ayer abrí mi cascabel para descubrir qué sonaba dentro. ¡Una bolita! Ahora… ¿cómo lo cierro?' },
     { id: 'gray', name: 'Nube', stars: 7, note: 'Suave como una siesta',
-      description: 'Soy una gatita gris, tan suave que Miso se quedó dormido en mi lomo mientras me contaba un chiste. Todavía estoy esperando a que me cuente el final.' },
+      description: 'Tengo los ojos azules y la cola a rayas. Mi pelo gris es tan suave que Miso se quedó dormido sobre mi lomo mientras me contaba un chiste. Todavía estoy esperando a que me cuente el final.' },
     { id: 'cream', name: 'Mochi', stars: 12, note: 'Pequeño y curioso',
-      description: 'Soy pequeñito y de color crema. Cuando suena música, se me mueve una oreja, luego la cola y después… ¡las cuatro patitas! Hasta la lavadora me hace bailar.' },
+      description: 'Soy pequeño y de color crema. A cada lado de la cara me sobresale un mechón de pelo. Cuando suena música, se me mueve una oreja, luego la cola y después… ¡las cuatro patas! Hasta la lavadora me hace bailar.' },
     { id: 'calico', name: 'Chispa', stars: 18, note: 'Siempre quiere jugar',
-      description: 'Tengo manchas naranjas, negras y blancas. Cuando truena, voy a buscar a Copito. A mí también me asustan los truenos, pero debajo de la manta, patita con patita, dan menos miedo.' },
+      description: 'Tengo una oreja naranja y la otra negra. Una franja blanca me baja por la frente hasta la nariz. Cuando truena, voy a buscar a Copito. Bajo la manta, patita con patita, los truenos nos dan menos miedo.' },
     { id: 'brown', name: 'Cacao', stars: 25, note: 'El rey de las cajas',
-      description: 'Soy marrón como el chocolate y tengo siete cajas de cartón. En una planté una semilla. Cada mañana acerco la oreja a la tierra por si se oye crecer.' },
+      description: 'Mi pelo es corto y suave, de color chocolate, con una mancha clara en el pecho. En una de mis siete cajas de cartón planté una semilla. Cada mañana acerco la oreja a la tierra por si se oye crecer.' },
     { id: 'black', name: 'Luna', stars: 32, note: 'Una pequeña pantera',
-      description: 'Soy negra como la noche y camino sin hacer ruido. Una vez pisé pintura amarilla y llené el pasillo de pequeños soles. Me gustó tanto que volví por el otro lado.' },
+      description: 'Soy negra como la noche, con ojos verdes y largos bigotes blancos que hacen cosquillas. Una vez pisé pintura amarilla y llené el pasillo de pequeños soles. Me gustó tanto que volví por el otro lado.' },
     { id: 'white', name: 'Copito', stars: 42, note: 'Un abrazo de nieve',
-      description: 'Tengo el pelo blanco como la nieve y maúllo muy bajito. Si estás triste, me siento a tu lado, te rozo la mano con la nariz y enciendo mi motor de ronroneos.' },
+      description: 'Soy blanco como la nieve, con grandes ojos azules y las orejas rosadas por dentro. Maúllo muy bajito. Si estás triste, me siento a tu lado, te rozo la mano con la nariz fría y enciendo mi motor de ronroneos.' },
     { id: 'siamese', name: 'Canela', stars: 54, note: 'Curioso y cariñoso',
-      description: 'Tengo las orejas, el hocico y las patitas de color canela. He hecho una cabaña con dos sillas y una manta. Cabemos tú, yo y un libro de cuentos.' },
+      description: 'Tengo el pelo de color crema y un antifaz marrón alrededor de los ojos azules. Las orejas, las patas y la cola van a juego. He hecho una cabaña con dos sillas y una manta. Cabemos tú, yo y un libro de cuentos.' },
     { id: 'tabby', name: 'Pipa', stars: 69, note: 'Rayitas y travesuras',
-      description: 'Tengo rayas grises y una nariz experta en encontrar tesoros. Hoy he encontrado un diente de dinosaurio. Miso dice que es un trozo de galleta. Huele a vainilla… Seguiré investigando.' },
+      description: 'Tengo rayas oscuras en la frente, anillos en la cola y una nariz rosa experta en encontrar tesoros. Hoy he encontrado un diente de dinosaurio. Miso dice que es un trozo de galleta. Huele a vainilla… Seguiré investigando.' },
     { id: 'shamsa', name: 'Shamsa', stars: 88, note: 'Patitas de gigante',
-      description: 'Soy un bebé con patitas enormes y mechones de pelo en las orejas. Ayer intenté andar de puntillas. Crujió el suelo y se cayó una cucharilla. ¡Me gustó tanto que lo repetí!' },
+      description: 'Soy un bebé con patas enormes, mechones en las puntas de las orejas y una cola tan mullida que me sirve de almohada. Ayer intenté andar de puntillas. Crujió el suelo y se cayó una cucharilla. ¡Me gustó tanto que lo repetí!' },
     { id: 'ponyo', name: 'Ponyo', stars: 112, note: 'Persita de ojos dorados',
-      description: 'Soy una gatita persa, blanca y esponjosa, con los ojos del color de la miel. Cuando escucho el mar en una caracola, me pregunto si al otro lado algún pececito me oye ronronear.' }
+      description: 'Soy una persa blanca de ojos color miel y nariz chata. Al agachar la cabeza, se me esconde la barbilla entre el pelo largo del cuello. Si yo oigo el mar en una caracola… ¿me oirá ronronear algún pececito?' }
   ]);
   // Old saves only recorded stars. Android 1.4.x ended at Pipa, while the
   // web edition already offered Ponyo before Shamsa. Use IDs, never slots.
