@@ -1,5 +1,9 @@
 # Cambios de Miautemáticas
 
+## Tras la 1.7.0 · Lectores de pantalla
+
+Cada gato se presenta con un detalle de su aspecto y otro de su carácter. La descripción acompaña al aviso de desbloqueo y a la ficha del gato en la galería, también durante los sueños. Las presentaciones quedan fuera de las preguntas y de las tarjetas bloqueadas. Se mantienen los gráficos, los botones y los tiempos del juego.
+
 ## 1.7.0 · ¡Doble de estrellas!
 
 La tarjeta Dividir indica la recompensa doble con una estrella violeta y el distintivo ×2. Las estrellas aparecen por parejas al terminar la ronda. Se ganan 2 con hasta 4 aciertos, 4 con 5 a 7 aciertos y 6 con 8 a 10 aciertos. Si una ronda desbloquea dos gatitos, aparecen juntos. Si alcanza dos hitos de una profesión, se muestran ambas escenas en orden, incluso al cerrar y volver a abrir el juego entre las dos.

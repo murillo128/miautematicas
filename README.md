@@ -33,6 +33,8 @@ Elige un michi en la galería. Las estrellas de las rondas que termines a partir
 
 La galería muestra la profesión, el paso actual y cuántas estrellas faltan. Cada paso tiene un retrato, un objeto y una escena ilustrada. Cuando se completa el cuarto, puedes elegir a otro michi o seguir jugando con el mismo y sumar estrellas al total.
 
+En la web y en el código compartido para la próxima entrega Android, cada gatito tiene una breve presentación en primera persona para el lector de pantalla. Se puede leer al descubrirlo y en las dos etapas de la galería. Las operaciones y los botones de respuesta conservan sus indicaciones breves.
+
 ## 2. Privacidad
 
 En **Ajustes → Política de privacidad** se puede leer el texto completo sin conexión. Solo se desplaza el cuerpo de la política; la cabecera y el botón Volver a Ajustes permanecen visibles. Atrás y Escape regresan también a Ajustes, conservando el foco, el desplazamiento y el progreso.

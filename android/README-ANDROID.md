@@ -2,6 +2,10 @@
 
 La entrega para Play Console es el Android App Bundle firmado `Miautematicas-1.7.0.aab`. El APK universal derivado sirve para instalar y probar el juego en Android. La aplicación conserva `com.murillo.miautematicas` y usa `versionName="1.7.0"`, `versionCode="14"`, SDK mínimo 24 y SDK de destino y compilación 36. Requiere Android 7.0 o posterior con Android System WebView actualizado.
 
+## Lectores de pantalla en la próxima compilación
+
+El código compartido incluye breves descripciones de los gatitos desbloqueados. Para comprobarlas con TalkBack, recorre la galería antes y después de abrir los sueños. Comprueba también un desbloqueo doble en Dividir y que las descripciones no se repitan durante las preguntas. Esta mejora es posterior al paquete 1.7.0.
+
 ## Repaso y estrellas dobles
 
 Las rondas de división otorgan 2, 4 o 6 estrellas violetas. Al alcanzar dos hitos se guarda primero la pareja de felicitaciones y luego la segunda, para poder continuar tras una interrupción. Los aciertos y fallos de rondas terminadas ajustan la probabilidad de dos preguntas de Todas revueltas y Dividir. Los contadores se almacenan en la partida local.

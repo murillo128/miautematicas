@@ -2,6 +2,8 @@
 
 Una pequeña aplicación de Android para aprender las tablas de multiplicar jugando con gatitos. Está en español y funciona completamente sin conexión: las ilustraciones, las animaciones, la tipografía y los efectos de sonido están incluidos en la aplicación. No tiene publicidad, compras, cuentas, analítica ni permisos de red, cámara o micrófono.
 
+La web y el código posterior a la entrega Android 1.7.0 incluyen presentaciones breves para lectores de pantalla. Al explorar la galería puedes conocer a los michis desbloqueados sin tener que seleccionarlos.
+
 ## Formato de entrega e instalación
 
 La entrega principal de 1.7.0 es `Miautematicas-1.7.0.aab`, un Android App Bundle firmado para subirlo a Play Console. Un AAB no se instala directamente al abrirlo en el teléfono. El proyecto genera también `Miautematicas-1.7.0.apk` para validación local, que puede instalarse como archivo APK; su generación no significa que se haya publicado la aplicación en Google Play.

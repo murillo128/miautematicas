@@ -1,5 +1,9 @@
 # Pruebas de Miautemáticas
 
+## Descripciones de la pandilla
+
+Con la web generada, ejecuta `node tests/cat-reader.cjs`. La prueba revisa el árbol de accesibilidad de Chromium en `web/` y `docs/`. Comprueba qué información conserva cada botón, las tarjetas bloqueadas, la selección, los sueños, el desbloqueo doble y la ausencia de presentaciones en los cuatro modos de práctica. La experiencia auditiva con TalkBack y VoiceOver se verifica en dispositivos reales.
+
 ## Estrellas dobles y repaso en 1.7.0
 
 Ejecuta `node tests/adaptive-1.7.cjs` para comprobar los pesos, el saneamiento de partidas y las probabilidades en 75.000 rondas simuladas con una semilla fija. El motor conserva una prioridad de 0, 1 o 2 por operación. Una respuesta incorrecta la sube un nivel y un acierto la reduce. Los pesos de selección son 1, 2 y 4. Las operaciones relacionadas sin fallos propios reciben un peso de hasta 1,5. Solo se ponderan las dos preguntas adicionales.

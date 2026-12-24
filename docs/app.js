@@ -76,7 +76,7 @@
         <div class="result-art" aria-hidden="true">${cat('happy', michi.id)}</div>
         <div class="earned-stars" aria-label="${origin.amount} estrellas de prueba">${icon('star').repeat(origin.amount)}</div>
         <h1>¡Hola, ${michi.name}!</h1>
-        <div class="result-reward"><strong>¡${michi.name} se une a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.</div>
+        <div class="result-reward"><strong>¡${michi.name} se une a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.${discoveryDescription(michi)}</div>
         <div class="result-buttons"><button class="primary" data-action="${last ? 'welcome' : 'debug-continue'}">Continuar ${icon('arrow')}</button></div>
       </main>`;
     }
@@ -110,18 +110,30 @@
   const THINK_MS = 5000;
   const FEEDBACK_MS = 2000;
   const CATS = Object.freeze([
-    { id: 'ginger', name: 'Miso', stars: 0, note: 'Tu primer compañero' },
-    { id: 'tuxedo', name: 'Pixel', stars: 3, note: 'Un experto en travesuras' },
-    { id: 'gray', name: 'Nube', stars: 7, note: 'Suave como una siesta' },
-    { id: 'cream', name: 'Mochi', stars: 12, note: 'Pequeño y curioso' },
-    { id: 'calico', name: 'Chispa', stars: 18, note: 'Siempre quiere jugar' },
-    { id: 'brown', name: 'Cacao', stars: 25, note: 'El rey de las cajas' },
-    { id: 'black', name: 'Luna', stars: 32, note: 'Una pequeña pantera' },
-    { id: 'white', name: 'Copito', stars: 42, note: 'Un abrazo de nieve' },
-    { id: 'siamese', name: 'Canela', stars: 54, note: 'Curioso y cariñoso' },
-    { id: 'tabby', name: 'Pipa', stars: 69, note: 'Rayitas y travesuras' },
-    { id: 'shamsa', name: 'Shamsa', stars: 88, note: 'Patitas de gigante' },
-    { id: 'ponyo', name: 'Ponyo', stars: 112, note: 'Persita de ojos dorados' }
+    { id: 'ginger', name: 'Miso', stars: 0, note: 'Tu primer compañero',
+      description: 'Tengo rayas de tigre en el lomo naranja y la barriguita blanca. Te he guardado una tortita calentita. ¿Que le falta un mordisco? Ay… ¿tengo migas en los bigotes?' },
+    { id: 'tuxedo', name: 'Pixel', stars: 3, note: 'Un experto en travesuras',
+      description: 'Con mi pelo blanco y negro parece que llevo un traje de fiesta. Ayer abrí mi cascabel para descubrir qué sonaba dentro. ¡Una bolita! Ahora… ¿cómo lo cierro?' },
+    { id: 'gray', name: 'Nube', stars: 7, note: 'Suave como una siesta',
+      description: 'Soy una gatita gris, tan suave que Miso se quedó dormido en mi lomo mientras me contaba un chiste. Todavía estoy esperando a que me cuente el final.' },
+    { id: 'cream', name: 'Mochi', stars: 12, note: 'Pequeño y curioso',
+      description: 'Soy pequeñito y de color crema. Cuando suena música, se me mueve una oreja, luego la cola y después… ¡las cuatro patitas! Hasta la lavadora me hace bailar.' },
+    { id: 'calico', name: 'Chispa', stars: 18, note: 'Siempre quiere jugar',
+      description: 'Tengo manchas naranjas, negras y blancas. Cuando truena, voy a buscar a Copito. A mí también me asustan los truenos, pero debajo de la manta, patita con patita, dan menos miedo.' },
+    { id: 'brown', name: 'Cacao', stars: 25, note: 'El rey de las cajas',
+      description: 'Soy marrón como el chocolate y tengo siete cajas de cartón. En una planté una semilla. Cada mañana acerco la oreja a la tierra por si se oye crecer.' },
+    { id: 'black', name: 'Luna', stars: 32, note: 'Una pequeña pantera',
+      description: 'Soy negra como la noche y camino sin hacer ruido. Una vez pisé pintura amarilla y llené el pasillo de pequeños soles. Me gustó tanto que volví por el otro lado.' },
+    { id: 'white', name: 'Copito', stars: 42, note: 'Un abrazo de nieve',
+      description: 'Tengo el pelo blanco como la nieve y maúllo muy bajito. Si estás triste, me siento a tu lado, te rozo la mano con la nariz y enciendo mi motor de ronroneos.' },
+    { id: 'siamese', name: 'Canela', stars: 54, note: 'Curioso y cariñoso',
+      description: 'Tengo las orejas, el hocico y las patitas de color canela. He hecho una cabaña con dos sillas y una manta. Cabemos tú, yo y un libro de cuentos.' },
+    { id: 'tabby', name: 'Pipa', stars: 69, note: 'Rayitas y travesuras',
+      description: 'Tengo rayas grises y una nariz experta en encontrar tesoros. Hoy he encontrado un diente de dinosaurio. Miso dice que es un trozo de galleta. Huele a vainilla… Seguiré investigando.' },
+    { id: 'shamsa', name: 'Shamsa', stars: 88, note: 'Patitas de gigante',
+      description: 'Soy un bebé con patitas enormes y mechones de pelo en las orejas. Ayer intenté andar de puntillas. Crujió el suelo y se cayó una cucharilla. ¡Me gustó tanto que lo repetí!' },
+    { id: 'ponyo', name: 'Ponyo', stars: 112, note: 'Persita de ojos dorados',
+      description: 'Soy una gatita persa, blanca y esponjosa, con los ojos del color de la miel. Cuando escucho el mar en una caracola, me pregunto si al otro lado algún pececito me oye ronronear.' }
   ]);
   // Old saves only recorded stars. Android 1.4.x ended at Pipa, while the
   // web edition already offered Ponyo before Shamsa. Use IDs, never slots.
@@ -259,6 +271,7 @@
     const screen = app.firstElementChild;
     screen.dataset.view = state.screen;
     debug?.decorate(screen);
+    if (state.screen === 'cats') describeCompanions(screen);
     if (previousView === state.screen) screen.classList.add('screen-refresh');
     startTimer();
   }
@@ -478,8 +491,25 @@
     const actions = finalCat ? `<button class="primary" data-action="welcome">Continuar ${icon('arrow')}</button>`
       : `<button class="primary" data-action="${learn ? 'practice-now' : 'again'}">${icon(learn ? 'target' : 'repeat')}${learn ? 'Practicar esta tabla' : '¡Otra ronda!'}</button>${data.dreams && dreams.complete(data.dreams, data.selectedCat) ? `<button class="secondary" data-action="cats">${icon('paw')}Elegir otro michi</button>` : s.unlocked.length ? `<button class="secondary" data-action="cats">${icon('paw')}Conocer a ${pair ? 'la pandilla' : s.unlocked[0].name}</button>` : ''}<button class="secondary" data-action="home">${icon('home')}Volver al inicio</button>`;
     return `<main class="screen results-screen" data-mode="${s.mode}">${header('¡Buen trabajo!')}<div class="result-art${pair ? ' result-pair' : ''}" aria-hidden="true">${portraits}</div><div class="earned-stars" aria-label="Has ganado ${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}">${Array.from({ length: s.earned }, () => icon('star')).join('')}</div><h1>${learn ? `¡La tabla del ${s.table}, aprendida!` : s.firstTry === 10 ? '¡Diez de diez, gatocrack!' : '¡Una ronda más, un gran miau!'}</h1><p class="result-description">${learn ? `Has recorrido la tabla del ${s.table} del principio al final. ¿La ponemos en práctica?` : `Has acertado ${s.firstTry} de 10. ${s.firstTry >= 8 ? '¡Tu práctica se nota!' : 'Cada intento te ha ayudado a aprender.'}`}<br>${division ? '¡Premio doble! ' : ''}Has ganado <strong>${s.earned} ${s.earned === 1 ? 'estrella' : 'estrellas'}</strong>.</p>
-      <div class="result-reward">${data.dreams ? dreams.roundMessage(data.dreams, data.selectedCat) : s.unlocked.length ? `<strong>¡${s.unlocked.map(item => item.name).join(' y ')} ${pair ? 'se unen' : 'se une'} a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.` : next ? `${icon('paw')} Te ${next.stars - data.stars === 1 ? 'falta' : 'faltan'} <strong>${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'}</strong> para conocer a ${next.name}.` : '¡Toda la pandilla está contigo! Sigue jugando con tu favorito.'}</div>
+      <div class="result-reward">${data.dreams ? dreams.roundMessage(data.dreams, data.selectedCat) : s.unlocked.length ? `<strong>¡${s.unlocked.map(item => item.name).join(' y ')} ${pair ? 'se unen' : 'se une'} a tu pandilla!</strong><br>Ya puedes elegir un nuevo compañero.${s.unlocked.map(item => discoveryDescription(item, pair)).join('')}` : next ? `${icon('paw')} Te ${next.stars - data.stars === 1 ? 'falta' : 'faltan'} <strong>${next.stars - data.stars} ${next.stars - data.stars === 1 ? 'estrella' : 'estrellas'}</strong> para conocer a ${next.name}.` : '¡Toda la pandilla está contigo! Sigue jugando con tu favorito.'}</div>
       <div class="result-buttons">${actions}</div></main>`;
+  }
+  function discoveryDescription(item, includeName = false) {
+    return `<span class="sr-only"> ${includeName ? item.name + '. ' : ''}${escape(item.description)}</span>`;
+  }
+  // Both galleries keep the action and progress as the short accessible name.
+  // Hidden descriptions are referenced once and never appear in an exercise.
+  function describeCompanions(screen) {
+    for (const button of screen.querySelectorAll('button[data-action="select-cat"]')) {
+      const item = CATS.find(cat => cat.id === button.dataset.cat);
+      if (!item || !isUnlocked(item)) continue;
+      const description = document.createElement('span');
+      description.hidden = true;
+      description.id = `companion-${item.id}`;
+      description.textContent = item.description;
+      screen.appendChild(description);
+      button.setAttribute('aria-describedby', description.id);
+    }
   }
   function catsView() {
     if (data.dreams) return dreams.gallery(data.dreams, data.selectedCat);
